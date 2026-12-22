@@ -61,12 +61,23 @@ function PublicationItem({ entry }: { entry: PublicationEntry }) {
                             ))}
                         </HStack>
                     )}
-                    {(entry.doi || entry.video) && (
+                    {(entry.doi || entry.link || entry.video) && (
                         <HStack gap={2} wrap="wrap">
                             {entry.doi && (
                                 <Button
                                     label="DOI"
                                     href={entry.doi}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    variant="secondary"
+                                    size="sm"
+                                    icon={<Icon icon={LinkIcon} size="sm" color="inherit" />}
+                                />
+                            )}
+                            {entry.link && (
+                                <Button
+                                    label="Link"
+                                    href={entry.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     variant="secondary"

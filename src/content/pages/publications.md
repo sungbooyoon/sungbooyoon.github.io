@@ -42,10 +42,10 @@ seo:
   [DOI](https://doi.org/10.55785/JCAR.3.3.6)
 
 - Dongwoo Kang, Sungboo Yoon, Moonseo Park, & Changbum R. Ahn (2024). Analysis of Factors Affecting the Acceptance of Smart Personal Protective Equipment (Smart-PPE) by Construction Workers Based on the Technology Acceptance Model (TAM) Framework. *Journal of the Korea Institute of Construction Safety, 7*(1), 19-24.
-  [DOI](https://kiss.kstudy.com/DetailOa/Ar?key=54617229)
+  [Link](https://kiss.kstudy.com/DetailOa/Ar?key=54617229)
 
 - Sungboo Yoon, Seungmin Shin, Sang Hyun Lee, Moonseo Park, & Changbum R. Ahn (2024). Evaluating Viewpoint Control Techniques in Virtual Reality Interface for Teleoperating Construction Welding Robots. In *31st International Workshop on Intelligent Computing in Engineering, EG-ICE 2024*. {{badge:Invited}}
-  [DOI](https://snu.elsevierpure.com/en/publications/evaluating-viewpoint-control-techniques-in-virtual-reality-interf)
+  [Link](https://snu.elsevierpure.com/en/publications/evaluating-viewpoint-control-techniques-in-virtual-reality-interf)
 
 - Sungboo Yoon, Chaeeun Lee, Sang Hyun Lee, Moonseo Park, & Changbum R. Ahn (2024). A Taxonomy of Extended Reality for Human-Robot Interaction in Construction Based on a Systematic Literature Review. In *Proceedings of the Creative Construction Conference 2024*.
   [DOI](https://doi.org/10.3311/CCC2024-039)
@@ -57,6 +57,8 @@ seo:
   [DOI](https://doi.org/10.1061/9780784485224.054)
 
 - Seungmin Shin, Sungboo Yoon, Moonseo Park, & Changbum R. Ahn (2024). Imitation Learning Framework for Construction Tasks Using Constraint Learning. *The 2024 Annual Conference of Korea Institute of Construction Engineering and Management (KICEM)*. {{badge:Best Paper}}
+
+- Sungboo Yoon, Seungmin Shin, Sang Hyun Lee, Moonseo Park, & Changbum R. Ahn (2024). Designing a Virtual Reality Interface for Teleoperation of Welding Robots in Construction. In *3rd Workshop on Future of Construction: Lifelong Learning Robots in Changing Construction Sites (ICRA 2024)*. Poster presentation.
 
 ## 2023
 

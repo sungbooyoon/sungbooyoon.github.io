@@ -8,6 +8,7 @@ export type PublicationEntry = {
     venue: string;
     type: 'Journal' | 'Conference' | 'Preprint';
     doi?: string;
+    link?: string;
     video?: string;
     badges: PublicationBadge[];
 };
@@ -18,7 +19,7 @@ export type PublicationPageData = {
 };
 
 const badgePattern = /\{\{badge:(Best Paper|Editor's Choice|Invited)\}\}/g;
-const actionPattern = /\[(DOI|Video)\]\(([^)]+)\)/g;
+const actionPattern = /\[(DOI|Link|Video)\]\(([^)]+)\)/g;
 const conferencePattern = /\b(conference|workshop|isarc|proceedings)\b/i;
 const preprintPattern = /\b(preprint|ssrn)\b/i;
 
@@ -54,6 +55,7 @@ function createEntry(raw: string, fallbackYear: number, index: number): Publicat
         venue,
         type,
         doi: actions.doi,
+        link: actions.link,
         video: actions.video,
         badges
     };
