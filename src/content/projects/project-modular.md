@@ -14,7 +14,7 @@ tags:
 isFeatured: true
 sources:
   - title: Modular Integrated Construction System (MoMIS)
-    url: https://cem.snu.ac.kr/research/11
+    url: https://cem.snu.ac.kr/research/technical-modular-construction-mid-high-rise/
 ---
 
 > **TL;DR** This project investigates modular construction planning and productivity support, including tower crane layout optimization and the MoMIS platform.

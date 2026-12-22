@@ -2,10 +2,12 @@ import { AspectRatio } from '@astryxdesign/core/AspectRatio';
 import { Button } from '@astryxdesign/core/Button';
 import { Carousel } from '@astryxdesign/core/Carousel';
 import { Icon } from '@astryxdesign/core/Icon';
+import { IconButton } from '@astryxdesign/core/IconButton';
 import { Lightbox, type LightboxMedia } from '@astryxdesign/core/Lightbox';
 import { Markdown } from '@astryxdesign/core/Markdown';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
+import { PauseIcon, PlayIcon } from '@heroicons/react/24/outline';
 import { useMemo, useState } from 'react';
 import { useHeroAutoplay } from '../../hooks/useHeroAutoplay';
 
@@ -31,8 +33,9 @@ export default function HeroContent({ title, text, images, actions }: HeroConten
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
-    const carouselRef = useHeroAutoplay(images.length, isPaused || isLightboxOpen);
-    const slides = images.length > 1 ? [...images, ...images, ...images] : images;
+    const hasMultiple = images.length > 1;
+    const { carouselRef, move } = useHeroAutoplay(images.length, isPaused || isLightboxOpen);
+    const slides = hasMultiple ? [...images, ...images, ...images] : images;
     const lightboxMedia = useMemo<LightboxMedia[]>(() => images.map((image) => ({ src: image.src, alt: image.alt, caption: image.caption })), [images]);
 
     const openImage = (index: number) => {
@@ -47,49 +50,6 @@ export default function HeroContent({ title, text, images, actions }: HeroConten
                     <Heading level={1} type="display-2">
                         {title}
                     </Heading>
-                )}
-                {images.length > 0 && (
-                    <VStack gap={2} width="100%">
-                        <Carousel ref={carouselRef} aria-label="Research highlights" gap={3} hasSnap>
-                            {slides.map((image, index) => (
-                                <VStack
-                                    as="figure"
-                                    key={`${index}-${image.src}`}
-                                    gap={0}
-                                    width="min(88vw, 960px)"
-                                    className="hero-media"
-                                    aria-hidden={images.length > 1 && (index < images.length || index >= images.length * 2) ? true : undefined}
-                                    inert={images.length > 1 && (index < images.length || index >= images.length * 2)}
-                                >
-                                    <button
-                                        type="button"
-                                        className="hero-lightbox-trigger"
-                                        aria-label={`Open image: ${image.alt || `Research highlight ${(index % images.length) + 1}`}`}
-                                        onClick={() => openImage(index % images.length)}
-                                    >
-                                        <AspectRatio ratio={16 / 9}>
-                                            <img className="hero-image" src={image.src} alt={image.alt} loading="eager" />
-                                        </AspectRatio>
-                                    </button>
-                                    {image.caption && (
-                                        <VStack as="figcaption">
-                                            <Text type="supporting" color="secondary">
-                                                {image.caption}
-                                            </Text>
-                                        </VStack>
-                                    )}
-                                </VStack>
-                            ))}
-                        </Carousel>
-                        {images.length > 1 && (
-                            <Button
-                                label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => setIsPaused((paused) => !paused)}
-                            />
-                        )}
-                    </VStack>
                 )}
                 {text && (
                     <Markdown contentWidth="100%" contentAlign="start" density="default" headingLevelStart={1} autolink="gfm">
@@ -114,6 +74,71 @@ export default function HeroContent({ title, text, images, actions }: HeroConten
                             );
                         })}
                     </HStack>
+                )}
+                {images.length > 0 && (
+                    <VStack as="section" gap={4} width="100%">
+                        <HStack width="100%" hAlign="between" vAlign="center" gap={4}>
+                            <Heading level={2} type="display-3">
+                                Research highlights
+                            </Heading>
+                            {hasMultiple && (
+                                <HStack gap={1} vAlign="center">
+                                    <IconButton
+                                        label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                                        tooltip={isPaused ? 'Play' : 'Pause'}
+                                        variant="ghost"
+                                        size="sm"
+                                        icon={<Icon icon={isPaused ? PlayIcon : PauseIcon} size="sm" color="inherit" />}
+                                        onClick={() => setIsPaused((paused) => !paused)}
+                                    />
+                                    <IconButton
+                                        label="Previous image"
+                                        tooltip="Previous"
+                                        variant="ghost"
+                                        size="sm"
+                                        icon={<Icon icon="chevronLeft" size="sm" color="inherit" />}
+                                        onClick={() => move(-1)}
+                                    />
+                                    <IconButton
+                                        label="Next image"
+                                        tooltip="Next"
+                                        variant="ghost"
+                                        size="sm"
+                                        icon={<Icon icon="chevronRight" size="sm" color="inherit" />}
+                                        onClick={() => move(1)}
+                                    />
+                                </HStack>
+                            )}
+                        </HStack>
+                        <Carousel ref={carouselRef} aria-label="Research highlights" gap={4} hasSnap hasButtons={false} hasEdgeFade={false}>
+                            {slides.map((image, index) => {
+                                // Copies stay clickable because they can be on screen, but only the middle set is exposed to assistive tech.
+                                const isCopy = hasMultiple && (index < images.length || index >= images.length * 2);
+                                return (
+                                    <VStack as="figure" key={`${index}-${image.src}`} gap={2} width="min(80vw, 26rem)" aria-hidden={isCopy || undefined}>
+                                        <button
+                                            type="button"
+                                            className="hero-media hero-lightbox-trigger"
+                                            tabIndex={isCopy ? -1 : undefined}
+                                            aria-label={`Open image: ${image.alt || `Research highlight ${(index % images.length) + 1}`}`}
+                                            onClick={() => openImage(index % images.length)}
+                                        >
+                                            <AspectRatio ratio={16 / 9}>
+                                                <img className="hero-image" src={image.src} alt={image.alt} loading="eager" />
+                                            </AspectRatio>
+                                        </button>
+                                        {image.caption && (
+                                            <VStack as="figcaption">
+                                                <Text type="supporting" color="secondary">
+                                                    {image.caption}
+                                                </Text>
+                                            </VStack>
+                                        )}
+                                    </VStack>
+                                );
+                            })}
+                        </Carousel>
+                    </VStack>
                 )}
             </VStack>
             {lightboxMedia.length > 0 && (

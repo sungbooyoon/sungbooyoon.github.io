@@ -12,7 +12,7 @@ export default function LastUpdated({ value }: LastUpdatedProps) {
             <Text type="supporting" color="secondary">
                 Last updated
             </Text>
-            <Timestamp value={value} format="auto" isLive hasTooltip={false} />
+            <Timestamp value={value} format="date" hasTooltip={false} />
         </HStack>
     );
 }

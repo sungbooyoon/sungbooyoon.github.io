@@ -8,8 +8,8 @@ import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const publicationEntries = await Promise.all(
-    selectedPublications.map(async (publication) => {
-        const image = await getImage({ src: publication.image, width: 960, height: 540, fit: 'cover', format: 'webp' });
+    selectedPublications.map(async ({ image: source, ...publication }) => {
+        const image = await getImage({ src: source, width: 960, format: 'webp' });
         return { ...publication, imageSrc: image.src };
     })
 );

@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
 import SiteNavigation from '../components/astryx/SiteNavigation';
@@ -9,7 +10,8 @@ export type Props = HeadProps & { showHeader?: boolean };
 
 const { showHeader = true, ...head } = Astro.props;
 const avatarSrc = siteConfig.avatar?.src;
-const resolvedAvatarSrc = typeof avatarSrc === 'string' ? avatarSrc : avatarSrc?.src;
+const resolvedAvatarSrc =
+    avatarSrc && typeof avatarSrc !== 'string' ? (await getImage({ src: avatarSrc, width: 256, height: 256, format: 'webp', fit: 'cover' })).src : avatarSrc;
 const projects = await getCollection('projects');
 const searchItems = [
     ...(siteConfig.headerNavLinks ?? []).map((link) => ({ ...link, group: 'Navigation' })),

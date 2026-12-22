@@ -64,7 +64,7 @@ export default function SiteShell({ title, subtitle, avatarSrc, showHeader = tru
                             )}
                             <StackItem size="fill">
                                 <VStack gap={0.5}>
-                                    <Text as="p" type="large">
+                                    <Text as="h1" type="large">
                                         {title}
                                     </Text>
                                     {subtitle && (

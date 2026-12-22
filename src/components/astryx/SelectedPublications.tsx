@@ -50,7 +50,7 @@ export default function SelectedPublications({ entries }: SelectedPublicationsPr
                     >
                         <VStack height="100%" gap={0}>
                             <AspectRatio ratio={16 / 9}>
-                                <img className="media-card-image" src={entry.imageSrc} alt={entry.imageAlt} loading="lazy" />
+                                <img className="media-card-image publication-figure" src={entry.imageSrc} alt={entry.imageAlt} loading="lazy" />
                             </AspectRatio>
                             <VStack gap={3} height="100%" className="media-card-body">
                                 <StackItem size="fill">

@@ -121,6 +121,11 @@
         transition: transform 180ms cubic-bezier(0.24, 1, 0.4, 1);
     }
 
+    .publication-figure {
+        object-fit: contain;
+        background: var(--color-on-dark);
+    }
+
     .media-card-cta-icon {
         transition: transform 180ms cubic-bezier(0.24, 1, 0.4, 1);
     }
@@ -203,6 +208,10 @@
     .site-footer-links {
         column-gap: var(--spacing-4) !important;
         row-gap: var(--spacing-3) !important;
+    }
+
+    .site-footer > div {
+        margin-inline: 0 !important;
     }
 
     .theme-toggle-icon {
@@ -333,10 +342,6 @@
         .site-footer-links {
             column-gap: var(--spacing-4) !important;
             row-gap: var(--spacing-3) !important;
-        }
-
-        .site-footer > div {
-            margin-inline: 0 !important;
         }
 
         .project-filter-toolbar > * {

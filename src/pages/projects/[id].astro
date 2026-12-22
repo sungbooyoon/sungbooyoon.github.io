@@ -32,7 +32,7 @@ type Props = {
 
 const { href } = Astro.url;
 const { project, prevProject, nextProject } = Astro.props;
-const { title, description, status, period, role, tags = [], sources = [], updatedDate, seo } = project.data;
+const { title, description, status, period, role, tags = [], sources = [], updatedDate, cover, seo } = project.data;
 const preparedContent = await prepareAstryxMarkdown(project.body);
 const nextEntries = [nextProject, prevProject]
     .filter((entry): entry is CollectionEntry<'projects'> => Boolean(entry))
@@ -44,12 +44,12 @@ const nextEntries = [nextProject, prevProject]
     }));
 ---
 
-<BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image} pageType="article" showHeader={false}>
+<BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image ?? cover} pageType="article" showHeader={false}>
     <PageStack>
         <ArticleSurface>
             <PageHeader title={title} />
             <ProjectMetadata status={status} tags={tags} period={period} role={role} />
-            <LastUpdated client:load value={updatedDate.toISOString()} />
+            <LastUpdated value={updatedDate.toISOString()} />
             <OutlinedMarkdown client:load content={preparedContent} enableLightbox />
             <ProjectSources client:load sources={sources} />
             <ArticleActions align="end">

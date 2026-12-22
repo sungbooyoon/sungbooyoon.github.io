@@ -16,7 +16,7 @@ tags:
 isFeatured: true
 sources:
   - title: Multipurpose Robotic Platform and XR-Based Human-Robot Collaboration
-    url: https://cem.snu.ac.kr/research/90
+    url: https://cem.snu.ac.kr/research/multipurpose-robotic-platform-xr-based-human/
 ---
 
 > **TL;DR** This project develops a multipurpose robotic platform and an XR-based human-robot collaboration system for high-risk construction work at height.

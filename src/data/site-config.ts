@@ -15,8 +15,8 @@ const siteConfig: SiteConfig = {
     subtitle: 'PhD Candidate @ Seoul National University',
     description: 'Construction Robotics, Human-Robot Interaction, Robot Learning',
     image: {
-        src: '/dante-preview.jpg',
-        alt: 'Dante - Astro.js and Tailwind CSS theme'
+        src: hero0,
+        alt: 'Robot arm being guided to apply joint putty to a drywall seam'
     },
     headerNavLinks: [
         {
@@ -48,10 +48,6 @@ const siteConfig: SiteConfig = {
         {
             text: 'Contact',
             href: '/contact'
-        },
-        {
-            text: 'Terms',
-            href: '/terms'
         }
     ],
     socialLinks: [
@@ -82,14 +78,30 @@ const siteConfig: SiteConfig = {
 
 I previously completed both my bachelor's and master's degrees in Architectural Engineering at Seoul National University, where I conducted research on modular construction and human-robot interaction under the advisement of Professor [Moonseo Park](https://scholar.google.com/citations?user=lkrSqmIAAAAJ&hl=en).
 
-I am honored to be a recipient of the [Basic Science Research Program](https://www.nrf.re.kr/biz/info/info/view?menu_no=378&biz_no=416) (Ph.D. Fellowship) from the National Research Foundation of Korea (NRF).
+I am honored to be a recipient of the Basic Science Research Program (Ph.D. Fellowship) from the National Research Foundation of Korea (NRF).
 
-Currently, I serve as a student coordinator of a joint project funded by the Ministry of Land, Infrastructure and Transport & Ministry of Trade, Industry and Energy, South Korea, on developing a multipurpose robotic platform and XR-based human-robot collaboration system for construction work at height. If you are interested, please visit [this page](https://cem.snu.ac.kr/research/90) for more details!`,
+Currently, I serve as a student coordinator of a joint project funded by the Ministry of Land, Infrastructure and Transport & Ministry of Trade, Industry and Energy, South Korea, on developing a multipurpose robotic platform and XR-based human-robot collaboration system for construction work at height. If you are interested, please visit [this page](https://cem.snu.ac.kr/research/multipurpose-robotic-platform-xr-based-human/) for more details!`,
         images: [
-            { src: hero0, alt: '' },
-            { src: hero1, alt: '' },
-            { src: hero2, alt: '' },
-            { src: hero3, alt: '' }
+            {
+                src: hero0,
+                alt: 'Researcher guiding a robot arm along a drywall seam covered with joint putty',
+                caption: 'Teaching a robot joint puttying by demonstration'
+            },
+            {
+                src: hero1,
+                alt: 'Person in a hard hat pointing a handheld device toward a robot arm on a lift table',
+                caption: 'Directing a construction robot by pointing'
+            },
+            {
+                src: hero2,
+                alt: 'Robot arm on a mobile base facing a large wall panel in a laboratory',
+                caption: 'Mobile robot platform for wall work'
+            },
+            {
+                src: hero3,
+                alt: 'Two virtual robot arms welding a steel beam in a simulated building',
+                caption: 'Virtual reality simulation of robotic welding'
+            }
         ],
         actions: [
             {

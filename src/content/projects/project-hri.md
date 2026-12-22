@@ -9,13 +9,13 @@ role: Lead Proposal Writer
 cover:
   src: '../../assets/images/project-hri.jpg'
   alt: LaserDex multimodal human-robot interface
-tags: 
+tags:
   - Human-robot interface
   - Construction robotics
 isFeatured: true
 sources:
   - title: CEM Research Project
-    url: https://cem.snu.ac.kr/research/75
+    url: https://cem.snu.ac.kr/research/multimodal-interface-human-robot-collaboration-construction/
   - title: Challenges in Deictic Gesture-Based Spatial Referencing
     url: https://doi.org/10.22260/ISARC2021/0067
   - title: Effects of Spatial Characteristics on Human–Robot Communication
@@ -66,4 +66,3 @@ This project develops a multimodal human–robot interface for construction spat
 1. Proposed a multimodal human–robot interface for in-situ spatial tasking in construction environments.
 2. Developed a global-to-local target identification method that combines deictic gesture-based coarse guidance with dynamic laser-based local refinement.
 3. Demonstrated that laser-assisted spatial goal communication can improve the accuracy and usability of construction robot tasking compared with a handheld controller baseline.
-
