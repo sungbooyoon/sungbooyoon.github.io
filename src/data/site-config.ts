@@ -12,8 +12,9 @@ const siteConfig: SiteConfig = {
         alt: 'Sungboo'
     },
     title: 'Sungboo Yoon (윤성부)',
-    subtitle: 'Ph.D. @ Seoul National University',
-    description: 'Sungboo Yoon completed a Ph.D. at Seoul National University, working on construction robotics, human-robot interaction, and robot learning.',
+    subtitle: 'Ph.D. Candidate @ Seoul National University',
+    description:
+        'Sungboo Yoon is a Ph.D. candidate at Seoul National University working on construction robotics, human-robot interaction, and robot learning.',
     image: {
         src: hero0,
         alt: 'Robot arm being guided to apply joint putty to a drywall seam'
@@ -74,7 +75,7 @@ const siteConfig: SiteConfig = {
     ],
     hero: {
         title: '',
-        text: `Hello! I recently completed my Ph.D. in the [Department of Architecture & Architectural Engineering](https://architecture.snu.ac.kr/) at [Seoul National University](https://en.snu.ac.kr/). I am fortunate to be advised by Professor [Changbum R. Ahn](https://scholar.google.com/citations?user=PJfny7sAAAAJ&hl=en&oi=ao), and I am a member of the [Construction Engineering & Management Lab](https://cem.snu.ac.kr/). My research interests include construction robotics, human-robot interaction, and robot learning. I have published 10+ papers in major international journals and conferences in civil engineering, including Automation in Construction, Advanced Engineering Informatics, Journal of Construction Engineering and Management, and Journal of Computing in Civil Engineering.
+        text: `Hello! I am a fifth-year Ph.D. candidate in the [Department of Architecture & Architectural Engineering](https://architecture.snu.ac.kr/) at [Seoul National University](https://en.snu.ac.kr/). I am fortunate to be advised by Professor [Changbum R. Ahn](https://scholar.google.com/citations?user=PJfny7sAAAAJ&hl=en&oi=ao), and I am a member of the [Construction Engineering & Management Lab](https://cem.snu.ac.kr/). My research interests include construction robotics, human-robot interaction, and robot learning. I have published 10+ papers in major international journals and conferences in civil engineering, including Automation in Construction, Advanced Engineering Informatics, Journal of Construction Engineering and Management, and Journal of Computing in Civil Engineering.
 
 I previously completed both my bachelor's and master's degrees in Architectural Engineering at Seoul National University, where I conducted research on modular construction and human-robot interaction, advised by Professor [Moonseo Park](https://scholar.google.com/citations?user=lkrSqmIAAAAJ&hl=en).
 
