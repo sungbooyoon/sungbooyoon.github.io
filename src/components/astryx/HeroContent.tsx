@@ -10,6 +10,8 @@ import { Heading, Text } from '@astryxdesign/core/Text';
 import { PauseIcon, PlayIcon } from '@heroicons/react/24/outline';
 import { useMemo, useState } from 'react';
 import { useHeroAutoplay } from '../../hooks/useHeroAutoplay';
+import type { NewsItem } from '../../types';
+import NewsList from './NewsList';
 
 type HeroImage = {
     src: string;
@@ -27,9 +29,10 @@ type HeroContentProps = {
     text?: string;
     images: HeroImage[];
     actions: HeroAction[];
+    news: NewsItem[];
 };
 
-export default function HeroContent({ title, text, images, actions }: HeroContentProps) {
+export default function HeroContent({ title, text, images, actions, news }: HeroContentProps) {
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
@@ -75,6 +78,7 @@ export default function HeroContent({ title, text, images, actions }: HeroConten
                         })}
                     </HStack>
                 )}
+                {news.length > 0 && <NewsList items={news} />}
                 {images.length > 0 && (
                     <VStack as="section" gap={4} width="100%">
                         <HStack width="100%" hAlign="between" vAlign="center" gap={4}>

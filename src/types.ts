@@ -9,6 +9,11 @@ export type Link = {
     href: string;
 };
 
+export type NewsItem = {
+    date: string;
+    text: string;
+};
+
 export type Hero = {
     title?: string;
     text?: string;

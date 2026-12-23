@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import Hero from '../components/Hero.astro';
 import SelectedPublications from '../components/astryx/SelectedPublications';
 import { PageStack } from '../components/astryx/PageSurface';
+import news from '../data/news';
 import selectedPublications from '../data/selected-publications';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -17,7 +18,7 @@ const publicationEntries = await Promise.all(
 
 <BaseLayout description={siteConfig.description}>
     <PageStack>
-        <Hero {...siteConfig.hero} />
+        <Hero {...siteConfig.hero} news={news.slice(0, 5)} />
         <SelectedPublications client:load entries={publicationEntries} />
     </PageStack>
 </BaseLayout>
