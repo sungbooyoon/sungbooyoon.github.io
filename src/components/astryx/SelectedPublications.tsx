@@ -25,9 +25,7 @@ export default function SelectedPublications({ entries }: SelectedPublicationsPr
     return (
         <VStack as="section" width="100%" gap={4}>
             <HStack width="100%" hAlign="between" vAlign="center" gap={4}>
-                <Heading level={2} type="display-3">
-                    Selected publications
-                </Heading>
+                <Heading level={2}>Selected publications</Heading>
                 <Button
                     label="View all publications"
                     href="/publications"
@@ -46,22 +44,25 @@ export default function SelectedPublications({ entries }: SelectedPublicationsPr
                         variant="default"
                         padding={0}
                         height="100%"
-                        className="media-card selected-publication-card"
+                        className="media-card"
                     >
                         <VStack height="100%" gap={0}>
                             <AspectRatio ratio={16 / 9}>
-                                <img className="media-card-image publication-figure" src={entry.imageSrc} alt={entry.imageAlt} loading="lazy" />
+                                <img className="media-card-image" src={entry.imageSrc} alt={entry.imageAlt} loading="lazy" />
                             </AspectRatio>
                             <VStack gap={3} height="100%" className="media-card-body">
                                 <StackItem size="fill">
                                     <Heading level={3}>{entry.title}</Heading>
                                 </StackItem>
-                                <Text as="p" type="body" size="sm" color="secondary">
-                                    {entry.venue} · {entry.year}
-                                </Text>
-                                {entry.badges && entry.badges.length > 0 && (
-                                    <HStack gap={1} wrap="wrap">
-                                        {entry.badges.map((badge) => (
+                                <VStack gap={1}>
+                                    <Text as="p" type="body" size="sm" color="secondary">
+                                        {entry.venue}
+                                    </Text>
+                                    <HStack gap={2} wrap="wrap" vAlign="center">
+                                        <Text type="body" size="sm" color="secondary">
+                                            {entry.year}
+                                        </Text>
+                                        {entry.badges?.map((badge) => (
                                             <Badge
                                                 key={badge}
                                                 label={badge}
@@ -69,7 +70,7 @@ export default function SelectedPublications({ entries }: SelectedPublicationsPr
                                             />
                                         ))}
                                     </HStack>
-                                )}
+                                </VStack>
                                 <HStack gap={1} vAlign="center">
                                     <Text type="label">Open DOI</Text>
                                     <Icon icon="externalLink" size="sm" color="inherit" className="media-card-cta-icon" />

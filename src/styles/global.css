@@ -70,32 +70,6 @@
         margin-inline: auto;
     }
 
-    .hero-media {
-        overflow: hidden;
-        border-radius: var(--radius-container);
-        background: var(--color-background-muted);
-    }
-
-    .hero-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .hero-lightbox-trigger {
-        display: block;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        color: inherit;
-        cursor: zoom-in;
-    }
-
-    .hero-lightbox-trigger:focus-visible {
-        outline: 2px solid var(--color-accent);
-        outline-offset: -2px;
-    }
-
     .media-card {
         overflow: hidden;
     }
@@ -107,15 +81,10 @@
         transition: transform var(--duration-fast-max) var(--ease-standard);
     }
 
-    /* Figures and logos are drawn for a light surface, so keep one in dark mode. */
-    .publication-figure,
+    /* Logos are drawn for a light surface, so keep one in dark mode. */
     .about-organization-icon {
         color-scheme: light;
         background: var(--color-background-surface);
-    }
-
-    .publication-figure {
-        object-fit: contain;
     }
 
     .media-card-cta-icon {
