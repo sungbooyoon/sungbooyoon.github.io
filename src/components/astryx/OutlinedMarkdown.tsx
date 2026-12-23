@@ -1,5 +1,7 @@
 import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { Divider } from '@astryxdesign/core/Divider';
 import { Icon } from '@astryxdesign/core/Icon';
 import { Lightbox, type LightboxMedia } from '@astryxdesign/core/Lightbox';
 import { Link } from '@astryxdesign/core/Link';
@@ -10,7 +12,7 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
-import { Children, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Children, Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 type OutlinedMarkdownProps = {
     content: string;
@@ -71,6 +73,12 @@ function PublicationLink({ href, children }: { href: string; children: ReactNode
     );
 }
 
+/** Astryx Markdown ignores custom components for standalone images, so render them through an inline plugin. */
+function replaceImagesWithTokens(content: string) {
+    let index = 0;
+    return content.replace(markdownImagePattern, () => `{{image:${index++}}}`);
+}
+
 function splitMarkdownSections(content: string): MarkdownSection[] {
     const matches = [...content.matchAll(/^##\s+/gm)];
     if (matches.length === 0) return [{ content }];
@@ -99,11 +107,51 @@ export default function OutlinedMarkdown({
     organizationIcons
 }: OutlinedMarkdownProps) {
     const contentRef = useRef<HTMLDivElement>(null);
+    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+    const [lightboxIndex, setLightboxIndex] = useState(0);
+    const lightboxMedia = useMemo<LightboxMedia[]>(
+        () =>
+            [...content.matchAll(markdownImagePattern)].map((match) => ({
+                alt: match[1] || 'Project image',
+                caption: match[1] || undefined,
+                src: match[2]
+            })),
+        [content]
+    );
     const allItems = useMemo(() => parseOutlineFromMarkdown(content), [content]);
     const items = useMemo(() => (outlineDepth == null ? allItems : allItems.filter((item) => item.level <= outlineDepth)), [allItems, outlineDepth]);
-    const sections = useMemo(() => (sectioned ? splitMarkdownSections(content) : [{ content }]), [content, sectioned]);
+    const sections = useMemo(() => {
+        const prepared = enableLightbox ? replaceImagesWithTokens(content) : content;
+        return sectioned ? splitMarkdownSections(prepared) : [{ content: prepared }];
+    }, [content, enableLightbox, sectioned]);
     const inlinePlugins = useMemo<MarkdownInlinePlugin[]>(() => {
         const plugins = [awardBadgePlugin];
+        if (enableLightbox) {
+            plugins.push({
+                pattern: /\{\{image:(\d+)\}\}/g,
+                render: (match, key) => {
+                    const index = Number(match[1]);
+                    const { src, alt } = lightboxMedia[index];
+                    return (
+                        <ClickableCard
+                            key={key}
+                            label={`Open image: ${alt}`}
+                            onClick={() => {
+                                setLightboxIndex(index);
+                                setIsLightboxOpen(true);
+                            }}
+                            variant="transparent"
+                            padding={0}
+                            width="fit-content"
+                            maxWidth="100%"
+                            className="media-card"
+                        >
+                            <img className="document-image" src={src} alt={alt} />
+                        </ClickableCard>
+                    );
+                }
+            });
+        }
         if (!organizationIcons) return plugins;
 
         plugins.push({
@@ -120,20 +168,9 @@ export default function OutlinedMarkdown({
             }
         });
         return plugins;
-    }, [organizationIcons]);
-    const lightboxMedia = useMemo<LightboxMedia[]>(
-        () =>
-            [...content.matchAll(markdownImagePattern)].map((match) => ({
-                alt: match[1] || 'Project image',
-                caption: match[1] || undefined,
-                src: match[2]
-            })),
-        [content]
-    );
+    }, [enableLightbox, lightboxMedia, organizationIcons]);
     const [isOutlineReady, setIsOutlineReady] = useState(false);
     const [mobileOutlineId, setMobileOutlineId] = useState(items[0]?.id ?? '');
-    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-    const [lightboxIndex, setLightboxIndex] = useState(0);
 
     useEffect(() => {
         const headings = contentRef.current?.querySelectorAll('h1,h2,h3,h4,h5,h6');
@@ -152,52 +189,10 @@ export default function OutlinedMarkdown({
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    useEffect(() => {
-        if (!enableLightbox || !contentRef.current) return;
-
-        const root = contentRef.current;
-        const images = [...root.querySelectorAll<HTMLImageElement>('img')].filter((image) => !image.closest('.about-organization-icon'));
-        const openImage = (image: HTMLImageElement) => {
-            const imageIndex = images.indexOf(image);
-            if (imageIndex < 0) return;
-            setLightboxIndex(imageIndex);
-            setIsLightboxOpen(true);
-        };
-        const handleClick = (event: MouseEvent) => {
-            if (event.target instanceof HTMLImageElement && event.target.classList.contains('markdown-lightbox-image')) {
-                openImage(event.target);
-            }
-        };
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (
-                event.target instanceof HTMLImageElement &&
-                event.target.classList.contains('markdown-lightbox-image') &&
-                (event.key === 'Enter' || event.key === ' ')
-            ) {
-                event.preventDefault();
-                openImage(event.target);
-            }
-        };
-
-        images.forEach((image) => {
-            image.classList.add('markdown-lightbox-image');
-            image.tabIndex = 0;
-            image.setAttribute('role', 'button');
-            image.setAttribute('aria-label', `Open image: ${image.alt || 'Project image'}`);
-        });
-        root.addEventListener('click', handleClick);
-        root.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            root.removeEventListener('click', handleClick);
-            root.removeEventListener('keydown', handleKeyDown);
-        };
-    }, [content, enableLightbox]);
-
     return (
         <>
             {isOutlineReady && items.length > 0 && (
-                <div className="document-outline-mobile">
+                <VStack width="100%" className="document-outline-mobile">
                     <Selector
                         label="On this page"
                         isLabelHidden
@@ -207,16 +202,13 @@ export default function OutlinedMarkdown({
                         size="sm"
                         width="100%"
                     />
-                </div>
+                </VStack>
             )}
-            <HStack width="100%" gap={8} className="outlined-document">
-                <div ref={contentRef} className="document-markdown">
+            <HStack width="100%" gap={8} vAlign="start">
+                <VStack ref={contentRef} gap={6} className="document-markdown">
                     {sections.map((section, index) => {
                         const markdown = (
                             <Markdown
-                                contentWidth={680}
-                                contentAlign="start"
-                                density="default"
                                 headingLevelStart={1}
                                 autolink="gfm"
                                 inlinePlugins={inlinePlugins}
@@ -227,18 +219,14 @@ export default function OutlinedMarkdown({
                             </Markdown>
                         );
 
-                        return section.sectionIndex == null ? (
-                            <div key={`preamble-${index}`}>{markdown}</div>
-                        ) : (
-                            <div
-                                key={`section-${section.sectionIndex}`}
-                                className={`document-section${section.sectionIndex > 0 ? ' document-section-divided' : ''}`}
-                            >
+                        return (
+                            <Fragment key={section.sectionIndex ?? `preamble-${index}`}>
+                                {Boolean(section.sectionIndex) && <Divider />}
                                 {markdown}
-                            </div>
+                            </Fragment>
                         );
                     })}
-                </div>
+                </VStack>
                 <VStack as="aside" gap={2} className="document-outline">
                     <Text type="label">On this page</Text>
                     {isOutlineReady && <Outline items={items} density="compact" label="On this page" />}

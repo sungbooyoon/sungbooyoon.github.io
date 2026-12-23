@@ -8,8 +8,10 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { HStack, StackItem, VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
+import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useResultsFade } from '../../hooks/useResultsFade';
 import type { PublicationBadge, PublicationEntry } from '../../utils/publication-utils';
 
 type PublicationLibraryProps = {
@@ -44,7 +46,6 @@ function PublicationAuthors({ authors }: { authors: string }) {
 function PublicationItem({ entry }: { entry: PublicationEntry }) {
     return (
         <ListItem
-            className="publication-list-item"
             label={
                 <VStack width="100%" gap={2}>
                     <VStack gap={1}>
@@ -108,8 +109,6 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
     const [query, setQuery] = useState('');
     const [filter, setFilter] = useState<PublicationFilter>('All');
     const [sort, setSort] = useState('newest');
-    const resultsRef = useRef<HTMLDivElement>(null);
-    const hasRenderedResults = useRef(false);
     const visibleEntries = useMemo(() => {
         const normalizedQuery = query.trim().toLocaleLowerCase();
         const filtered = entries.filter((entry) => {
@@ -134,31 +133,19 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
         return [...grouped].map(([year, groupedEntries]) => ({ label: String(year), entries: groupedEntries }));
     }, [sort, visibleEntries]);
 
-    useEffect(() => {
-        if (!hasRenderedResults.current) {
-            hasRenderedResults.current = true;
-            return;
-        }
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        const animation = resultsRef.current?.animate([{ opacity: 0.65 }, { opacity: 1 }], {
-            duration: 165,
-            easing: 'cubic-bezier(0.24, 1, 0.4, 1)'
-        });
-        return () => animation?.cancel();
-    }, [filter, sort]);
+    const resultsRef = useResultsFade(`${filter}|${sort}`);
 
     return (
-        <VStack width="100%" gap={8} className="publication-library">
+        <VStack width="100%" gap={8}>
             {intro && (
-                <Markdown contentWidth="100%" contentAlign="start" density="default" headingLevelStart={2} autolink="gfm">
+                <Markdown headingLevelStart={2} autolink="gfm">
                     {intro}
                 </Markdown>
             )}
 
             <VStack width="100%" gap={4}>
-                <HStack width="100%" gap={3} vAlign="end" wrap="wrap" className="publication-filter-toolbar">
-                    <StackItem size="fill" className="publication-search-field">
+                <HStack width="100%" gap={3} vAlign="end">
+                    <StackItem size="fill">
                         <TextInput
                             label="Search publications"
                             isLabelHidden
@@ -181,36 +168,22 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
                             { value: 'title', label: 'Title A–Z' }
                         ]}
                         size="md"
-                        width={160}
                     />
                 </HStack>
-                <HStack gap={1} wrap="wrap" aria-label="Filter publications" className="publication-type-filters">
-                    {filters.map((option) => {
-                        const isSelected = filter === option;
-                        return (
-                            <Button
-                                key={option}
-                                label={option}
-                                variant="ghost"
-                                size="md"
-                                aria-pressed={isSelected}
-                                className={`library-filter-button${isSelected ? ' is-selected' : ''}`}
-                                onClick={() => setFilter(option)}
-                            />
-                        );
-                    })}
+                <HStack gap={1} wrap="wrap" role="group" aria-label="Filter publications">
+                    {filters.map((option) => (
+                        <ToggleButton key={option} label={option} isPressed={filter === option} onPressedChange={() => setFilter(option)} />
+                    ))}
                 </HStack>
             </VStack>
 
-            <div ref={resultsRef} className="filter-results">
+            <VStack ref={resultsRef} width="100%">
                 {groups.length > 0 ? (
                     <VStack width="100%" gap={8}>
                         {groups.map((group) => (
-                            <VStack as="section" width="100%" gap={3} key={group.label} className="publication-year-group">
-                                <Heading level={2} type="display-3">
-                                    {group.label}
-                                </Heading>
-                                <List density="balanced" hasDividers>
+                            <VStack as="section" width="100%" gap={3} key={group.label}>
+                                <Heading level={2}>{group.label}</Heading>
+                                <List density="spacious" hasDividers>
                                     {group.entries.map((entry) => (
                                         <PublicationItem key={entry.id} entry={entry} />
                                     ))}
@@ -221,7 +194,7 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
                 ) : (
                     <EmptyState title="No publications found" description="Try another search or filter." headingLevel={2} />
                 )}
-            </div>
+            </VStack>
         </VStack>
     );
 }

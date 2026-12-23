@@ -30,9 +30,7 @@ export function PageStack({ children, gap = 10 }: PageStackProps) {
 export function PageHeader({ title, description, meta }: PageHeaderProps) {
     return (
         <VStack as="header" width="100%" gap={3}>
-            <Heading level={1} type="display-2">
-                {title}
-            </Heading>
+            <Heading level={1}>{title}</Heading>
             {description && (
                 <Text as="p" type="large" color="secondary">
                     {description}
@@ -57,7 +55,7 @@ export function ArticleSurface({ children }: PageStackProps) {
 
 export function MarkdownBody({ content }: { content: string }) {
     return (
-        <Markdown contentWidth={680} contentAlign="start" density="default" headingLevelStart={1} autolink="gfm">
+        <Markdown headingLevelStart={1} autolink="gfm">
             {content}
         </Markdown>
     );

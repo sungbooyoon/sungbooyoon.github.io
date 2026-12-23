@@ -23,9 +23,7 @@ export default function ProjectCarousel({ entries }: ProjectCarouselProps) {
     return (
         <VStack as="section" width="100%" gap={4}>
             <HStack width="100%" hAlign="between" vAlign="center" gap={4}>
-                <Heading level={2} type="display-3">
-                    Projects
-                </Heading>
+                <Heading level={2}>Projects</Heading>
                 <Button label="View all projects" href="/projects" variant="secondary" size="md" />
             </HStack>
             <Carousel aria-label="Featured projects" gap={3} hasSnap>
