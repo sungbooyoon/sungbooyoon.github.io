@@ -15,7 +15,7 @@ seo:
 ### {{organization:snu}} Ph.D. in Architectural Engineering
 
 Seoul National University, Seoul, South Korea  
-February 2027 (Expected)
+February 2027
 
 ### {{organization:snu}} M.S. in Architectural Engineering
 
