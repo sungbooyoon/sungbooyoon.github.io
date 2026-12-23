@@ -14,7 +14,7 @@ type PublicationEntry = {
     doi: string;
     imageSrc: string;
     imageAlt: string;
-    badges?: readonly ('Best Paper' | "Editor's Choice" | 'Invited')[];
+    badges?: readonly ('Best Paper' | "Editor's Choice" | 'Invited to Special Issue')[];
 };
 
 type SelectedPublicationsProps = {

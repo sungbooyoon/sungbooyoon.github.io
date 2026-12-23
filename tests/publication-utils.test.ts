@@ -28,3 +28,27 @@ test('keeps non-DOI pages separate from DOI links', () => {
     assert.equal(entries[0].doi, undefined);
     assert.equal(entries[0].venue, 'In Example Workshop 2024.');
 });
+
+test('does not classify non-refereed invited articles as journal papers', () => {
+    const markdown = `## 2022
+
+- Changbum R. Ahn, & Sungboo Yoon (2022). Intelligent Robots in Construction. *Review of Architecture and Building Science, 66*(10), 40-43. Invited article (non-refereed).`;
+
+    const { entries } = parsePublicationsMarkdown(markdown);
+
+    assert.equal(entries[0].type, 'Article');
+    assert.equal(entries[0].title, 'Intelligent Robots in Construction');
+    assert.equal(entries[0].venue, 'Review of Architecture and Building Science, 66(10), 40-43. Invited article (non-refereed).');
+});
+
+test('reads special issue invitations as a badge without changing the paper type', () => {
+    const markdown = `## 2024
+
+- Sungboo Yoon, & Changbum R. Ahn (2024). Example Paper. In *Example Workshop 2024*. {{badge:Invited to Special Issue}}`;
+
+    const { entries } = parsePublicationsMarkdown(markdown);
+
+    assert.deepEqual(entries[0].badges, ['Invited to Special Issue']);
+    assert.equal(entries[0].type, 'Conference');
+    assert.equal(entries[0].venue, 'In Example Workshop 2024.');
+});

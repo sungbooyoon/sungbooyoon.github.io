@@ -39,6 +39,20 @@ if (image?.src) {
     }
 }
 const canonicalURL = new URL(Astro.request.url, Astro.site);
+const person =
+    Astro.url.pathname === '/'
+        ? {
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Sungboo Yoon',
+              alternateName: '윤성부',
+              description: siteConfig.description,
+              url: new URL('/', Astro.site).toString(),
+              affiliation: { '@type': 'CollegeOrUniversity', name: 'Seoul National University', url: 'https://en.snu.ac.kr/' },
+              knowsAbout: ['Construction robotics', 'Human-robot interaction', 'Robot learning'],
+              sameAs: siteConfig.socialLinks?.map((link) => link.href)
+          }
+        : undefined;
 const favicon = await getImage({ src: avatarFavicon, width: 64, height: 64, format: 'png', fit: 'cover' });
 
 /**
@@ -88,3 +102,6 @@ function formatCanonicalURL(url: string | URL) {
 {description && <meta name="twitter:description" content={description} />}
 {resolvedImage?.src && <meta name="twitter:image" content={resolvedImage.src} />}
 {resolvedImage?.alt && <meta name="twitter:image:alt" content={resolvedImage.alt} />}
+
+<!-- Structured Data -->
+{person && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}

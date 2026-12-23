@@ -7,8 +7,8 @@ status: Completed
 period: '2021–2023'
 role: Lead Proposal Writer
 cover:
-  src: '../../assets/images/project-hri.jpg'
-  alt: LaserDex multimodal human-robot interface
+  src: '../../assets/images/hero1.jpg'
+  alt: Person in a hard hat pointing a handheld device toward a robot arm on a lift table
 tags:
   - Human-robot interface
   - Construction robotics
@@ -30,11 +30,11 @@ sources:
     url: https://ascelibrary.org/doi/10.1061/JCCEE5.CPENG-5715
 seo:
   image:
-    src: '../../assets/images/project-hri.jpg'
-    alt: Project preview
+    src: '../../assets/images/hero1.jpg'
+    alt: Person in a hard hat pointing a handheld device toward a robot arm on a lift table
 ---
 
-![Project preview](../../assets/images/project-hri.jpg)
+![Worker pointing to guide a robot arm toward a ceiling panel, then marking the exact spot with a laser pointer](../../assets/images/project-hri.jpg)
 
 > **TL;DR** This project develops intuitive multimodal interfaces for spatial tasking in construction robotics. By combining deictic gestures, laser pointing, and speech commands, the system enables workers to communicate distant spatial goals to robots without relying on low-level robot control.
 

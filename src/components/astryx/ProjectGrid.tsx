@@ -118,7 +118,7 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
 
             <div ref={resultsRef} className="filter-results">
                 {filteredEntries.length > 0 ? (
-                    <Grid columns={{ minWidth: 280, max: 3, repeat: 'fill' }} gap={4} width="100%">
+                    <Grid columns={{ minWidth: 280, repeat: 'fill' }} gap={4} width="100%">
                         {filteredEntries.map((entry) => (
                             <ClickableCard
                                 key={entry.href}

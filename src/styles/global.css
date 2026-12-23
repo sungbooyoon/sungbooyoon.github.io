@@ -165,7 +165,7 @@
     }
 
     .project-filter-button.is-selected {
-        background: var(--color-accent-muted) !important;
+        background: var(--color-neutral) !important;
     }
 
     .project-empty-state {
@@ -188,7 +188,7 @@
     }
 
     .library-filter-button.is-selected {
-        background: var(--color-accent-muted) !important;
+        background: var(--color-neutral) !important;
     }
 
     .publication-year-group > ul {

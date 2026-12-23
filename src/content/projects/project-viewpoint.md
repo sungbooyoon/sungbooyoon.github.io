@@ -7,8 +7,8 @@ status: Completed
 period: '2024–2026'
 role: Principal Investigator
 cover:
-  src: '../../assets/images/project-viewpoint1.jpg'
-  alt: VR-based viewpoint control for construction teleoperation
+  src: '../../assets/images/hero3.jpg'
+  alt: Two virtual robot arms welding a steel beam in a simulated building
 tags:
   - Teleoperation
   - Construction robotics
@@ -23,12 +23,12 @@ sources:
     url: https://doi.org/10.1016/j.aei.2025.103665
 seo:
   image:
-    src: '../../assets/images/project-viewpoint1.jpg'
-    alt: Project preview
+    src: '../../assets/images/hero3.jpg'
+    alt: Two virtual robot arms welding a steel beam in a simulated building
 ---
 
-![Project preview](../../assets/images/project-viewpoint1.jpg)
-![Project preview](../../assets/images/project-viewpoint2.jpg)
+![Virtual robot arms on a mobile lift, an operator with a VR headset and controller, and the operator's view of the weld](../../assets/images/project-viewpoint1.jpg)
+![Pipeline for learning viewpoint control, from data collection to training and prediction](../../assets/images/project-viewpoint2.jpg)
 
 > **TL;DR** This project studies how construction robot operators should view remote workspaces during teleoperation. It compares coupled, decoupled, and hybrid viewpoint control techniques and develops a learning-based model for user-aligned viewpoint transitions.
 

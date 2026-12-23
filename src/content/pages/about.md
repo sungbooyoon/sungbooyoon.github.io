@@ -5,10 +5,10 @@ seo:
   description: Learn more about Sungboo Yoon, including academic background and research interests in construction robotics and human-robot interaction.
   image:
     src: '../../assets/images/about.jpg'
-    alt: About
+    alt: Sungboo Yoon presenting at a podium beside a slide on a deictic gesture-based human-robot interface
 ---
 
-![About](../../assets/images/about.jpg)
+![Sungboo Yoon presenting at a podium beside a slide on a deictic gesture-based human-robot interface](../../assets/images/about.jpg)
 
 ## Education
 
@@ -53,7 +53,7 @@ Contributed to interdisciplinary research projects spanning AEC, robotics, elect
 Daewoo E&C  
 2018-2019
 
-Coordinated site safety, construction supervision, and inspection during the demolition of a 36,595 m2 children's education, cultural, assembly, and sports facility in Seongnam, South Korea.
+Coordinated site safety, construction supervision, and inspection during the demolition of a 36,595 m² children's education, cultural, assembly, and sports facility in Seongnam, South Korea.
 
 ### {{organization:police}} Sergeant
 
@@ -64,18 +64,18 @@ Coordinated daily situational monitoring, command oversight, and personnel deplo
 
 ## Honors, Awards & Fellowships
 
-- 2026: {{badge:Best Paper}} International Conference on Computing in Civil Engineering (i3CE 2026), 1st Place in the Research in Robotics, Sensing, and Human-Centered Computing
+- 2026: {{badge:Best Paper}} International Conference on Computing in Civil Engineering (i3CE 2026), 1st Place in the Research in Robotics, Sensing, and Human-Centered Computing  
   Paper Title: “Multi-Skill Robot Learning from Long-Horizon Expert Demonstrations: A Case Study of Joint Putty Application.” Yoon, S., Park, M., and Ahn, C. R. (2026).
 - 2024-2026: Ph.D. Fellowship, Basic Science Research Program, National Research Foundation of Korea (NRF)
 - 2025: Graduate Fellowship, Korean Society of Automation and Robotics in Construction (KSARC)
-- 2024: {{badge:Editor's Choice}} ASCE Journal of Computing in Civil Engineering
+- 2024: {{badge:Editor's Choice}} ASCE Journal of Computing in Civil Engineering  
   Paper Title: “LaserDex: Improvising Spatial Tasks Using Deictic Gestures and Laser Pointing for Human-Robot Collaboration in Construction.” Yoon, S., Park, M., and Ahn, C. R. (2024).
-- 2024: {{badge:Best Paper}} The 2024 Annual Conference of Korea Institute of Construction Engineering and Management (KICEM)
+- 2024: {{badge:Best Paper}} The 2024 Annual Conference of Korea Institute of Construction Engineering and Management (KICEM)  
   Paper Title: “Imitation Learning Framework for Construction Tasks Using Constraint Learning.” Shin, S., Yoon, S., Park, M., Ahn, C. R. (2024).
 - 2023: Graduate Fellowship, Foundation for Industrial Safety Partnerships
 - 2023: Graduate Fellowship, Engineering Research Foundation
 - 2022-2023: Academic Fellowship, Seoul National University
-- 2022: {{badge:Best Paper}} The 2022 Autumn Annual Conference of Architectural Institute of Korea (AIK)
+- 2022: {{badge:Best Paper}} The 2022 Autumn Annual Conference of Architectural Institute of Korea (AIK)  
   Paper Title: “Workspace-Aware 3D Mapping Framework for Social Navigation in Construction Sites.” Park, J., Yoon, S., Park, M., Ahn, C. R. (2022).
 - 2019-2022: Academic Fellowship, Seoul National University
 - 2020: Graduate Fellowship, Hanssem DBEW Research Foundation

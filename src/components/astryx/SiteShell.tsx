@@ -35,11 +35,11 @@ const linkedInIcon: BrandIconData = {
 };
 
 const socialIcons: Record<string, BrandIconData> = {
-    Github: siGithub,
+    GitHub: siGithub,
     YouTube: siYoutube,
     LinkedIn: linkedInIcon,
     'Google Scholar': siGooglescholar,
-    Orcid: siOrcid
+    ORCID: siOrcid
 };
 
 function BrandIcon({ icon }: { icon: BrandIconData }) {

@@ -113,7 +113,7 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
     const visibleEntries = useMemo(() => {
         const normalizedQuery = query.trim().toLocaleLowerCase();
         const filtered = entries.filter((entry) => {
-            const isAwarded = entry.badges.some((badge) => badge === 'Best Paper' || badge === "Editor's Choice" || badge === 'Invited');
+            const isAwarded = entry.badges.some((badge) => badge === 'Best Paper' || badge === "Editor's Choice" || badge === 'Invited to Special Issue');
             const matchesFilter =
                 filter === 'All' || entry.type === filter || (filter === 'Awarded' && isAwarded) || (filter === 'With video' && Boolean(entry.video));
             const searchableText = [entry.title, entry.authors, entry.venue, entry.year, ...entry.badges].join(' ').toLocaleLowerCase();

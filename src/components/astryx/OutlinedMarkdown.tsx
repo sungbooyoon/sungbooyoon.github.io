@@ -30,7 +30,7 @@ type MarkdownSection = {
 const markdownImagePattern = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
 
 const awardBadgePlugin: MarkdownInlinePlugin = {
-    pattern: /\{\{badge:(Best Paper|Editor's Choice|Invited)\}\}/g,
+    pattern: /\{\{badge:(Best Paper|Editor's Choice|Invited to Special Issue)\}\}/g,
     render: (match, key) => (
         <Badge key={key} label={match[1]} variant={match[1] === 'Best Paper' ? 'yellow' : match[1] === "Editor's Choice" ? 'red' : 'blue'} />
     )
@@ -156,7 +156,7 @@ export default function OutlinedMarkdown({
         if (!enableLightbox || !contentRef.current) return;
 
         const root = contentRef.current;
-        const images = [...root.querySelectorAll<HTMLImageElement>('img')];
+        const images = [...root.querySelectorAll<HTMLImageElement>('img')].filter((image) => !image.closest('.about-organization-icon'));
         const openImage = (image: HTMLImageElement) => {
             const imageIndex = images.indexOf(image);
             if (imageIndex < 0) return;

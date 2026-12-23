@@ -1,4 +1,4 @@
-export type PublicationBadge = 'Best Paper' | "Editor's Choice" | 'Invited';
+export type PublicationBadge = 'Best Paper' | "Editor's Choice" | 'Invited to Special Issue';
 
 export type PublicationEntry = {
     id: string;
@@ -6,7 +6,7 @@ export type PublicationEntry = {
     authors: string;
     title: string;
     venue: string;
-    type: 'Journal' | 'Conference' | 'Preprint';
+    type: 'Journal' | 'Conference' | 'Preprint' | 'Article';
     doi?: string;
     link?: string;
     video?: string;
@@ -18,10 +18,11 @@ export type PublicationPageData = {
     entries: PublicationEntry[];
 };
 
-const badgePattern = /\{\{badge:(Best Paper|Editor's Choice|Invited)\}\}/g;
+const badgePattern = /\{\{badge:(Best Paper|Editor's Choice|Invited to Special Issue)\}\}/g;
 const actionPattern = /\[(DOI|Link|Video)\]\(([^)]+)\)/g;
 const conferencePattern = /\b(conference|workshop|isarc|proceedings)\b/i;
 const preprintPattern = /\b(preprint|ssrn)\b/i;
+const invitedArticlePattern = /\binvited article\b/i;
 
 function stripMarkdown(value: string) {
     return value.replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
@@ -40,9 +41,11 @@ function createEntry(raw: string, fallbackYear: number, index: number): Publicat
     const venue = stripMarkdown(titleAndVenue?.[2] ?? '');
     const type = preprintPattern.test(venue)
         ? 'Preprint'
-        : titleAndVenue?.[2]?.startsWith('In ') || conferencePattern.test(venue)
-          ? 'Conference'
-          : 'Journal';
+        : invitedArticlePattern.test(venue)
+          ? 'Article'
+          : titleAndVenue?.[2]?.startsWith('In ') || conferencePattern.test(venue)
+            ? 'Conference'
+            : 'Journal';
 
     return {
         id: `${year}-${index}-${title

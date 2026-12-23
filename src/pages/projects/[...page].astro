@@ -36,7 +36,11 @@ const entries = await Promise.all(
 );
 ---
 
-<BaseLayout title="Projects" description="Explore a diverse portfolio showcasing my passion and expertise" showHeader={false}>
+<BaseLayout
+    title="Projects"
+    description="Research projects by Sungboo Yoon on construction teleoperation, human-robot collaboration, extended reality, and modular construction."
+    showHeader={false}
+>
     <PageStack gap={8}>
         <PageHeader title="Projects" />
         <ProjectGrid client:load entries={entries} />
