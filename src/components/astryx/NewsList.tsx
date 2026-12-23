@@ -1,3 +1,4 @@
+import { Markdown } from '@astryxdesign/core/Markdown';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import { VStack } from '@astryxdesign/core/Stack';
 import { Heading } from '@astryxdesign/core/Text';
@@ -16,7 +17,7 @@ export default function NewsList({ items }: NewsListProps) {
             <MetadataList>
                 {items.map((item) => (
                     <MetadataListItem key={`${item.date}-${item.text}`} label={item.date}>
-                        {item.text}
+                        <Markdown display="inline">{item.text}</Markdown>
                     </MetadataListItem>
                 ))}
             </MetadataList>
