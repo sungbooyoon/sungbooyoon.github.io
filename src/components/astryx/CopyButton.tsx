@@ -21,5 +21,33 @@ export default function CopyButton({ value }: CopyButtonProps) {
 
     const label = status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy unavailable' : 'Share';
 
-    return <Button label={label} variant="secondary" size="md" icon={<Icon icon={status === 'copied' ? 'check' : 'copy'} size="sm" />} onClick={copy} />;
+    const isCopied = status === 'copied';
+
+    return (
+        <Button
+            label={label}
+            variant="secondary"
+            size="md"
+            icon={
+                <span className="state-swap">
+                    <span data-active={!isCopied}>
+                        <Icon icon="copy" size="sm" />
+                    </span>
+                    <span data-active={isCopied}>
+                        <Icon icon="check" size="sm" />
+                    </span>
+                </span>
+            }
+            onClick={copy}
+        >
+            {status === 'failed' ? (
+                label
+            ) : (
+                <span className="state-swap">
+                    <span data-active={!isCopied}>Share</span>
+                    <span data-active={isCopied}>Copied</span>
+                </span>
+            )}
+        </Button>
+    );
 }

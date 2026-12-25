@@ -74,6 +74,16 @@ function formatCanonicalURL(url: string | URL) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title>
+
+<!-- Fade between pages. Inline, because a page that appears before its stylesheet loads would skip the fade. -->
+<style is:inline>
+    @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+            navigation: auto;
+            types: page;
+        }
+    }
+</style>
 <meta name="generator" content={Astro.generator} />
 
 <!-- Fonts -->

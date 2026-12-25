@@ -32,7 +32,9 @@ export default function SelectedPublications({ entries }: SelectedPublicationsPr
                     variant="ghost"
                     size="md"
                     endContent={<Icon icon="chevronRight" size="sm" color="inherit" />}
-                />
+                >
+                    View all<span className="wide-only"> publications</span>
+                </Button>
             </HStack>
             <Grid columns={{ minWidth: 280, repeat: 'fit' }} gap={4} width="100%">
                 {entries.map((entry) => (
@@ -73,7 +75,9 @@ export default function SelectedPublications({ entries }: SelectedPublicationsPr
                                 </VStack>
                                 <HStack gap={1} vAlign="center">
                                     <Text type="label">Open DOI</Text>
-                                    <Icon icon="externalLink" size="sm" color="inherit" className="media-card-cta-icon" />
+                                    <span className="media-card-cta-icon">
+                                        <Icon icon="externalLink" size="sm" color="inherit" />
+                                    </span>
                                 </HStack>
                             </VStack>
                         </VStack>

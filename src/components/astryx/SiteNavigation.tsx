@@ -11,6 +11,7 @@ import { createStaticSource, type SearchableItem } from '@astryxdesign/core/Type
 import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { useEffect, useMemo, useState } from 'react';
 import { siGooglescholar } from 'simple-icons';
+import { prefersReducedMotion } from '../../utils/motion-utils';
 
 type NavLink = {
     text: string;
@@ -45,6 +46,15 @@ function isSelected(pathname: string, href: string) {
 function applyTheme(mode: 'light' | 'dark') {
     document.documentElement.dataset.theme = mode;
     window.localStorage.setItem(THEME_STORAGE_KEY, mode);
+}
+
+/** Cross-fade the whole page between themes where the browser supports it. */
+function transitionTheme(mode: 'light' | 'dark') {
+    if (!('startViewTransition' in document) || prefersReducedMotion()) {
+        applyTheme(mode);
+        return;
+    }
+    document.startViewTransition(() => applyTheme(mode));
 }
 
 function ScholarIcon() {
@@ -89,10 +99,21 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
         return () => window.removeEventListener('keydown', openSearch);
     }, []);
 
+    // Going back can restore the page as it was left, with the menu or search still open.
+    useEffect(() => {
+        const closeOverlays = (event: PageTransitionEvent) => {
+            if (!event.persisted) return;
+            setIsMobileOpen(false);
+            setIsSearchOpen(false);
+        };
+        window.addEventListener('pageshow', closeOverlays);
+        return () => window.removeEventListener('pageshow', closeOverlays);
+    }, []);
+
     const toggleTheme = () => {
         const nextIsDark = !isDark;
         setIsDark(nextIsDark);
-        applyTheme(nextIsDark ? 'dark' : 'light');
+        transitionTheme(nextIsDark ? 'dark' : 'light');
     };
 
     const navigateToSearchItem = (id: string) => {
@@ -117,8 +138,13 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
             variant="ghost"
             size="sm"
             icon={
-                <span key={isDark ? 'sun' : 'moon'} className="theme-toggle-icon">
-                    <Icon icon={isDark ? SunIcon : MoonIcon} color="inherit" size="sm" />
+                <span className="state-swap">
+                    <span className="theme-toggle-moon">
+                        <Icon icon={MoonIcon} color="inherit" size="sm" />
+                    </span>
+                    <span className="theme-toggle-sun">
+                        <Icon icon={SunIcon} color="inherit" size="sm" />
+                    </span>
                 </span>
             }
             onClick={toggleTheme}
@@ -188,13 +214,12 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
                                 variant="ghost"
                                 size="sm"
                                 icon={<Icon icon="menu" color="inherit" size="sm" />}
-                                tooltip="Open navigation"
                                 onClick={() => setIsMobileOpen(true)}
                             />
                         </HStack>
                     }
                 />
-                <MobileNav isOpen={isMobileOpen} onOpenChange={setIsMobileOpen} header={navHeading} label="Navigation">
+                <MobileNav isOpen={isMobileOpen} onOpenChange={setIsMobileOpen} header={navHeading} label="Navigation" side="end">
                     <SideNavSection title="Navigation" isHeaderHidden>
                         {links.map((link) => {
                             const isExternal = link.href.startsWith('http');

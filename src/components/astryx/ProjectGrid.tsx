@@ -11,7 +11,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { Token } from '@astryxdesign/core/Token';
 import { useMemo, useState } from 'react';
-import { useResultsFade } from '../../hooks/useResultsFade';
+import { useResultsTransition } from '../../hooks/useResultsTransition';
 import { slugify } from '../../utils/common-utils';
 
 export type ProjectGridEntry = {
@@ -51,7 +51,7 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
         });
     }, [entries, query, selectedTag, sort]);
 
-    const resultsRef = useResultsFade(`${selectedTag}|${sort}`);
+    const resultsRef = useResultsTransition(`${selectedTag}|${sort}`, '.media-card');
 
     return (
         <VStack width="100%" gap={4}>
@@ -82,7 +82,7 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                 />
             </HStack>
 
-            <HStack gap={1} wrap="wrap" role="group" aria-label="Filter projects by tag">
+            <HStack gap={1} wrap="wrap" className="filter-row" role="group" aria-label="Filter projects by tag">
                 {['All', ...tags].map((tag) => (
                     <ToggleButton key={tag} label={tag} isPressed={selectedTag === tag} onPressedChange={() => setSelectedTag(tag)} />
                 ))}
@@ -140,12 +140,9 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                                         )}
                                         <HStack gap={1} vAlign="center">
                                             <Text type="label">{entry.isExternal ? 'Open external project' : 'View project'}</Text>
-                                            <Icon
-                                                icon={entry.isExternal ? 'externalLink' : 'chevronRight'}
-                                                size="sm"
-                                                color="inherit"
-                                                className="media-card-cta-icon"
-                                            />
+                                            <span className="media-card-cta-icon">
+                                                <Icon icon={entry.isExternal ? 'externalLink' : 'chevronRight'} size="sm" color="inherit" />
+                                            </span>
                                         </HStack>
                                     </VStack>
                                 </VStack>

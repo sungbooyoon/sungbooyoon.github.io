@@ -73,7 +73,7 @@ export default function SiteShell({ title, subtitle, avatarSrc, showHeader = tru
                                         </Text>
                                     )}
                                     {socialLinks.length > 0 && (
-                                        <HStack gap={1} wrap="wrap">
+                                        <HStack gap={1} wrap="wrap" className="site-social-links">
                                             {socialLinks.map((link) => {
                                                 const icon = socialIcons[link.text];
                                                 return (

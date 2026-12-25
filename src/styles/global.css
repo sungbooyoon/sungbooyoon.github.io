@@ -5,9 +5,57 @@
 @import '@astryxdesign/core/astryx.css';
 @import '../themes/site.css';
 
+/* Page transitions are turned on in BaseHead.astro. */
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-duration: var(--duration-medium);
+    animation-timing-function: var(--ease-standard);
+}
+
+/* The old page leaves before the new one appears, so their text never overlaps. Theme changes keep the cross-fade. */
+html:active-view-transition-type(page) {
+    &::view-transition {
+        background: var(--color-background-surface);
+    }
+
+    &::view-transition-old(root) {
+        animation: page-fade-out var(--duration-fast-min) var(--ease-standard) both;
+    }
+
+    &::view-transition-new(root) {
+        animation: page-fade-in var(--duration-medium) var(--ease-standard) var(--duration-fast-min) both;
+    }
+
+    /* Choosing a page in the mobile menu slides the menu away as the page changes. */
+    &::view-transition-old(mobile-menu) {
+        animation: mobile-menu-out var(--duration-medium) var(--ease-standard) both;
+    }
+}
+
+@keyframes mobile-menu-out {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes page-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
 @layer base {
     body {
-        background: var(--color-background-body);
+        /* Matches the app shell, so overscroll and browser bars show no seam. */
+        background: var(--color-background-surface);
         color: var(--color-text-primary);
         font-family: var(--font-family-body);
     }
@@ -50,6 +98,43 @@
         background: color-mix(in srgb, var(--color-background-surface) 80%, transparent);
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
+        /* Keeps the header still while the page fades. On a parent element, this would disable the blur. */
+        view-transition-name: site-header;
+    }
+
+    /* The menu covers the header, so leave the header in the page while the menu is open. */
+    html:has(.astryx-mobile-nav[open]) .astryx-top-nav {
+        view-transition-name: none;
+    }
+
+    /*
+     * MobileNav toggles display along with its slide, which skips the animation both ways.
+     * Start from the closed position, and stay displayed until the slide out ends.
+     */
+    .astryx-mobile-nav {
+        /* Not scrollable, or focusing the off-screen menu would scroll it straight into view. */
+        overflow: clip;
+        transition:
+            display var(--duration-medium) allow-discrete,
+            overlay var(--duration-medium) allow-discrete;
+    }
+
+    .astryx-mobile-nav > * {
+        view-transition-name: mobile-menu;
+    }
+
+    @starting-style {
+        .astryx-mobile-nav > * {
+            transform: translateX(100%);
+        }
+
+        .astryx-mobile-nav::backdrop {
+            opacity: 0;
+        }
+    }
+
+    .astryx-mobile-nav .astryx-side-nav-item {
+        min-height: var(--spacing-11);
     }
 
     .site-about-button {
@@ -78,7 +163,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform var(--duration-fast-max) var(--ease-standard);
+        transition: transform var(--duration-medium-max) var(--ease-standard);
     }
 
     /* Logos are drawn for a light surface, so keep one in dark mode. */
@@ -87,17 +172,49 @@
         background: var(--color-background-surface);
     }
 
+    /* A wrapper, because Icon drops custom class names. */
     .media-card-cta-icon {
-        transition: transform var(--duration-fast-max) var(--ease-standard);
+        display: inline-flex;
+        transition: transform var(--duration-medium-min) var(--ease-standard);
     }
 
-    @media (hover: hover) and (pointer: fine) {
+    /* Press down quickly, then ease back without overshooting. */
+    .astryx-button {
+        transition-duration: var(--duration-medium-min);
+    }
+
+    .astryx-clickable-card {
+        transition:
+            transform var(--duration-medium-min) var(--ease-standard),
+            box-shadow var(--duration-medium-min) var(--ease-standard);
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
         .media-card:hover .media-card-image {
-            transform: scale(1.02);
+            transform: scale(1.03);
         }
 
         .media-card:hover .media-card-cta-icon {
-            transform: translateX(var(--spacing-0-5));
+            transform: translateX(var(--spacing-1));
+        }
+
+        /* The carousel clips its cards, so only cards in a grid lift. */
+        .media-card:not([data-variant='transparent']):hover:not(.astryx-carousel *) {
+            transform: translateY(calc(-1 * var(--spacing-0-5)));
+            box-shadow: var(--shadow-med);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .astryx-button:active:not(:disabled, [aria-disabled='true']) {
+            transform: scale(0.96);
+            transition-duration: var(--duration-fast-min);
+        }
+
+        /* Specific enough to beat the hover lift. Pressing a tag inside the card does not press the card. */
+        .astryx-clickable-card.astryx-clickable-card.astryx-clickable-card:active:not(:has(.astryx-token:active)) {
+            transform: scale(0.985);
+            transition-duration: var(--duration-fast-min);
         }
     }
 
@@ -111,46 +228,63 @@
         vertical-align: middle;
     }
 
-    .theme-toggle-icon {
+    /* Two states share one grid cell, so swapping them cross-fades without changing the size. */
+    .state-swap {
+        display: inline-grid;
+        place-items: center;
+    }
+
+    .state-swap > * {
         display: inline-flex;
-        animation: theme-toggle-icon-in var(--duration-fast-max) var(--ease-standard) both;
+        grid-area: 1 / 1;
+        transition:
+            opacity var(--duration-medium-min) var(--ease-standard),
+            transform var(--duration-medium-min) var(--ease-standard);
     }
 
-    @keyframes theme-toggle-icon-in {
-        from {
+    .state-swap > [data-active='false'] {
+        opacity: 0;
+    }
+
+    /* Driven by the page theme rather than React state, so the right icon shows before hydration. */
+    .theme-toggle-sun {
+        opacity: 0;
+        transform: rotate(-45deg);
+    }
+
+    html[data-theme='dark'] .theme-toggle-sun {
+        opacity: 1;
+        transform: none;
+    }
+
+    html[data-theme='dark'] .theme-toggle-moon {
+        opacity: 0;
+        transform: rotate(45deg);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .theme-toggle-sun {
+            opacity: 1;
+            transform: none;
+        }
+
+        html:not([data-theme]) .theme-toggle-moon {
             opacity: 0;
-            transform: rotate(-20deg) scale(0.92);
-        }
-
-        to {
-            opacity: 1;
-            transform: rotate(0deg) scale(1);
-        }
-    }
-
-    @keyframes theme-toggle-icon-fade {
-        from {
-            opacity: 0.5;
-        }
-
-        to {
-            opacity: 1;
+            transform: rotate(45deg);
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
         .media-card-image,
-        .media-card-cta-icon {
+        .media-card-cta-icon,
+        .astryx-button,
+        .astryx-clickable-card,
+        .astryx-mobile-nav,
+        .state-swap > * {
             transition: none;
         }
 
-        .theme-toggle-icon {
-            animation-name: theme-toggle-icon-fade;
-            animation-duration: var(--duration-fast);
-        }
-
-        .media-card:hover .media-card-image,
-        .media-card:hover .media-card-cta-icon {
+        .astryx-button:active {
             transform: none;
         }
     }
@@ -197,7 +331,60 @@
         object-fit: contain;
     }
 
+    /* Touch screens: larger tap areas around small controls, without changing how they look. */
+    @media (pointer: coarse) {
+        .astryx-button,
+        .astryx-top-nav-heading,
+        .site-footer-links .astryx-link {
+            position: relative;
+        }
+
+        .astryx-button::before,
+        .astryx-top-nav-heading::before,
+        .site-footer-links .astryx-link::before {
+            content: '';
+            position: absolute;
+            inset-block: calc(-1 * var(--spacing-1));
+            inset-inline: calc(-1 * var(--spacing-0-5));
+        }
+
+        .astryx-top-nav .astryx-button::before,
+        .astryx-top-nav-heading::before,
+        .site-social-links .astryx-button::before {
+            inset-block: calc(-1 * var(--spacing-2));
+        }
+
+        .site-footer-links .astryx-link::before {
+            inset-block: calc(-1 * var(--spacing-1-5));
+        }
+
+        .filter-row {
+            row-gap: var(--spacing-2);
+        }
+
+        [role='option'] {
+            min-height: var(--spacing-11);
+        }
+
+        /* Buttons and cards show their own pressed state. */
+        .astryx-button,
+        .astryx-clickable-card,
+        .astryx-clickable-card :is(a, button),
+        .astryx-side-nav-item {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Keyboard hints */
+        .astryx-command-palette-footer {
+            display: none;
+        }
+    }
+
     @media (width < 48rem) {
+        .wide-only {
+            display: none;
+        }
+
         .site-desktop-navigation,
         .document-outline {
             display: none;

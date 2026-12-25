@@ -13,6 +13,7 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
 import { Children, Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { prefersReducedMotion } from '../../utils/motion-utils';
 
 type OutlinedMarkdownProps = {
     content: string;
@@ -186,20 +187,19 @@ export default function OutlinedMarkdown({
         const target = document.getElementById(id);
         if (!target) return;
         window.history.replaceState(null, '', `#${id}`);
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     };
 
     return (
         <>
-            {isOutlineReady && items.length > 0 && (
+            {items.length > 0 && (
                 <VStack width="100%" className="document-outline-mobile">
                     <Selector
                         label="On this page"
-                        isLabelHidden
                         options={items.map((item) => ({ value: item.id, label: item.label }))}
                         value={mobileOutlineId || items[0]?.id}
                         onChange={navigateToOutline}
-                        size="sm"
+                        size="md"
                         width="100%"
                     />
                 </VStack>

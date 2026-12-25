@@ -34,7 +34,8 @@ const searchItems = [
             }
         </script>
     </head>
-    <body>
+    {/* iOS Safari shows pressed states only on pages that listen for touches. */}
+    <body ontouchstart="">
         <SiteShell
             title={siteConfig.title}
             subtitle={siteConfig.subtitle}

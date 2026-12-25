@@ -11,7 +11,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
 import { useMemo, useState } from 'react';
-import { useResultsFade } from '../../hooks/useResultsFade';
+import { useResultsTransition } from '../../hooks/useResultsTransition';
 import type { PublicationBadge, PublicationEntry } from '../../utils/publication-utils';
 
 type PublicationLibraryProps = {
@@ -133,7 +133,7 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
         return [...grouped].map(([year, groupedEntries]) => ({ label: String(year), entries: groupedEntries }));
     }, [sort, visibleEntries]);
 
-    const resultsRef = useResultsFade(`${filter}|${sort}`);
+    const resultsRef = useResultsTransition(`${filter}|${sort}`, 'h2, li');
 
     return (
         <VStack width="100%" gap={8}>
@@ -170,7 +170,7 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
                         size="md"
                     />
                 </HStack>
-                <HStack gap={1} wrap="wrap" role="group" aria-label="Filter publications">
+                <HStack gap={1} wrap="wrap" className="filter-row" role="group" aria-label="Filter publications">
                     {filters.map((option) => (
                         <ToggleButton key={option} label={option} isPressed={filter === option} onPressedChange={() => setFilter(option)} />
                     ))}
