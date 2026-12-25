@@ -121,9 +121,7 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                                                 {entry.isExternal && (
                                                     <Badge label="External" variant="blue" icon={<Icon icon="externalLink" size="sm" color="inherit" />} />
                                                 )}
-                                                <Text type="supporting" color="secondary">
-                                                    {entry.status}
-                                                </Text>
+                                                <Badge label={entry.status} variant={entry.status === 'Active' ? 'success' : 'neutral'} />
                                             </HStack>
                                         </HStack>
                                         {entry.description && (
