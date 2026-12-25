@@ -43,5 +43,3 @@ Work on a construction site often changes on the spot, but today's construction 
 To address this, we developed LaserDex, an interface that combines pointing, a laser pointer, and voice commands. The worker first points to send the robot to the right area, then uses the laser to draw the exact outline of the task, such as an opening to be cut in drywall. The robot tracks the laser dot, smooths the line, and fits a clean shape to it. In a user study with a robot arm, participants outlined openings faster and more accurately with LaserDex than with a handheld controller. We also studied how a robot can recognize the simple marks that workers draw on site, such as circles, lines, and rectangles.
 
 Credits: Sungboo Yoon, Chaeeun Lee, Jinsik Park, Yeseul Kim, Moonseo Park, and Changbum R. Ahn. Funded by Seoul National University.
-
-![Person pointing up at the ceiling in front of a depth camera on a small mobile robot](../../assets/images/effects-spatial-communication.jpg)
