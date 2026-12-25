@@ -1,6 +1,6 @@
 ---
 title: 'Multimodal Interface for Human-Robot Collaboration in Construction'
-description: We built an interface that lets construction workers show a robot where to work by pointing, tracing with a laser pointer, and speaking.
+description: We built an interface that lets construction workers show a robot where to work by pointing, drawing with a laser pointer, and speaking.
 publishDate: 'Dec 31 2024'
 updatedDate: 'Dec 25 2026'
 status: Completed
@@ -34,16 +34,14 @@ seo:
     alt: Person in a hard hat pointing a handheld device toward a robot arm on a lift table
 ---
 
-> **TL;DR** We built an interface that lets construction workers show a robot where to work by pointing, tracing with a laser pointer, and speaking.
+> **TL;DR** We built an interface that lets construction workers show a robot where to work by pointing, drawing with a laser pointer, and speaking.
 
 ![Worker pointing to guide a robot arm toward a ceiling panel, then marking the exact spot with a laser pointer](../../assets/images/project-hri.jpg)
 
-Plans often change on a construction site, so workers need a quick way to tell a robot where to go next. Handheld controllers and teach pendants, the control panels used to program robot arms, take training. Pointing is more natural, but it is imprecise. In our first study, when a person pointed at a wall or ceiling, the robot's estimate of the target was off by 0.767 m on average. Our next study found that performance dropped as the person and the robot moved farther apart.
+Work on a construction site often changes on the spot, but today's construction robots have trouble understanding instructions that workers give in the moment. Handheld controllers take training and make the operator steer every movement. Pointing by hand comes naturally, but people are not very accurate when they point at something far away, and our experiments showed that robots also read pointing gestures less reliably as the distance grows.
 
-LaserDex, the interface we developed, therefore uses pointing only for the first step. The worker points to send the robot to the general area, then traces the exact target with a laser pointer. The robot detects the laser spot, smooths the traced path, and fits a shape to it. Spoken commands start the motion and the task.
+To address this, we developed LaserDex, an interface that combines pointing, a laser pointer, and voice commands. The worker first points to send the robot to the right area, then uses the laser to draw the exact outline of the task, such as an opening to be cut in drywall. The robot tracks the laser dot, smooths the line, and fits a clean shape to it. In a user study with a robot arm, participants outlined openings faster and more accurately with LaserDex than with a handheld controller. We also studied how a robot can recognize the simple marks that workers draw on site, such as circles, lines, and rectangles.
 
-We tested LaserDex with 11 participants, who marked rectangular openings to be cut in drywall. We scored how well each marked opening overlapped the intended one, where 1 is a perfect match. LaserDex scored 0.830 and a handheld controller scored 0.514. With LaserDex, the center of the marked opening was off by 11.4 mm.
+Credits: Sungboo Yoon, Chaeeun Lee, Jinsik Park, Yeseul Kim, Moonseo Park, and Changbum R. Ahn. Funded by Seoul National University.
 
 ![Person pointing up at the ceiling in front of a depth camera on a small mobile robot](../../assets/images/effects-spatial-communication.jpg)
-
-Credits: Sungboo Yoon, Yeseul Kim, Jinsik Park, Chaeeun Lee, Moonseo Park, and Changbum R. Ahn. Funded by Seoul National University.

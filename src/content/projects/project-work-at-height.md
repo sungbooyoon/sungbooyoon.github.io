@@ -1,6 +1,6 @@
 ---
 title: 'XR-Based Human-Robot Collaboration for Work at Height'
-description: We are developing robots that weld, paint, and spray fireproofing at height while workers supervise and control them remotely.
+description: We are developing robots that weld, paint, and spray fireproofing at height, so that people can work with them remotely from a safer place.
 publishDate: 'May 2 2026'
 updatedDate: 'Dec 25 2026'
 status: Active
@@ -19,14 +19,12 @@ sources:
     url: https://cem.snu.ac.kr/research/multipurpose-robotic-platform-xr-based-human/
 ---
 
-> **TL;DR** We are developing robots that weld, paint, and spray fireproofing at height while workers supervise and control them remotely.
+> **TL;DR** We are developing robots that weld, paint, and spray fireproofing at height, so that people can work with them remotely from a safer place.
 
 ![Illustration of two operators in XR headsets controlling a welding robot on a boom lift](../../assets/images/project-work-at-height.jpg)
 
-Falls account for more than half of the fatal accidents in the construction industry. This project aims to move workers away from that risk by having robots do three common jobs at height: welding, painting, and spraying fireproof coating.
+Welding, painting, and spraying fireproof coating on a construction site often mean working high above the ground, where falls are one of the most serious safety risks. This project develops robots that go up in place of people for these three tasks. The robots do part of the work on their own, and people can control them remotely through extended reality (XR), which includes virtual and augmented reality.
 
-The robots do part of the work autonomously, and workers can control them remotely through extended reality (XR), which covers virtual and augmented reality. Each robot is built on a modular platform with a mobile base, a lift, and a robot arm, along with the sensing and navigation it needs to move around a site. An operating system assigns tasks to multiple robots using a digital twin, a virtual copy of the site and the robots.
+The robots share a modular platform made of a mobile base, a lift, and a robot arm, so it can be adapted to different tasks. They use sensors to understand their surroundings and move around the site. An operating system plans the work and assigns tasks to several robots with the help of a digital twin, a virtual copy of the real site.
 
-The target speeds are 18.8 cm/min for welding, 8.9 m² per hour for painting, and 11.2 m² per hour for fireproof spraying. We plan to test the robots at a facility in Gimje, South Korea, that replicates real construction conditions, and then on live projects.
-
-Credits: Construction Engineering & Management Lab, Seoul National University, with project partners. Funded by the Ministry of Land, Infrastructure and Transport and the Ministry of Trade, Industry and Energy, South Korea.
+Credits: Construction Engineering & Management Lab, Seoul National University. Funded by the Ministry of Land, Infrastructure and Transport and the Ministry of Trade, Industry and Energy, South Korea.

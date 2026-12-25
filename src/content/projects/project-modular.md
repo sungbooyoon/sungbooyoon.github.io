@@ -1,6 +1,6 @@
 ---
-title: 'Crane Planning and Site Management for Modular Construction'
-description: We developed a model that plans tower crane layouts for tall modular buildings, and an information system for managing their construction.
+title: 'Modular Construction'
+description: We developed a way to plan tower cranes for tall modular buildings, and a web-based system for managing their construction.
 publishDate: 'Jun 30 2023'
 updatedDate: 'Dec 25 2026'
 status: Completed
@@ -19,14 +19,12 @@ sources:
     url: https://doi.org/10.6106/KJCEM.2021.22.1.036
 ---
 
-> **TL;DR** We developed a model that plans tower crane layouts for tall modular buildings, and an information system for managing their construction.
+> **TL;DR** We developed a way to plan tower cranes for tall modular buildings, and a web-based system for managing their construction.
 
 ![Crane lifting a modular unit into place on a building under construction](../../assets/images/project-modular.jpg)
 
-In modular construction, box-shaped units are made in a factory and then lifted into place on site, so the work depends heavily on cranes. Taller modular buildings use several tower cranes at once. The number of cranes, their type, and their location affect the cost, duration, safety, and productivity of a project, and the cranes must not interfere with one another.
+In modular construction, box-shaped units are made in a factory and stacked on site by crane. The units are heavy, so the number, type, and location of the cranes strongly affect the cost and safety of a project. As modular buildings get taller, sites use several tower cranes at once, and it becomes hard to plan them from experience alone. We developed an optimization model that chooses how many cranes to use, which models, and where to place them. It looks for layouts that are inexpensive and also keep the areas covered by different cranes from overlapping too much. In a case study of an apartment complex, the model found a layout that was better on both counts than one planned from experience.
 
-We built an optimization model that decides how many cranes to use, which models to choose, and where to place them. It searches for layouts that keep both the cost and the interference between cranes low. These two goals can conflict, because the cheapest layout is not always the one with the least interference, so the model considers them together.
+We also designed MoMIS, a web-based system that brings scheduling, lifting plans, quality, and safety management into one place, and examined its use on a modular housing project built to demonstrate the technology.
 
-The project also produced MoMIS (Modular Construction Management and Information System), which was validated on a 13-story demonstration project.
-
-Credits: Sungboo Yoon, Moonseo Park, Minhyuk Jung, Hosang Hyun, and Suho Ahn (crane layout model). Part of a national research project that ran from 2014 to 2023, funded by the Korea Agency for Infrastructure Technology Advancement (KAIA).
+Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon, Moonseo Park, Minhyuk Jung, Hosang Hyun, and Suho Ahn (crane layout model). Funded by the Korea Agency for Infrastructure Technology Advancement (KAIA).

@@ -1,6 +1,6 @@
 ---
 title: 'Viewpoint Control for Teleoperation in Construction'
-description: We studied how people should control the camera when they operate a construction robot remotely, and trained a model to predict when they want to switch views.
+description: We studied how operators should control the camera when they weld with a remote robot, and trained a model to predict when they want to switch views.
 publishDate: 'Dec 31 2025'
 updatedDate: 'Dec 25 2026'
 status: Completed
@@ -27,18 +27,18 @@ seo:
     alt: Two virtual robot arms welding a steel beam in a simulated building
 ---
 
-> **TL;DR** We studied how people should control the camera when they operate a construction robot remotely, and trained a model to predict when they want to switch views.
+> **TL;DR** We studied how operators should control the camera when they weld with a remote robot, and trained a model to predict when they want to switch views.
 
 ![Virtual robot arms on a mobile lift, an operator with a VR headset and controller, and the operator's view of the weld](../../assets/images/project-viewpoint1.jpg)
 
-People who operate a robot remotely depend on its camera to see the work. When the camera moves with the robot arm (a coupled view), it is easier to coordinate hand and eye, but the operator sees less of the surroundings. When the camera moves separately (a decoupled view), the operator can look around but has one more thing to control.
+When a robot welds high above the ground and its operator stays somewhere safe, the operator sees the work only through a camera. If the camera moves together with the robot arm, hand and eye stay coordinated, but the surroundings are hard to see. If the camera moves separately, the operator can look around but has one more thing to control. We compared five ways of controlling the camera in a virtual reality simulation with experienced welders and university students. Moving the camera with the head was the most efficient and the most preferred. When something blocked the view, it helped to let operators switch between the two kinds of view themselves.
 
-We compared five ways of controlling the view in a virtual reality simulation of welding at height, where one robot arm held the welding tool and another held the camera. Ten experienced welders and ten university students took part. Moving the camera with the head gave the best task efficiency and was the most preferred. It cut the time spent exploring the workspace by more than 53% compared with the coupled view. When something blocked the view, switching manually between the two views reduced physical demand and improved the welds compared with the decoupled view alone.
+Switching manually is still one more thing for the operator to do, while automatic switching can happen at the wrong moment. We therefore trained a model on recordings of people switching views, so that it learns when they want to switch. On recorded data, it matched people's timing better than a standard method for learning from demonstrations. All of this work was done in simulation, and the model has not yet been tested live on a real robot.
 
-Manual switching still leaves the operator with an extra step, and automatic switching based on fixed rules can happen at the wrong moment. We therefore trained a model to learn the timing from recordings of 10 participants, giving extra weight to the moments around each switch. In tests on recorded data, its F1 score, which penalizes both missed and false switches, was 11% higher than that of standard behavioral cloning, a common way to train a model to imitate people.
+Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon, Seungmin Shin, Moonseo Park, and Changbum R. Ahn. Funded by the National Research Foundation of Korea (NRF).
+
+In collaboration with: SangHyun Lee (University of Michigan)
 
 ![Pipeline for learning viewpoint control, from data collection to training and prediction](../../assets/images/project-viewpoint2.jpg)
 
 ![Two virtual robot arms welding a steel beam in a simulated building](../../assets/images/hero3.jpg)
-
-Credits: Sungboo Yoon, Seungmin Shin, Sang Hyun Lee, Moonseo Park, and Changbum R. Ahn. Funded by the National Research Foundation of Korea (NRF).
