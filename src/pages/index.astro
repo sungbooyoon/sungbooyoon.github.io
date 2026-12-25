@@ -1,17 +1,36 @@
 ---
 import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Hero from '../components/Hero.astro';
+import ActiveProjects from '../components/astryx/ActiveProjects';
 import SelectedPublications from '../components/astryx/SelectedPublications';
 import { PageStack } from '../components/astryx/PageSurface';
 import news from '../data/news';
 import selectedPublications from '../data/selected-publications';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { sortItemsByDateDesc } from '../utils/data-utils';
 
 const publicationEntries = await Promise.all(
     selectedPublications.map(async ({ image: source, ...publication }) => {
         const image = await getImage({ src: source, width: 960, format: 'webp' });
         return { ...publication, imageSrc: image.src };
+    })
+);
+
+const activeProjects = (await getCollection('projects', ({ data }) => data.status === 'Active')).sort(sortItemsByDateDesc);
+const projectEntries = await Promise.all(
+    activeProjects.map(async ({ id, data }) => {
+        const { cover } = data;
+        const image = cover && (await getImage({ src: cover.src, width: 960, height: 540, fit: 'cover', format: 'webp' }));
+        return {
+            title: data.title,
+            description: data.description,
+            period: data.period,
+            href: `/projects/${id}/`,
+            imageSrc: image?.src,
+            imageAlt: cover?.alt ?? data.title
+        };
     })
 );
 ---
@@ -20,5 +39,6 @@ const publicationEntries = await Promise.all(
     <PageStack>
         <Hero {...siteConfig.hero} news={news.slice(0, 5)} />
         <SelectedPublications client:load entries={publicationEntries} />
+        {projectEntries.length > 0 && <ActiveProjects client:load entries={projectEntries} />}
     </PageStack>
 </BaseLayout>

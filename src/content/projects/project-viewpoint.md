@@ -41,5 +41,4 @@ Credits: Department of Architecture and Architectural Engineering, Seoul Nationa
 
 ![Two virtual robot arms welding a steel beam in a simulated building](../../assets/images/hero3.jpg)
 ![Hand holding the VR controller used to operate the robot](../../assets/images/project-viewpoint-controller.jpg)
-![Welding seen from a camera that moves together with the robot arm](../../assets/images/project-viewpoint-coupled.jpg)
-![Welding seen from a camera that moves separately from the robot arm](../../assets/images/project-viewpoint-decoupled.jpg)
+![Laptop showing the robot's view of the simulated building while a participant holds two VR controllers](../../assets/images/project-viewpoint-simulation.jpg)
