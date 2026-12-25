@@ -32,5 +32,3 @@ Credits: Department of Architecture and Architectural Engineering, Seoul Nationa
 In collaboration with: Korea Institute of Civil Engineering and Building Technology (KICT, project lead), Ajou University, Hanyang University, Kumkang Kind Co., Ltd., Lotte Engineering & Construction Co., Ltd., and Hyundai Engineering Co., Ltd.
 
 ![Lifting plan screen of the web-based management system, showing a site drawing](../../assets/images/project-modular-momis.jpg)
-![Worker assembling the steel frame of a modular unit under an overhead crane in a factory](../../assets/images/project-modular-factory.jpg)
-![Steel frames of modular units coated with fireproofing in a factory](../../assets/images/project-modular-frames.jpg)
