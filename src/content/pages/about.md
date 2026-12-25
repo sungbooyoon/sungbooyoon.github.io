@@ -82,6 +82,41 @@ Coordinated daily situational monitoring, command oversight, and personnel deplo
 - 2019: Second Place Award, Graduation Exhibition, Seoul National University
 - 2019: Second Place Award, Mooyoung CM Competition, Mooyoung CM
 
+## Teaching Experience
+
+### {{organization:snu}} Guest Lecturer
+
+Seoul National University  
+Fall 2022
+
+- Lecture: “AI-Powered Robotics in Construction: State of the Art and Future Opportunities,” 4013.308 Construction Management
+
+### {{organization:snu}} Teaching Assistant
+
+Seoul National University  
+Spring 2021 & Fall 2021
+
+Developed course materials, prepared homework and exam problems and solutions, and coordinated student meetings.
+
+- Spring 2021: Construction Management; Cost Planning for Construction Projects; ICT-Based Smart Construction; Construction Material; Building Construction Engineering
+- Fall 2021: Advanced Building Construction Technology; Advanced Building Materials and Construction Methods; Introduction to Building Construction Engineering & Management; Construction Technology
+
+### {{organization:snu}} Research Mentor
+
+Seoul National University  
+2022-Present
+
+Mentoring M.S. and Ph.D. students on research in robot learning, teleoperation, and human-robot collaboration for construction robotics.
+
+## Invited Talks
+
+- 2026: AI in Construction Management  
+  Advanced Construction Management Certificate Program for the Monterrey Tech Study Abroad Program and TAMU Construction Industry Advisory Council, College Station, TX, August 5
+- 2026: “Achieving Human-Level Perception and Skills for Construction Robots”  
+  SNU Robotics Day 2026, Seoul, South Korea, February 23
+- 2024: “Designing a Virtual Reality Interface for Teleoperation of Welding Robots in Construction”  
+  SNU Robotics Day 2024, Seoul, South Korea, November 29
+
 ## Professional Leadership & Service Activities
 
 ### Professional
