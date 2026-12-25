@@ -37,8 +37,6 @@ Switching manually is still one more thing for the operator to do, while automat
 
 Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon (principal investigator), Changbum R. Ahn and Moonseo Park (supervision), and Seungmin Shin. Funded by the National Research Foundation of Korea (NRF) and Seoul National University, with support from the Korea Agency for Infrastructure Technology Advancement (KAIA) for the learning study.
 
-In collaboration with: SangHyun Lee (University of Michigan)
-
 ![Pipeline for learning viewpoint control, from data collection to training and prediction](../../assets/images/project-viewpoint2.jpg)
 
 ![Two virtual robot arms welding a steel beam in a simulated building](../../assets/images/hero3.jpg)
