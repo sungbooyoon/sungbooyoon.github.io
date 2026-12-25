@@ -3,19 +3,12 @@ import { Button } from '@astryxdesign/core/Button';
 import { Carousel } from '@astryxdesign/core/Carousel';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { Icon } from '@astryxdesign/core/Icon';
-import { Lightbox, type LightboxMedia } from '@astryxdesign/core/Lightbox';
 import { Markdown } from '@astryxdesign/core/Markdown';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
-import { useMemo, useState } from 'react';
+import { useImageLightbox, type LightboxImage } from '../../hooks/useImageLightbox';
 import type { NewsItem } from '../../types';
 import NewsList from './NewsList';
-
-type HeroImage = {
-    src: string;
-    alt: string;
-    caption?: string;
-};
 
 type HeroAction = {
     text: string;
@@ -25,20 +18,13 @@ type HeroAction = {
 type HeroContentProps = {
     title?: string;
     text?: string;
-    images: HeroImage[];
+    images: LightboxImage[];
     actions: HeroAction[];
     news: NewsItem[];
 };
 
 export default function HeroContent({ title, text, images, actions, news }: HeroContentProps) {
-    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-    const [lightboxIndex, setLightboxIndex] = useState(0);
-    const lightboxMedia = useMemo<LightboxMedia[]>(() => images.map((image) => ({ src: image.src, alt: image.alt, caption: image.caption })), [images]);
-
-    const openImage = (index: number) => {
-        setLightboxIndex(index);
-        setIsLightboxOpen(true);
-    };
+    const { openImage, lightbox } = useImageLightbox(images);
 
     return (
         <>
@@ -86,7 +72,7 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                                         className="media-card"
                                     >
                                         <AspectRatio ratio={16 / 9}>
-                                            <img className="media-card-image" src={image.src} alt={image.alt} loading="eager" />
+                                            <img className="media-card-image" src={image.src} alt={image.alt} loading="eager" data-lightbox-index={index} />
                                         </AspectRatio>
                                     </ClickableCard>
                                     {image.caption && (
@@ -102,16 +88,7 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                     </VStack>
                 )}
             </VStack>
-            {lightboxMedia.length > 0 && (
-                <Lightbox
-                    isOpen={isLightboxOpen}
-                    onOpenChange={setIsLightboxOpen}
-                    media={lightboxMedia}
-                    index={lightboxIndex}
-                    onIndexChange={setLightboxIndex}
-                    hasZoom
-                />
-            )}
+            {lightbox}
         </>
     );
 }

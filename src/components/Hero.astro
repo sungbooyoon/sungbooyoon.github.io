@@ -13,15 +13,11 @@ const resolvedImages = await Promise.all(
             return { src: heroImage.src, alt: heroImage.alt ?? '', caption: heroImage.caption };
         }
 
-        const optimized = await getImage({
-            src: heroImage.src,
-            width: 1200,
-            height: 675,
-            format: 'webp',
-            fit: 'cover'
-        });
+        const source = heroImage.src;
+        const resize = (width: number) => getImage({ src: source, width, height: Math.round((width * 9) / 16), format: 'webp', fit: 'cover' });
+        const [optimized, full] = await Promise.all([resize(1200), resize(Math.min(source.width, 2400))]);
 
-        return { src: optimized.src, alt: heroImage.alt ?? '', caption: heroImage.caption };
+        return { src: optimized.src, fullSrc: full.src, alt: heroImage.alt ?? '', caption: heroImage.caption };
     })
 );
 ---

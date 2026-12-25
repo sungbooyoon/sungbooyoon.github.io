@@ -11,7 +11,7 @@ import { createStaticSource, type SearchableItem } from '@astryxdesign/core/Type
 import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { useEffect, useMemo, useState } from 'react';
 import { siGooglescholar } from 'simple-icons';
-import { prefersReducedMotion } from '../../utils/motion-utils';
+import { transitionView } from '../../utils/motion-utils';
 
 type NavLink = {
     text: string;
@@ -49,14 +49,6 @@ function applyTheme(mode: 'light' | 'dark') {
 }
 
 /** Cross-fade the whole page between themes where the browser supports it. */
-function transitionTheme(mode: 'light' | 'dark') {
-    if (!('startViewTransition' in document) || prefersReducedMotion()) {
-        applyTheme(mode);
-        return;
-    }
-    document.startViewTransition(() => applyTheme(mode));
-}
-
 function ScholarIcon() {
     return (
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -113,7 +105,7 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
     const toggleTheme = () => {
         const nextIsDark = !isDark;
         setIsDark(nextIsDark);
-        transitionTheme(nextIsDark ? 'dark' : 'light');
+        transitionView(() => applyTheme(nextIsDark ? 'dark' : 'light'));
     };
 
     const navigateToSearchItem = (id: string) => {

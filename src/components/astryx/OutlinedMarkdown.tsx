@@ -3,7 +3,6 @@ import { Button } from '@astryxdesign/core/Button';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { Divider } from '@astryxdesign/core/Divider';
 import { Icon } from '@astryxdesign/core/Icon';
-import { Lightbox, type LightboxMedia } from '@astryxdesign/core/Lightbox';
 import { Link } from '@astryxdesign/core/Link';
 import { Markdown } from '@astryxdesign/core/Markdown';
 import type { MarkdownInlinePlugin, MarkdownSource } from '@astryxdesign/core/Markdown';
@@ -13,6 +12,7 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
 import { Children, Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useImageLightbox, type LightboxImage } from '../../hooks/useImageLightbox';
 import { prefersReducedMotion } from '../../utils/motion-utils';
 
 type OutlinedMarkdownProps = {
@@ -108,9 +108,7 @@ export default function OutlinedMarkdown({
     organizationIcons
 }: OutlinedMarkdownProps) {
     const contentRef = useRef<HTMLDivElement>(null);
-    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-    const [lightboxIndex, setLightboxIndex] = useState(0);
-    const lightboxMedia = useMemo<LightboxMedia[]>(
+    const lightboxMedia = useMemo<LightboxImage[]>(
         () =>
             [...content.matchAll(markdownImagePattern)].map((match) => ({
                 alt: match[1] || 'Project image',
@@ -119,6 +117,7 @@ export default function OutlinedMarkdown({
             })),
         [content]
     );
+    const { openImage, lightbox } = useImageLightbox(lightboxMedia);
     const allItems = useMemo(() => parseOutlineFromMarkdown(content), [content]);
     const items = useMemo(() => (outlineDepth == null ? allItems : allItems.filter((item) => item.level <= outlineDepth)), [allItems, outlineDepth]);
     const sections = useMemo(() => {
@@ -137,17 +136,14 @@ export default function OutlinedMarkdown({
                         <ClickableCard
                             key={key}
                             label={`Open image: ${alt}`}
-                            onClick={() => {
-                                setLightboxIndex(index);
-                                setIsLightboxOpen(true);
-                            }}
+                            onClick={() => openImage(index)}
                             variant="transparent"
                             padding={0}
                             width="fit-content"
                             maxWidth="100%"
                             className="media-card"
                         >
-                            <img className="document-image" src={src} alt={alt} />
+                            <img className="document-image" src={src} alt={alt} data-lightbox-index={index} />
                         </ClickableCard>
                     );
                 }
@@ -169,7 +165,7 @@ export default function OutlinedMarkdown({
             }
         });
         return plugins;
-    }, [enableLightbox, lightboxMedia, organizationIcons]);
+    }, [enableLightbox, lightboxMedia, openImage, organizationIcons]);
     const [isOutlineReady, setIsOutlineReady] = useState(false);
     const [mobileOutlineId, setMobileOutlineId] = useState(items[0]?.id ?? '');
 
@@ -232,16 +228,7 @@ export default function OutlinedMarkdown({
                     {isOutlineReady && <Outline items={items} density="compact" label="On this page" />}
                 </VStack>
             </HStack>
-            {enableLightbox && lightboxMedia.length > 0 && (
-                <Lightbox
-                    isOpen={isLightboxOpen}
-                    onOpenChange={setIsLightboxOpen}
-                    media={lightboxMedia}
-                    index={lightboxIndex}
-                    onIndexChange={setLightboxIndex}
-                    hasZoom
-                />
-            )}
+            {enableLightbox && lightbox}
         </>
     );
 }

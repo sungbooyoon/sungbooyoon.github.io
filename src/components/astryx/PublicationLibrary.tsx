@@ -8,7 +8,7 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { HStack, StackItem, VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
-import { ToggleButton } from '@astryxdesign/core/ToggleButton';
+import { ToggleButton, ToggleButtonGroup } from '@astryxdesign/core/ToggleButton';
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
 import { useMemo, useState } from 'react';
 import { useResultsTransition } from '../../hooks/useResultsTransition';
@@ -170,11 +170,11 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
                         size="md"
                     />
                 </HStack>
-                <HStack gap={1} wrap="wrap" className="filter-row" role="group" aria-label="Filter publications">
+                <ToggleButtonGroup label="Filter publications" value={filter} onChange={(option) => setFilter((option ?? 'All') as PublicationFilter)}>
                     {filters.map((option) => (
-                        <ToggleButton key={option} label={option} isPressed={filter === option} onPressedChange={() => setFilter(option)} />
+                        <ToggleButton key={option} label={option} value={option} />
                     ))}
-                </HStack>
+                </ToggleButtonGroup>
             </VStack>
 
             <VStack ref={resultsRef} width="100%">

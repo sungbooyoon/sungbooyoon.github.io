@@ -34,6 +34,18 @@ html:active-view-transition-type(page) {
     }
 }
 
+/* Lets the next tap through while an image is still changing. */
+::view-transition {
+    pointer-events: none;
+}
+
+/* A thumbnail and its opened image differ in size, so both fill the frame that grows between them. */
+::view-transition-old(lightbox-image),
+::view-transition-new(lightbox-image) {
+    height: 100%;
+    object-fit: cover;
+}
+
 @keyframes mobile-menu-out {
     to {
         transform: translateX(100%);
@@ -102,8 +114,8 @@ html:active-view-transition-type(page) {
         view-transition-name: site-header;
     }
 
-    /* The menu covers the header, so leave the header in the page while the menu is open. */
-    html:has(.astryx-mobile-nav[open]) .astryx-top-nav {
+    /* The menu and the lightbox cover the header, so leave it in the page while either is open. */
+    html:has(:is(.astryx-mobile-nav, .astryx-lightbox)[open]) .astryx-top-nav {
         view-transition-name: none;
     }
 
@@ -135,6 +147,61 @@ html:active-view-transition-type(page) {
 
     .astryx-mobile-nav .astryx-side-nav-item {
         min-height: var(--spacing-11);
+    }
+
+    /*
+     * Lightbox: a plain page around the image, with controls like the carousel's.
+     * Its parts have no class names of their own, so they are matched by what they contain.
+     */
+    .astryx-lightbox {
+        height: 100dvh;
+    }
+
+    .astryx-lightbox::backdrop {
+        background: var(--color-background-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .astryx-lightbox > * {
+        padding: var(--spacing-12) calc(var(--spacing-12) + var(--spacing-6));
+    }
+
+    .astryx-lightbox img {
+        max-width: min(100%, 75rem);
+        max-height: calc(100dvh - 4 * var(--spacing-12));
+        border-radius: var(--radius-container);
+        view-transition-name: lightbox-image;
+    }
+
+    /* Caption */
+    .astryx-lightbox :has(> img) + * {
+        padding-block-start: var(--spacing-4);
+        color: var(--color-text-secondary);
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-leading);
+    }
+
+    /* Image count */
+    .astryx-lightbox > * > :last-child:not(:has(*)) {
+        inset: var(--spacing-5) auto auto var(--spacing-5);
+        color: var(--color-text-secondary);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .astryx-lightbox .astryx-button {
+        color: var(--color-text-primary);
+    }
+
+    .astryx-lightbox :is([aria-label='Previous'], [aria-label='Next']) {
+        border-radius: var(--radius-full);
+        background-color: var(--color-background-popover);
+        box-shadow: var(--shadow-med);
+    }
+
+    /* The group itself does not wrap, and the filters need more than one row on phones. */
+    .astryx-toggle-button-group {
+        flex-wrap: wrap;
     }
 
     .site-about-button {
@@ -358,7 +425,7 @@ html:active-view-transition-type(page) {
             inset-block: calc(-1 * var(--spacing-1-5));
         }
 
-        .filter-row {
+        .astryx-toggle-button-group {
             row-gap: var(--spacing-2);
         }
 
@@ -388,6 +455,28 @@ html:active-view-transition-type(page) {
         .site-desktop-navigation,
         .document-outline {
             display: none;
+        }
+
+        /* The image spans the screen, so its controls sit together below it, within reach of a thumb. */
+        .astryx-lightbox > * {
+            padding-inline: var(--spacing-4);
+        }
+
+        .astryx-lightbox > * > :last-child:not(:has(*)),
+        .astryx-lightbox > * > :has(> :is([aria-label='Previous'], [aria-label='Next'])) {
+            inset: auto auto calc(var(--spacing-8) + env(safe-area-inset-bottom)) 50%;
+            display: grid;
+            place-items: center;
+            height: var(--spacing-11);
+            transform: translateX(-50%);
+        }
+
+        .astryx-lightbox > * > :has(> [aria-label='Previous']) {
+            margin-inline-start: calc(-1 * var(--spacing-12) - var(--spacing-4));
+        }
+
+        .astryx-lightbox > * > :has(> [aria-label='Next']) {
+            margin-inline-start: calc(var(--spacing-12) + var(--spacing-4));
         }
 
         .site-mobile-navigation,
