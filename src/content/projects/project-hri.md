@@ -1,8 +1,8 @@
 ---
 title: 'Multimodal Interface for Human-Robot Collaboration in Construction'
-description: This project develops intuitive multimodal interfaces for spatial tasking in construction robotics. By combining deictic gestures, laser pointing, and speech commands, the system enables workers to communicate distant spatial goals to robots without relying on low-level robot control.
+description: We built an interface that lets construction workers show a robot where to work by pointing, tracing with a laser pointer, and speaking.
 publishDate: 'Dec 31 2024'
-updatedDate: 'Jul 4 2026'
+updatedDate: 'Dec 25 2026'
 status: Completed
 period: '2021–2023'
 role: Lead Proposal Writer
@@ -34,35 +34,16 @@ seo:
     alt: Person in a hard hat pointing a handheld device toward a robot arm on a lift table
 ---
 
+> **TL;DR** We built an interface that lets construction workers show a robot where to work by pointing, tracing with a laser pointer, and speaking.
+
 ![Worker pointing to guide a robot arm toward a ceiling panel, then marking the exact spot with a laser pointer](../../assets/images/project-hri.jpg)
 
-> **TL;DR** This project develops intuitive multimodal interfaces for spatial tasking in construction robotics. By combining deictic gestures, laser pointing, and speech commands, the system enables workers to communicate distant spatial goals to robots without relying on low-level robot control.
+Plans often change on a construction site, so workers need a quick way to tell a robot where to go next. Handheld controllers and teach pendants, the control panels used to program robot arms, take training. Pointing is more natural, but it is imprecise. In our first study, when a person pointed at a wall or ceiling, the robot's estimate of the target was off by 0.767 m on average. Our next study found that performance dropped as the person and the robot moved farther apart.
 
-## Objectives
+LaserDex, the interface we developed, therefore uses pointing only for the first step. The worker points to send the robot to the general area, then traces the exact target with a laser pointer. The robot detects the laser spot, smooths the traced path, and fits a shape to it. Spoken commands start the motion and the task.
 
-1. To enable construction workers to communicate spatial goals to robots without extensive training in robotics.
-2. To support in-situ human–robot collaboration in construction environments where task locations and work areas may be modified on site.
-3. To improve distant target specification by combining intuitive human spatial communication with robot-side perception and motion planning.
+We tested LaserDex with 11 participants, who marked rectangular openings to be cut in drywall. We scored how well each marked opening overlapped the intended one, where 1 is a perfect match. LaserDex scored 0.830 and a handheld controller scored 0.514. With LaserDex, the center of the marked opening was off by 11.4 mm.
 
-## Challenges
+![Person pointing up at the ceiling in front of a depth camera on a small mobile robot](../../assets/images/effects-spatial-communication.jpg)
 
-1. Construction robots have limited ability to understand spontaneous spatial instructions and goals communicated on the worksite.
-2. Conventional interfaces, such as handheld controllers and teach pendants, require substantial training and can be inefficient for workers who are not robotics experts.
-3. Gesture-based interfaces are intuitive but often lack the precision needed for distant spatial target estimation in large 3D construction workspaces.
-
-## Approach
-
-This project develops a multimodal human–robot interface for construction spatial tasking. The interface integrates deictic gestures, dynamic laser pointing, and speech commands to allow workers to specify where a robot should operate. In the LaserDex system, the interaction follows a global-to-local process: the worker first points to guide the robot toward a general region of interest, and then uses a laser pointer to specify the precise task area. The system estimates the indicated spatial goal by detecting, smoothing, and fitting the laser trajectory, while speech commands are used to trigger robot motion and task execution. The robot-side pipeline integrates environment mapping, gesture recognition, laser pointing estimation, speech recognition, and motion planning, and was evaluated in a drywall cutting scenario with distant target specification.
-
-## Key takeaways
-
-1. Multimodal interaction can combine the intuitiveness of human pointing with the precision required for construction robot operation.
-2. Laser-based spatial indication provides a practical way to communicate distant spatial goals in large-scale construction workspaces.
-3. In the evaluated drywall cutting scenario, LaserDex achieved an IoU of 0.830 when outlining a rectangular opening, compared with 0.514 for the handheld controller baseline.
-4. The results indicate that construction workers may be able to task robots more effectively when interfaces are designed around familiar spatial communication behaviors rather than low-level robot control.
-
-## Contribution
-
-1. Proposed a multimodal human–robot interface for in-situ spatial tasking in construction environments.
-2. Developed a global-to-local target identification method that combines deictic gesture-based coarse guidance with dynamic laser-based local refinement.
-3. Demonstrated that laser-assisted spatial goal communication can improve the accuracy and usability of construction robot tasking compared with a handheld controller baseline.
+Credits: Sungboo Yoon, Yeseul Kim, Jinsik Park, Chaeeun Lee, Moonseo Park, and Changbum R. Ahn. Funded by Seoul National University.

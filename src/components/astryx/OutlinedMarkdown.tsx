@@ -224,8 +224,8 @@ export default function OutlinedMarkdown({
                     })}
                 </VStack>
                 <VStack as="aside" gap={2} className="document-outline">
-                    <Text type="label">On this page</Text>
-                    {isOutlineReady && <Outline items={items} density="compact" label="On this page" />}
+                    {items.length > 0 && <Text type="label">On this page</Text>}
+                    {items.length > 0 && isOutlineReady && <Outline items={items} density="compact" label="On this page" />}
                 </VStack>
             </HStack>
             {enableLightbox && lightbox}
