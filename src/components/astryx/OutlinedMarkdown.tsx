@@ -1,7 +1,9 @@
+import { AspectRatio } from '@astryxdesign/core/AspectRatio';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { Divider } from '@astryxdesign/core/Divider';
+import { Grid } from '@astryxdesign/core/Grid';
 import { Icon } from '@astryxdesign/core/Icon';
 import { Link } from '@astryxdesign/core/Link';
 import { Markdown } from '@astryxdesign/core/Markdown';
@@ -31,6 +33,7 @@ type MarkdownSection = {
 };
 
 const markdownImagePattern = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
+const imageRunPattern = new RegExp(`${markdownImagePattern.source}(?:[ \\t]*\\n${markdownImagePattern.source})*`, 'g');
 
 const awardBadgePlugin: MarkdownInlinePlugin = {
     pattern: /\{\{badge:(Best Paper|Editor's Choice|Invited to Special Issue)\}\}/g,
@@ -74,10 +77,17 @@ function PublicationLink({ href, children }: { href: string; children: ReactNode
     );
 }
 
-/** Astryx Markdown ignores custom components for standalone images, so render them through an inline plugin. */
+/**
+ * Astryx Markdown ignores custom components for standalone images, so render them through an inline plugin.
+ * Images on consecutive lines, without a blank line between them, share one token and form a gallery.
+ */
 function replaceImagesWithTokens(content: string) {
     let index = 0;
-    return content.replace(markdownImagePattern, () => `{{image:${index++}}}`);
+    return content.replace(imageRunPattern, (run) => {
+        const first = index;
+        index += [...run.matchAll(markdownImagePattern)].length;
+        return `{{image:${first}-${index - 1}}}`;
+    });
 }
 
 function splitMarkdownSections(content: string): MarkdownSection[] {
@@ -128,10 +138,32 @@ export default function OutlinedMarkdown({
         const plugins = [awardBadgePlugin];
         if (enableLightbox) {
             plugins.push({
-                pattern: /\{\{image:(\d+)\}\}/g,
+                pattern: /\{\{image:(\d+)-(\d+)\}\}/g,
                 render: (match, key) => {
                     const index = Number(match[1]);
-                    const { src, alt } = lightboxMedia[index];
+                    const images = lightboxMedia.slice(index, Number(match[2]) + 1);
+                    if (images.length > 1) {
+                        return (
+                            <Grid key={key} columns={{ minWidth: images.length % 2 === 0 ? 280 : 200, repeat: 'fit' }} gap={4} width="100%">
+                                {images.map((image, offset) => (
+                                    <ClickableCard
+                                        key={image.src}
+                                        label={`Open image: ${image.alt}`}
+                                        onClick={() => openImage(index + offset)}
+                                        variant="transparent"
+                                        padding={0}
+                                        className="media-card"
+                                    >
+                                        <AspectRatio ratio={16 / 9}>
+                                            <img className="media-card-image" src={image.src} alt={image.alt} data-lightbox-index={index + offset} />
+                                        </AspectRatio>
+                                    </ClickableCard>
+                                ))}
+                            </Grid>
+                        );
+                    }
+
+                    const { src, alt } = images[0];
                     return (
                         <ClickableCard
                             key={key}

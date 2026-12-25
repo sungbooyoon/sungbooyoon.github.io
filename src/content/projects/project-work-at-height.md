@@ -27,4 +27,4 @@ Welding, painting, and spraying fireproof coating on a construction site often m
 
 The robots share a modular platform made of a mobile base, a lift, and a robot arm, so it can be adapted to different tasks. They use sensors to understand their surroundings and move around the site. An operating system plans the work and assigns tasks to several robots with the help of a digital twin, a virtual copy of the real site.
 
-Credits: Construction Engineering & Management Lab, Seoul National University. Funded by the Ministry of Land, Infrastructure and Transport and the Ministry of Trade, Industry and Energy, South Korea.
+Credits: Construction Engineering & Management Lab, Seoul National University. Changbum R. Ahn (principal investigator) and Sungboo Yoon (lead proposal writer). Funded by the Ministry of Land, Infrastructure and Transport (MOLIT), the Ministry of Trade, Industry and Energy (MOTIE), and the Korea Agency for Infrastructure Technology Advancement (KAIA), South Korea.
