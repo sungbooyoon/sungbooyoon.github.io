@@ -35,6 +35,5 @@ In collaboration with: Subproject 1 (construction tasks, remote collaboration, a
 
 ![Operator's screen for a painting robot, showing the roller on the robot arm, its speed and angle, and a second camera view](../../assets/images/project-work-at-height-painting.jpg)
 
-![Project members at the launch event in Gimje City Hall](../../assets/images/project-work-at-height-launch.jpg)
-![Six representatives holding signed agreements at the launch event](../../assets/images/project-work-at-height-agreement.jpg)
-![Presentation of the research plan at the launch event](../../assets/images/project-work-at-height-presentation.jpg)
+![Mock-up of a steel beam and two columns, painted red and standing outdoors](../../assets/images/project-work-at-height-mockup.jpg)
+![Mock-up of a beam-column joint covered in sprayed fireproofing](../../assets/images/project-work-at-height-fireproofing.jpg)

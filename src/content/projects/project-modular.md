@@ -30,3 +30,6 @@ We also designed MoMIS, a web-based system that brings scheduling, lifting plans
 Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon (first author of the crane study, MoMIS design), Moonseo Park (subproject lead), Minhyuk Jung, Hosang Hyun, and Suho Ahn. Funded by the Ministry of Land, Infrastructure and Transport (MOLIT) and the Korea Agency for Infrastructure Technology Advancement (KAIA), South Korea.
 
 In collaboration with: Korea Institute of Civil Engineering and Building Technology (KICT, project lead), Ajou University, Hanyang University, Kumkang Kind Co., Ltd., Lotte Engineering & Construction Co., Ltd., and Hyundai Engineering Co., Ltd.
+
+![Worker assembling the steel frame of a modular unit under an overhead crane in a factory](../../assets/images/project-modular-factory.jpg)
+![Steel frames of modular units coated with fireproofing in a factory](../../assets/images/project-modular-frames.jpg)
