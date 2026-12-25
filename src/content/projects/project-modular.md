@@ -27,7 +27,7 @@ In modular construction, box-shaped units are made in a factory and stacked on s
 
 We also designed MoMIS, a web-based system that brings scheduling, lifting plans, quality, and safety management into one place, and examined its use on a modular housing project built to demonstrate the technology.
 
-Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon (first author of the crane study, MoMIS design), Moonseo Park (subproject lead), Minhyuk Jung, Hosang Hyun, and Suho Ahn. Funded by the Ministry of Land, Infrastructure and Transport (MOLIT) and the Korea Agency for Infrastructure Technology Advancement (KAIA), South Korea.
+Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon (first author of the crane study, MoMIS design), Moonseo Park (subproject lead), Minhyuk Jung, Hosang Hyun, Suho Ahn, and Wooryang Jeong. Funded by the Ministry of Land, Infrastructure and Transport (MOLIT) and the Korea Agency for Infrastructure Technology Advancement (KAIA), South Korea.
 
 In collaboration with: Korea Institute of Civil Engineering and Building Technology (KICT, project lead), Ajou University, Hanyang University, Kumkang Kind Co., Ltd., Lotte Engineering & Construction Co., Ltd., and Hyundai Engineering Co., Ltd.
 

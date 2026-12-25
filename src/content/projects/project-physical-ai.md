@@ -23,4 +23,4 @@ This project sorts tasks into four types by asking whether the tool touches the 
 
 In the final year, we will test the robots on real sites and share the data and models through the cloud. Our [work-at-height project](/projects/project-work-at-height/) builds robots for the site, while this one is basic research on how robots learn.
 
-Credits: Construction Engineering & Management Lab, Seoul National University. Changbum R. Ahn (principal investigator) and Sungboo Yoon (lead proposal writer). Funded by the Ministry of Science and ICT (MSIT) and the National Research Foundation of Korea (NRF), South Korea.
+Credits: Construction Engineering & Management Lab, Seoul National University. Changbum R. Ahn (principal investigator), Sungboo Yoon (lead proposal writer), Chaeeun Lee (proposal writing), and Jungho Ahn. Funded by the Ministry of Science and ICT (MSIT) and the National Research Foundation of Korea (NRF), South Korea.
