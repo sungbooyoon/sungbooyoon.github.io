@@ -6,9 +6,6 @@ updatedDate: 'Dec 25 2026'
 status: Active
 period: '2026–2031'
 role: Lead Proposal Writer
-cover:
-  src: '../../assets/images/project-physical-ai.jpg'
-  alt: Robot arm spreading putty over a drywall joint
 tags:
   - Construction robotics
   - Robot learning
@@ -19,8 +16,6 @@ sources:
 ---
 
 > **TL;DR** We are studying how robots can best learn different construction tasks from people, from collecting demonstrations to using the trained models on site.
-
-![Robot arm spreading putty over a drywall joint](../../assets/images/project-physical-ai.jpg)
 
 Most construction robots follow fixed rules and paths, so they cannot respond when the site around them changes. Robots can instead learn from demonstrations, in which a person shows how a task is done. This takes a lot of data, however, and there is no standard for how to collect demonstrations and train a robot for each kind of construction task.
 

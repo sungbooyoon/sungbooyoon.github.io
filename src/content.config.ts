@@ -36,7 +36,7 @@ const projects = defineCollection({
             status: z.enum(['Active', 'Completed']),
             period: z.string(),
             role: z.string(),
-            cover: imageSchema(image),
+            cover: imageSchema(image).optional(),
             tags: z.array(z.string()).default([]),
             sources: z
                 .array(

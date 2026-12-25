@@ -18,7 +18,7 @@ export type ProjectGridEntry = {
     title: string;
     description?: string;
     href: string;
-    imageSrc: string;
+    imageSrc?: string;
     imageAlt: string;
     isExternal?: boolean;
     status: 'Active' | 'Completed';
@@ -107,9 +107,11 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                                 className="media-card"
                             >
                                 <VStack height="100%" gap={0}>
-                                    <AspectRatio ratio={16 / 9}>
-                                        <img className="media-card-image" src={entry.imageSrc} alt={entry.imageAlt} loading="lazy" />
-                                    </AspectRatio>
+                                    {entry.imageSrc && (
+                                        <AspectRatio ratio={16 / 9}>
+                                            <img className="media-card-image" src={entry.imageSrc} alt={entry.imageAlt} loading="lazy" />
+                                        </AspectRatio>
+                                    )}
                                     <VStack gap={3} height="100%" className="media-card-body">
                                         <HStack gap={2} hAlign="between" vAlign="start">
                                             <Heading level={3} accessibilityLevel={2}>

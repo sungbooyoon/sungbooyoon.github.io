@@ -1,5 +1,5 @@
 ---
-title: 'Development of a Multipurpose Robotic Platform and XR-Based Human-Robot Collaboration for Work at Height in Construction'
+title: 'XR-Based Human-Robot Collaboration for Work at Height'
 description: We are developing robots that weld, paint, and spray fireproofing at height, while people guide them and check the work from a safe place.
 publishDate: 'May 2 2026'
 updatedDate: 'Dec 25 2026'
