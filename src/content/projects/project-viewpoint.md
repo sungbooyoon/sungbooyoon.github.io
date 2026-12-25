@@ -35,7 +35,7 @@ When a robot welds high above the ground and its operator stays somewhere safe, 
 
 Switching manually is still one more thing for the operator to do, while automatic switching can happen at the wrong moment. We therefore trained a model on recordings of people switching views, so that it learns when they want to switch. On recorded data, it matched people's timing better than a standard method for learning from demonstrations. All of this work was done in simulation, and the model has not yet been tested live on a real robot.
 
-Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon (principal investigator), Changbum R. Ahn and Moonseo Park (supervision), and Seungmin Shin. Funded by the National Research Foundation of Korea (NRF) and Seoul National University, with support from the Korea Agency for Infrastructure Technology Advancement (KAIA) for the learning study.
+Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon (principal investigator), Changbum R. Ahn and Moonseo Park (supervision), and Seungmin Shin. Funded by the National Research Foundation of Korea (NRF) and Seoul National University.
 
 ![Pipeline for learning viewpoint control, from data collection to training and prediction](../../assets/images/project-viewpoint2.jpg)
 

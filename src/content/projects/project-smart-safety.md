@@ -27,7 +27,7 @@ We studied the risk assessments of three real sites at different stages of const
 
 Wearable devices were seen as useful for high-risk work and older workers, but uncomfortable to wear. Power and communication were also hard to provide on site. From these results, we wrote operating guidelines, performance criteria for each type of equipment, recommendations on which equipment to use first for each kind of work, and indicators for evaluating a whole site.
 
-Credits: Construction Engineering & Management Lab, Seoul National University. Changbum R. Ahn (principal investigator), Moonseo Park (co-investigator), Sungboo Yoon (lead proposal writer), Dongwoo Kang, Eunseo Kim, Gilsu Jung, Chan Heo, Sungwon Ahn, and Byunghee Yoo. Funded by the Korea Occupational Safety and Health Agency (KOSHA), South Korea. Main photo and monitoring screen photo provided by KOSHA.
+Credits: Construction Engineering & Management Lab, Seoul National University. Changbum R. Ahn (principal investigator), Moonseo Park (co-investigator), Sungboo Yoon (lead proposal writer), and Dongwoo Kang. Funded by the Korea Occupational Safety and Health Agency (KOSHA), South Korea. Main photo and monitoring screen photo provided by KOSHA.
 
 ![Monitoring screen with an aerial view of the construction site and readings from the safety equipment](../../assets/images/project-smart-safety-dashboard.jpg)
 ![Danger-zone sensor attached to a yellow warning sign next to stacked bags of mortar](../../assets/images/project-smart-safety.jpg)
