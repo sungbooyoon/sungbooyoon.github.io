@@ -30,6 +30,7 @@ Wearable devices were seen as useful for high-risk work and older workers, but u
 Credits: Construction Engineering & Management Lab, Seoul National University. Changbum R. Ahn (principal investigator), Moonseo Park (co-investigator), Sungboo Yoon (lead proposal writer), and Dongwoo Kang. Funded by the Korea Occupational Safety and Health Agency (KOSHA), South Korea. Main photo and monitoring screen photo provided by KOSHA.
 
 ![Monitoring screen with an aerial view of the construction site and readings from the safety equipment](../../assets/images/project-smart-safety-dashboard.jpg)
+![Worker in a hard hat trying on wearable safety equipment while two others look on](../../assets/images/project-smart-safety-vest.jpg)
 ![Danger-zone sensor attached to a yellow warning sign next to stacked bags of mortar](../../assets/images/project-smart-safety.jpg)
 ![AI camera on a yellow tripod at a construction site in the rain](../../assets/images/project-smart-safety-cctv.jpg)
 ![Small sensor strapped to a blue steel frame beside safety netting](../../assets/images/project-smart-safety-sensor.jpg)
