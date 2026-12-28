@@ -60,12 +60,12 @@ seo:
 
 - Sungboo Yoon, Seungmin Shin, Sang Hyun Lee, Moonseo Park, & Changbum R. Ahn (2024). Designing a Virtual Reality Interface for Teleoperation of Welding Robots in Construction. In *3rd Workshop on Future of Construction: Lifelong Learning Robots in Changing Construction Sites (ICRA 2024)*. Poster presentation.
 
+- Jinsik Park, Sungboo Yoon, Moonseo Park, & Changbum R. Ahn (2024). Personal Protection Equipment (PPE) Detection with Learning-based Mobile Robot Navigation. *The 2024 Spring Annual Conference of Architectural Institute of Korea (AIK)*.
+
 ## 2023
 
 - Sungboo Yoon, Yeseul Kim, Moonseo Park, & Changbum R. Ahn (2023). Effects of spatial characteristics on the human-robot communication using deictic gesture in construction. *Journal of Construction Engineering and Management, 149*(7), 04023049.
   [DOI](https://doi.org/10.1061/JCEMD4.COENG-12997)
-
-- Jinsik Park, Sungboo Yoon, Moonseo Park, & Changbum R. Ahn (2023). Personal Protection Equipment (PPE) Detection with Learning-based Mobile Robot Navigation. *The 2023 Autumn Annual Conference of Architectural Institute of Korea (AIK)*.
 
 - Dongwoo Kang, Sungboo Yoon, Changbum R. Ahn, & Moonseo Park (2023). A Utilizing Technology Acceptance Models for Performance Evaluation of Smart Safety Equipment. *The 2023 Annual Conference of Korea Institute of Construction Engineering and Management (KICEM)*.
 
