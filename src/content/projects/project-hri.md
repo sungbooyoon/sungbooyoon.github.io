@@ -47,3 +47,4 @@ Credits: Department of Architecture and Architectural Engineering, Seoul Nationa
 In collaboration with: YeSeul Kim (Texas A&M University)
 
 ![Worker in a hard hat pointing at the ceiling in front of a robot arm on a lift table](../../assets/images/hero1.jpg)
+![Cutting tool and camera mounted on the end of the robot arm](../../assets/images/project-hri-tool.jpg)

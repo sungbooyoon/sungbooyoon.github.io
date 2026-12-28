@@ -35,3 +35,6 @@ In collaboration with: Subproject 1 (construction tasks, remote collaboration, a
 
 ![Operator's screen for a painting robot, showing the roller on the robot arm, its speed and angle, and a second camera view](../../assets/images/project-work-at-height-painting.jpg)
 ![Portable control console with a screen, keyboard, and control knobs for operating a robot remotely](../../assets/images/project-work-at-height-console.jpg)
+![Rendering of a two-armed robot in the basket of a boom lift](../../assets/images/project-work-at-height-robot.jpg)
+![Rendering of a remote-control station inside a shipping container](../../assets/images/project-work-at-height-station.jpg)
+![Rendering of a robot spraying fireproofing onto steel beams from a lift](../../assets/images/project-work-at-height-spraying.jpg)

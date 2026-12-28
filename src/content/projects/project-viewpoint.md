@@ -40,5 +40,6 @@ Credits: Department of Architecture and Architectural Engineering, Seoul Nationa
 ![Pipeline for learning viewpoint control, from data collection to training and prediction](../../assets/images/project-viewpoint2.jpg)
 
 ![Two virtual robot arms welding a steel beam in a simulated building](../../assets/images/hero3.jpg)
+![Boom lift carrying the robot in the simulated steel building](../../assets/images/project-viewpoint-site.jpg)
 ![Hand holding the VR controller used to operate the robot](../../assets/images/project-viewpoint-controller.jpg)
 ![Laptop showing the robot's view of the simulated building while a participant holds two VR controllers](../../assets/images/project-viewpoint-simulation.jpg)

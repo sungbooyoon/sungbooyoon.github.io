@@ -32,3 +32,4 @@ Credits: Department of Architecture and Architectural Engineering, Seoul Nationa
 In collaboration with: Korea Institute of Civil Engineering and Building Technology (KICT, project lead), Ajou University, Hanyang University, Kumkang Kind Co., Ltd., Lotte Engineering & Construction Co., Ltd., and Hyundai Engineering Co., Ltd.
 
 ![Lifting plan screen of the web-based management system, showing a site drawing](../../assets/images/project-modular-momis.jpg)
+![Two tower cranes standing over an apartment construction site](../../assets/images/project-modular-cranes.jpg)
