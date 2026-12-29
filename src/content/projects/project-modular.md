@@ -25,6 +25,8 @@ sources:
 
 In modular construction, box-shaped units are made in a factory and stacked on site by crane. The units are heavy, so the number, type, and location of the cranes strongly affect the cost and safety of a project. As modular buildings get taller, sites use several tower cranes at once, and it becomes hard to plan them from experience alone. We developed an optimization model that chooses how many cranes to use, which models, and where to place them. It looks for layouts that are inexpensive and also keep the areas covered by different cranes from overlapping too much. In a case study of an apartment complex, the model found a layout that was better on both counts than one planned from experience.
 
+![Infographic: compared with one crane per building, Plan A uses 8 cranes instead of 6, costs 7% less, and shares 28% less area between cranes](../../assets/images/project-modular-infographic.png)
+
 We also designed MoMIS, a web-based system that brings scheduling, lifting plans, quality, and safety management into one place, and examined its use on a modular housing project built to demonstrate the technology.
 
 Credits: Department of Architecture and Architectural Engineering, Seoul National University. Sungboo Yoon (first author of the crane study, MoMIS design), Moonseo Park (subproject lead), Minhyuk Jung, Hosang Hyun, Suho Ahn, and Wooryang Jeong. Funded by the Ministry of Land, Infrastructure and Transport (MOLIT) and the Korea Agency for Infrastructure Technology Advancement (KAIA), South Korea.

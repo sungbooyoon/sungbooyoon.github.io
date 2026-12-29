@@ -71,7 +71,7 @@ Coordinated daily situational monitoring, command oversight, and personnel deplo
 - 2024: {{badge:Editor's Choice}} ASCE Journal of Computing in Civil Engineering  
   Paper Title: “LaserDex: Improvising Spatial Tasks Using Deictic Gestures and Laser Pointing for Human-Robot Collaboration in Construction.” Yoon, S., Park, M., and Ahn, C. R. (2024).
 - 2024: {{badge:Best Paper}} The 2024 Annual Conference of Korea Institute of Construction Engineering and Management (KICEM)  
-  Paper Title: “Imitation Learning Framework for Construction Tasks Using Constraint Learning.” Shin, S., Yoon, S., Park, M., Ahn, C. R. (2024).
+  Paper Title: “Imitation Learning Framework for Construction Tasks Using Constraint Learning.” Shin, S., Yoon, S., Ahn, C. R., Park, M. (2024).
 - 2023: Graduate Fellowship, Foundation for Industrial Safety Partnerships
 - 2023: Bukam Kim Hyung-Geol Scholarship, SNU Architecture Alumni Association
 - 2022-2023: Academic Fellowship, Seoul National University

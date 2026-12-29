@@ -56,7 +56,7 @@ seo:
 - Sungboo Yoon, Jinsik Park, Moonseo Park, & Changbum R. Ahn (2024). A deictic gesture-based human-robot interface for in situ task specification in construction. In *Computing in Civil Engineering 2023* (pp. 445-452). {{badge:Invited to Special Issue}}
   [DOI](https://doi.org/10.1061/9780784485224.054)
 
-- Seungmin Shin, Sungboo Yoon, Moonseo Park, & Changbum R. Ahn (2024). Imitation Learning Framework for Construction Tasks Using Constraint Learning. *The 2024 Annual Conference of Korea Institute of Construction Engineering and Management (KICEM)*. {{badge:Best Paper}}
+- Seungmin Shin, Sungboo Yoon, Changbum R. Ahn, & Moonseo Park (2024). Imitation Learning Framework for Construction Tasks Using Constraint Learning. *The 2024 Annual Conference of Korea Institute of Construction Engineering and Management (KICEM)*. {{badge:Best Paper}}
 
 - Sungboo Yoon, Seungmin Shin, Sang Hyun Lee, Moonseo Park, & Changbum R. Ahn (2024). Designing a Virtual Reality Interface for Teleoperation of Welding Robots in Construction. In *3rd Workshop on Future of Construction: Lifelong Learning Robots in Changing Construction Sites (ICRA 2024)*. Poster presentation.
 

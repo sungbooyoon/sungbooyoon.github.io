@@ -1,0 +1,1 @@
+A worker points to send a robot arm to the right part of a ceiling, then draws the exact outline with a laser pointer. In a study with 11 participants, mean overlap with the target rose from 51% with a handheld controller to 83% with LaserDex, improving for 9 of 11. Mean time to finish fell from 105 to 42 seconds, and all 11 were faster. The robot traced outlines without cutting.
