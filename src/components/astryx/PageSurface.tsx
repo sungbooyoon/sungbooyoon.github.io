@@ -6,12 +6,19 @@ import type { ReactNode } from 'react';
 type PageStackProps = {
     children: ReactNode;
     gap?: 8 | 10;
+    /** Keep everything as narrow as the text, which Astryx Markdown limits to 680 px. */
+    isTextWidth?: boolean;
 };
 
 type PageHeaderProps = {
     title: string;
     description?: string;
     meta?: string;
+    children?: ReactNode;
+};
+
+type ArticleSurfaceProps = {
+    children: ReactNode;
 };
 
 type ArticleActionsProps = {
@@ -19,15 +26,15 @@ type ArticleActionsProps = {
     align?: 'start' | 'end' | 'between';
 };
 
-export function PageStack({ children, gap = 10 }: PageStackProps) {
+export function PageStack({ children, gap = 10, isTextWidth = false }: PageStackProps) {
     return (
-        <VStack width="100%" gap={gap}>
+        <VStack width={isTextWidth ? 'min(100%, 42.5rem)' : '100%'} gap={gap}>
             {children}
         </VStack>
     );
 }
 
-export function PageHeader({ title, description, meta }: PageHeaderProps) {
+export function PageHeader({ title, description, meta, children }: PageHeaderProps) {
     return (
         <VStack as="header" width="100%" gap={3}>
             <Heading level={1}>{title}</Heading>
@@ -41,11 +48,12 @@ export function PageHeader({ title, description, meta }: PageHeaderProps) {
                     {meta}
                 </Text>
             )}
+            {children}
         </VStack>
     );
 }
 
-export function ArticleSurface({ children }: PageStackProps) {
+export function ArticleSurface({ children }: ArticleSurfaceProps) {
     return (
         <VStack as="article" width="100%" gap={8}>
             {children}

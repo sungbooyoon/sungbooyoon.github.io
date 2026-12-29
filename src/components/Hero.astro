@@ -10,14 +10,14 @@ const heroImages = images?.length ? images : image?.src ? [image] : [];
 const resolvedImages = await Promise.all(
     heroImages.map(async (heroImage) => {
         if (typeof heroImage.src === 'string') {
-            return { src: heroImage.src, alt: heroImage.alt ?? '', caption: heroImage.caption };
+            return { src: heroImage.src, alt: heroImage.alt ?? '', caption: heroImage.caption, href: heroImage.href };
         }
 
         const source = heroImage.src;
         const resize = (width: number) => getImage({ src: source, width, height: Math.round((width * 9) / 16), format: 'webp', fit: 'cover' });
         const [optimized, full] = await Promise.all([resize(1200), resize(Math.min(source.width, 2400))]);
 
-        return { src: optimized.src, fullSrc: full.src, alt: heroImage.alt ?? '', caption: heroImage.caption };
+        return { src: optimized.src, fullSrc: full.src, alt: heroImage.alt ?? '', caption: heroImage.caption, href: heroImage.href };
     })
 );
 ---

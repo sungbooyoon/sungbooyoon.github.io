@@ -7,6 +7,7 @@ import { Section } from '@astryxdesign/core/Section';
 import { HStack, StackItem, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { Theme } from '@astryxdesign/core/theme';
+import { EnvelopeIcon } from '@heroicons/react/16/solid';
 import type { ReactNode } from 'react';
 import { siGithub, siGooglescholar, siOrcid, siYoutube, type SimpleIcon } from 'simple-icons';
 import { siteTheme } from '../../themes/site.js';
@@ -19,6 +20,7 @@ type NavLink = {
 type SiteShellProps = {
     title: string;
     subtitle?: string;
+    email?: string;
     avatarSrc?: string;
     showHeader?: boolean;
     footerNavLinks: NavLink[];
@@ -50,7 +52,7 @@ function BrandIcon({ icon }: { icon: BrandIconData }) {
     );
 }
 
-export default function SiteShell({ title, subtitle, avatarSrc, showHeader = true, footerNavLinks, socialLinks, navigation, children }: SiteShellProps) {
+export default function SiteShell({ title, subtitle, email, avatarSrc, showHeader = true, footerNavLinks, socialLinks, navigation, children }: SiteShellProps) {
     return (
         <Theme theme={siteTheme} mode="system">
             <AppShell contentPadding={4} height="auto" variant="surface" topNav={navigation} mobileNav={false}>
@@ -72,8 +74,18 @@ export default function SiteShell({ title, subtitle, avatarSrc, showHeader = tru
                                             {subtitle}
                                         </Text>
                                     )}
-                                    {socialLinks.length > 0 && (
+                                    {(email || socialLinks.length > 0) && (
                                         <HStack gap={1} wrap="wrap" className="site-social-links">
+                                            {email && (
+                                                <IconButton
+                                                    label="Email"
+                                                    tooltip={email}
+                                                    href={`mailto:${email}`}
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    icon={<Icon icon={EnvelopeIcon} color="inherit" size="sm" />}
+                                                />
+                                            )}
                                             {socialLinks.map((link) => {
                                                 const icon = socialIcons[link.text];
                                                 return (

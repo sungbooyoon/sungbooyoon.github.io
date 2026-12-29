@@ -45,7 +45,7 @@ def hri():
     assert (better, faster) == (9, 11)
 
     p = Page(224)
-    y = p.header('Multimodal interface for construction robots', 'Point first,\nthen draw with light', 'LaserDex lets a worker show a robot where to cut by pointing, drawing with a laser pointer and speaking.')
+    y = p.header('Multimodal interface for construction robots', 'Point first,\nthen draw with light', 'LaserDex lets a worker show a robot where to cut by pointing, drawing with a laser pointer, and speaking.')
     y0 = y + 1
     for i, x0 in enumerate((MARGIN, 61.5)):
         p.rect(x0, y0, 51.5, 54, PALE, 1, 2)
@@ -78,7 +78,7 @@ def hri():
 
     p.footer(
         'The robot traced each outline without cutting. Overlap is the area shared by the outline and the target, divided by the area the two cover together.',
-        'Source: Yoon, Park and Ahn (2024), J. Comput. Civ. Eng. 38(3). Points recovered from Fig. 13 and checked against the published statistics. Drawings are schematic.',
+        'Source: Yoon, Park, and Ahn (2024), J. Comput. Civ. Eng. 38(3). Points recovered from Fig. 13 and checked against the published statistics. Drawings are schematic.',
     )
     y = y + 19.5
     p.text(MARGIN, y, 'It was closer to the target, and quicker', 13, INK, 'black')
@@ -160,11 +160,11 @@ def modular():
     p.rect(50, top - 1.2, 22, 7.6, ROSE, 3, alpha=0.3)
     p.text(61, y0 + 7.2, 'Shared reach', 9.6, ROSE, 'bold', 'center')
     p.para(86, y0 + 20.5, 'Cranes that share an area can collide or wait.', 26, 9, INK)
-    p.para(11, y0 + 7.2, 'The study assumes 25-tonne units.', 27, 9, INK)
+    p.para(11, y0 + 7.2, 'The study assumes units of 25 metric tons.', 27, 9, INK)
 
     p.footer(
-        'A planning study of one site layout with six 15-storey buildings and 1,170 units. Cost covers crane rental, transport, setup and removal. The model does not simulate the order of installation.',
-        'Source: Yoon et al. (2021), Korean J. Constr. Eng. Manag. 22(1), Table 5 and Section 4.3. Plans A to C are plans 9, 14 and 16 there. The drawing is schematic.',
+        'A planning study of one site layout with six 15-story buildings and 1,170 units. Cost covers crane rental, transport, setup, and removal. The model does not simulate the order of installation.',
+        'Source: Yoon et al. (2021), Korean J. Constr. Eng. Manag. 22(1), Table 5 and Section 4.3. Plans A to C are plans 9, 14, and 16 there. The drawing is schematic.',
     )
     y = y0 + 68
     p.text(MARGIN, y, 'Plan A costs less and shares less area', 13, INK, 'black')
@@ -193,7 +193,7 @@ def modular():
             p.text(x + w * v / hi + 1.2, cy + 0.2, f'{v:,.0f}', 9.4, INK, 'bold' if hot else 'regular', va='center')
         p.line([(xc, cy - 3.2), (xc, cy + 3.6)], GRAY, 0.25, 5)
         p.line([(xa, cy - 3.2), (xa, cy + 3.6)], GRAY, 0.25, 5)
-    plans = '; '.join(f"{r['plan']}, {r['cranes']} cranes, {r['cost']:,.0f} million won, {r['area']:.0f} square metres shared" for r in data)
+    plans = '; '.join(f"{r['plan']}, {r['cranes']} cranes, {r['cost']:,.0f} million won, {r['area']:.0f} square meters shared" for r in data)
     p.save(
         'modular',
         'One crane per building is not the best plan',
@@ -242,11 +242,11 @@ def safety():
     call(11, y0 + 9, [(37.5, y0 + 8), (hx - 8, hy - 4)], 'Location sensor', 'on the helmet', 24)
     call(91, y0 + 22, [(90, y0 + 21), (73.6, y0 + 36.6)], 'Band', 'detects collapse and body temperature', 21)
     call(91, y0 + 53.5, [(90.2, y0 + 53.2), (88.4, y0 + 50.8)], 'Smart hook', 'reports if it is fastened', 20)
-    p.para(11, y0 + 46, 'The sites also tried cameras, gas detectors and danger-zone sensors.', 27, 8.8, GRAY)
+    p.para(11, y0 + 46, 'The sites also tried cameras, gas detectors, and danger-zone sensors.', 27, 8.8, GRAY)
 
     p.footer(
-        'Interviews followed a one-month trial at each site: earthwork, framing and finishing. Researchers coded each answer. With 14 people, the counts describe this group and are not estimates for the industry.',
-        'Source: Kang, Yoon, Park and Ahn (2024), J. Korea Inst. Constr. Saf. 7(1), Table\u00a06 and Section\u00a04.2. Funded by KOSHA. The drawing is schematic.',
+        'Interviews followed a one-month trial at each site: earthwork, framing, and finishing. Researchers coded each answer. With 14 people, the counts describe this group and are not estimates for the industry.',
+        'Source: Kang, Yoon, Park, and Ahn (2024), J. Korea Inst. Constr. Saf. 7(1), Table\u00a06 and Section\u00a04.2. Funded by KOSHA. The drawing is schematic.',
     )
     y = y0 + h + 9.5
     p.text(MARGIN, y, 'What 14 people said about the wearables', 13, INK, 'black')
@@ -270,7 +270,7 @@ def safety():
         'smart-safety',
         'Useful, but not yet easy to use',
         'Workers on three construction sites wore helmet location sensors, bands that detect collapse and body temperature, and smart safety hooks. '
-        'Of 14 people interviewed (10 workers and 4 safety managers), 10 saw the wearables as useful, 1 was mixed and 3 did not. '
+        'Of 14 people interviewed (10 workers and 4 safety managers), 10 saw the wearables as useful, 1 was mixed, and 3 did not. '
         'None found them easy to use: 13 did not and 1 was mixed.',
         OUT,
     )
@@ -334,7 +334,7 @@ def viewpoint():
 
     p.footer(
         'All work was done in virtual reality, not with a real robot. Head control was reliably faster than the fixed and hand-controlled cameras, but not than either switching mode.',
-        'Sources: Yoon, Park and Ahn (2025), Autom. Constr. 172, 106053, with medians and quartiles read from Fig. 6; and Adv. Eng. Inform. 68, 103665, Table\u00a02. Drawings are schematic.',
+        'Sources: Yoon, Park, and Ahn (2025), Autom. Constr. 172, 106053, with medians and quartiles read from Fig. 6; and Adv. Eng. Inform. 68, 103665, Table\u00a02. Drawings are schematic.',
     )
     y += 18.5
     p.text(MARGIN, y, 'Head control had the shortest median time', 13, INK, 'black')
@@ -484,8 +484,8 @@ def height():
         'work-at-height',
         'Falls cause most accident deaths in Korean construction',
         f'In 2023, {falls} of {total} workers killed in construction accidents in Korea died in falls ({falls / total * 100:.0f}%). '
-        'The project is developing one robot with a self-driving base, a lift and two arms, guided by people on the ground using XR headsets. '
-        'Target speeds are 18.8 cm per minute for welding, 8.9 square metres per hour for painting and 11.2 square metres per hour for spraying fireproofing. These are goals, not results. The project runs from 2025 to 2029.',
+        'The project is developing one robot with a self-driving base, a lift, and two arms, guided by people on the ground using XR headsets. '
+        'Target speeds are 18.8 cm per minute for welding, 8.9 square meters per hour for painting, and 11.2 square meters per hour for spraying fireproofing. These are goals, not results. The project runs from 2025 to 2029.',
         OUT,
     )
 

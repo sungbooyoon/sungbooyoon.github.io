@@ -13,6 +13,7 @@ const siteConfig: SiteConfig = {
     },
     title: 'Sungboo Yoon (윤성부)',
     subtitle: 'Ph.D. Candidate @ Seoul National University',
+    email: 'yoonsb24@snu.ac.kr',
     description:
         'Sungboo Yoon is a Ph.D. candidate at Seoul National University working on construction robotics, human-robot interaction, and robot learning.',
     image: {
@@ -75,23 +76,25 @@ const siteConfig: SiteConfig = {
     ],
     hero: {
         title: '',
-        text: `Hello! I am a fifth-year Ph.D. candidate in the [Department of Architecture & Architectural Engineering](https://architecture.snu.ac.kr/) at [Seoul National University](https://en.snu.ac.kr/). I am fortunate to be advised by Professor [Changbum R. Ahn](https://scholar.google.com/citations?user=PJfny7sAAAAJ&hl=en&oi=ao), and I am a member of the [Construction Engineering & Management Lab](https://cem.snu.ac.kr/). My research interests include construction robotics, human-robot interaction, and robot learning. I have published 10+ papers in major international journals and conferences in civil engineering, including Automation in Construction, Advanced Engineering Informatics, Journal of Construction Engineering and Management, and Journal of Computing in Civil Engineering.
+        text: `Hello! I am a fifth-year Ph.D. candidate in the [Department of Architecture and Architectural Engineering](https://architecture.snu.ac.kr/) at [Seoul National University](https://en.snu.ac.kr/). I am fortunate to be advised by Professor [Changbum R. Ahn](https://scholar.google.com/citations?user=PJfny7sAAAAJ&hl=en&oi=ao), and I am a member of the [Construction Engineering & Management Lab](https://cem.snu.ac.kr/). My research interests include construction robotics, human-robot interaction, and robot learning. I have published more than 10 papers in major international journals and conferences in civil engineering, including Automation in Construction, Advanced Engineering Informatics, Journal of Construction Engineering and Management, and Journal of Computing in Civil Engineering.
 
-I previously completed both my bachelor's and master's degrees in Architectural Engineering at Seoul National University, where I conducted research on modular construction and human-robot interaction, advised by Professor [Moonseo Park](https://scholar.google.com/citations?user=lkrSqmIAAAAJ&hl=en).
+I previously completed both my bachelor's and master's degrees in Architectural Engineering at Seoul National University, where, advised by Professor [Moonseo Park](https://scholar.google.com/citations?user=lkrSqmIAAAAJ&hl=en), I conducted research on modular construction and human-robot interaction.
 
-I was honored to be a recipient of the Basic Science Research Program (Ph.D. Fellowship) from the National Research Foundation of Korea (NRF) from 2024 to 2026.
+From 2024 to 2026, I held a Ph.D. Fellowship from the Basic Science Research Program of the National Research Foundation of Korea (NRF).
 
-Currently, I serve as a student coordinator of a joint project funded by the Ministry of Land, Infrastructure and Transport & Ministry of Trade, Industry and Energy, South Korea, on developing a multipurpose robotic platform and XR-based human-robot collaboration system for construction work at height. If you are interested, please visit [this page](https://cem.snu.ac.kr/research/multipurpose-robotic-platform-xr-based-human/) for more details!`,
+Currently, I serve as a student coordinator of a joint project funded by the Ministry of Land, Infrastructure and Transport and the Ministry of Trade, Industry and Resources, South Korea, on developing a multipurpose robotic platform and an XR-based human-robot collaboration system for construction work at height. If you are interested, please visit [this page](/projects/project-work-at-height/) for more details!`,
         images: [
             {
                 src: hero0,
                 alt: 'Researcher guiding a robot arm along a drywall seam covered with joint putty',
-                caption: 'Teaching a robot joint puttying by demonstration'
+                caption: 'Teaching a robot joint puttying by demonstration',
+                href: '/publications/#multi-skill-robot-learning-from-long-horizon-expert-demonstrations-a-case-study-of-joint-putty-application'
             },
             {
                 src: hero1,
-                alt: 'Person in a hard hat pointing a handheld device toward a robot arm on a lift table',
-                caption: 'Directing a construction robot by pointing'
+                alt: 'Worker in a hard hat pointing at the ceiling in front of a robot arm on a lift table',
+                caption: 'Directing a construction robot by pointing',
+                href: '/projects/project-hri/'
             },
             {
                 src: hero2,
@@ -101,12 +104,13 @@ Currently, I serve as a student coordinator of a joint project funded by the Min
             {
                 src: hero3,
                 alt: 'Two virtual robot arms welding a steel beam in a simulated building',
-                caption: 'Virtual reality simulation of robotic welding'
+                caption: 'Virtual reality simulation of robotic welding',
+                href: '/projects/project-viewpoint/'
             }
         ],
         actions: [
             {
-                text: 'More About Me',
+                text: 'More about me',
                 href: '/about'
             },
             // {

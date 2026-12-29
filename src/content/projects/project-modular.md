@@ -2,7 +2,7 @@
 title: 'Modular Construction'
 description: We developed a way to plan tower cranes for tall modular buildings, and a web-based system for managing their construction.
 publishDate: 'Jun 30 2023'
-updatedDate: 'Dec 25 2026'
+updatedDate: 'Dec 30 2026'
 status: Completed
 period: '2020–2023'
 role: Participating Researcher
@@ -13,7 +13,7 @@ tags:
   - Modular construction
 isFeatured: true
 sources:
-  - title: Modular Integrated Construction System (MoMIS)
+  - title: Modular Construction Management and Information System (MoMIS)
     url: https://cem.snu.ac.kr/research/technical-modular-construction-mid-high-rise/
   - title: Multi-Objective Optimization Model for Tower Crane Layout Planning
     url: https://doi.org/10.6106/KJCEM.2021.22.1.036

@@ -4,11 +4,16 @@ const imageModules = import.meta.glob<{ default: ImageMetadata }>('../assets/ima
     eager: true
 });
 
+export type ImageSizes = Record<string, { width: number; height: number }>;
+
+const maxImageWidth = 1200;
 const markdownImagePattern = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
 
+/** Optimize local images. Their sizes come along, so the page can reserve the space before they load. */
 export async function prepareAstryxMarkdown(markdown = '') {
     const localSources = [...markdown.matchAll(markdownImagePattern)].map((match) => match[2]).filter((source) => source.startsWith('.'));
     const sourceMap = new Map<string, string>();
+    const imageSizes: ImageSizes = {};
 
     await Promise.all(
         [...new Set(localSources)].map(async (source) => {
@@ -16,18 +21,23 @@ export async function prepareAstryxMarkdown(markdown = '') {
             const imageModule = Object.entries(imageModules).find(([path]) => path.endsWith(`/${fileName}`));
             if (!imageModule) return;
 
+            const image = imageModule[1].default;
+            const width = Math.min(image.width, maxImageWidth);
             const optimized = await getImage({
-                src: imageModule[1].default,
-                width: 1200,
+                src: image,
+                width,
                 format: 'webp',
                 fit: 'inside'
             });
             sourceMap.set(source, optimized.src);
+            imageSizes[optimized.src] = { width, height: Math.round((width * image.height) / image.width) };
         })
     );
 
-    return markdown.replace(markdownImagePattern, (match, alt: string, source: string) => {
+    const content = markdown.replace(markdownImagePattern, (match, alt: string, source: string) => {
         const resolvedSource = sourceMap.get(source);
         return resolvedSource ? `![${alt}](${resolvedSource})` : match;
     });
+
+    return { content, imageSizes };
 }

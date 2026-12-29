@@ -2,7 +2,7 @@
 title: 'Development of a Smart Safety Model Factory and Evaluation Criteria for Construction Sites'
 description: We tried out smart safety equipment on three real construction sites and developed guidelines and criteria for choosing and using it.
 publishDate: 'Nov 30 2023'
-updatedDate: 'Dec 25 2026'
+updatedDate: 'Dec 30 2026'
 status: Completed
 period: '2023'
 role: Lead Proposal Writer
@@ -23,7 +23,7 @@ sources:
 
 ![Yellow and white CCTV camera above a blue safety net, overlooking excavators on a large construction site](../../assets/images/project-smart-safety-site.jpg)
 
-In Korea, more workers die in accidents in construction than in any other industry, and the hazards on a site change every day. The government supports smart safety equipment, such as cameras and sensors that warn of danger, but there were no shared criteria for comparing how well it performs. Light, weather, and obstacles can also make equipment behave differently on a site than in a lab.
+In Korea, more workers die in accidents in construction than in any other industry, and the hazards on a site change every day. The government supported smart safety equipment, such as cameras and sensors that warn of danger, but there were no shared criteria for comparing how well it performs. Light, weather, and obstacles can also make equipment behave differently on a site than in a lab.
 
 We studied the risk assessments of three real sites at different stages of construction, then chose equipment for each site and ran it there. It included AI cameras, gas detectors, and sensors that warn when someone enters a danger zone, a machine comes close, or a structure tilts. Some workers wore helmet location sensors, bands that detect collapse and body temperature, or smart safety hooks. We also interviewed workers and safety managers.
 

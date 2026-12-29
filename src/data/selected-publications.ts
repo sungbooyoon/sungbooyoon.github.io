@@ -4,7 +4,7 @@ import viewpointLearning from '../assets/images/publication-viewpoint-learning.j
 
 const selectedPublications = [
     {
-        title: 'Learning viewpoint control from human-initiated transitions for teleoperation in construction',
+        title: 'Learning Viewpoint Control from Human-Initiated Transitions for Teleoperation in Construction',
         venue: 'Advanced Engineering Informatics',
         year: 2025,
         doi: 'https://doi.org/10.1016/j.aei.2025.103665',
@@ -12,7 +12,7 @@ const selectedPublications = [
         imageAlt: 'Data collection and training phases of the viewpoint transition model'
     },
     {
-        title: 'Comparing dynamic viewpoint control techniques for teleoperated robotic welding in construction',
+        title: 'Comparing Dynamic Viewpoint Control Techniques for Teleoperated Robotic Welding in Construction',
         venue: 'Automation in Construction',
         year: 2025,
         doi: 'https://doi.org/10.1016/j.autcon.2025.106053',
@@ -20,7 +20,7 @@ const selectedPublications = [
         imageAlt: 'Virtual mobile lift carrying tool-mounted and camera-mounted robot arms'
     },
     {
-        title: 'LaserDex: Improvising spatial tasks using deictic gestures and laser pointing for human-robot collaboration in construction',
+        title: 'LaserDex: Improvising Spatial Tasks Using Deictic Gestures and Laser Pointing for Human-Robot Collaboration in Construction',
         venue: 'Journal of Computing in Civil Engineering',
         year: 2024,
         doi: 'https://doi.org/10.1061/JCCEE5.CPENG-5715',

@@ -46,6 +46,8 @@ function PublicationAuthors({ authors }: { authors: string }) {
 function PublicationItem({ entry }: { entry: PublicationEntry }) {
     return (
         <ListItem
+            id={entry.id}
+            className="publication-item"
             label={
                 <VStack width="100%" gap={2}>
                     <VStack gap={1}>

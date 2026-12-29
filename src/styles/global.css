@@ -357,7 +357,8 @@ html:active-view-transition-type(page) {
     }
 
     /* Keep anchors and the outline clear of the sticky header, which is --spacing-12 tall. */
-    .document-markdown :is(h1, h2, h3, h4, h5, h6) {
+    .document-markdown :is(h1, h2, h3, h4, h5, h6),
+    .publication-item {
         scroll-margin-top: calc(var(--spacing-12) + var(--spacing-4));
     }
 
@@ -366,8 +367,10 @@ html:active-view-transition-type(page) {
         flex: 1 1 auto;
     }
 
+    /* The width and height attributes give the aspect ratio, so the space is reserved before the image loads. */
     .document-image {
         display: block;
+        height: auto;
     }
 
     .document-outline {

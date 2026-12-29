@@ -17,7 +17,7 @@ The build also copies each PNG to `src/assets/images/project-*-infographic.png`,
 | --- | --- | --- | --- |
 | hri | Overlap 51% to 83%, 11 participants | LaserDex paper (10.1061/JCCEE5.CPENG-5715), Results | Published as IoU 0.514 ± 0.270 and 0.830 ± 0.074 |
 | hri | Time 105 s to 42 s, individual lines | Same, Fig. 13 | The paper gives no mean times. Points were recovered from the vector figure. They reproduce the published IoU means, SDs and t = −3.35, and t = 9.94 for time. Row numbers do not link overlap to time |
-| modular | Cost and shared area of four plans | Crane paper (10.6106/KJCEM.2021.22.1.036), Table 5 and Section 4.3 | 1 − 671.9/719.8 = 7%, 1 − 194.54/269.40 = 28%. The 25-tonne unit weight is an assumption of the study |
+| modular | Cost and shared area of four plans | Crane paper (10.6106/KJCEM.2021.22.1.036), Table 5 and Section 4.3 | 1 − 671.9/719.8 = 7%, 1 − 194.54/269.40 = 28%. The unit weight of 25 metric tons is an assumption of the study |
 | smart-safety | 14 interviews | Smart-PPE paper (10.20931/JCS.2024.7.1.019), Table 6 and Section 4.2 | Table 6 prints ease of use as (+) for 13 people, but the text says 92.8% found it lacking and 7.2% were neutral. The graphic follows the text |
 | viewpoint | Median minutes and quartiles | Viewpoint comparison paper (10.1016/j.autcon.2025.106053), Fig. 6 | Read from the vector figure, not printed in the text. Significance statements come from Section 5.1 |
 | viewpoint | 14 of 20 gave the top score | Same, Section 6.1.1 | |

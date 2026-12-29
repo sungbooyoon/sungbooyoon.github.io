@@ -5,10 +5,10 @@ seo:
   description: Get in touch through email or social media! Let me know how I can help.
 ---
 
-Whether you have a question, a suggestion, or just want to share your thoughts, I'm all ears. Feel free to get in touch through any of the methods below:
+Whether you have a question or suggestion, or just want to share your thoughts, I'm all ears. Feel free to get in touch through any of the methods below:
 
 _Email:_
-Feel free to drop me an email at [yoonsb24@snu.ac.kr](mailto:yoonsb24@snu.ac.kr), and I'll do my best to respond as soon as possible.
+Write to me at [yoonsb24@snu.ac.kr](mailto:yoonsb24@snu.ac.kr), and I'll do my best to respond as soon as possible.
 
 _Social Media:_
 Connect with me on social media as well. Find me on [LinkedIn](https://www.linkedin.com/in/sungboo-yoon-303662204/) or [YouTube](https://www.youtube.com/@sungboo_yoon).
