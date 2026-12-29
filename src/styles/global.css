@@ -366,8 +366,11 @@ html:active-view-transition-type(page) {
         flex: 1 1 auto;
     }
 
+    /* The height limit narrows tall infographics. Photos stay below it. */
     .document-image {
         display: block;
+        width: auto;
+        max-height: 72rem;
     }
 
     .document-outline {

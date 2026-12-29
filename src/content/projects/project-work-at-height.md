@@ -17,6 +17,8 @@ isFeatured: true
 sources:
   - title: Multipurpose Robotic Platform and XR-Based Human-Robot Collaboration
     url: https://cem.snu.ac.kr/research/multipurpose-robotic-platform-xr-based-human/
+  - title: 2023 Industrial Accident Statistics (Ministry of Employment and Labor, in Korean)
+    url: https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=16509
 ---
 
 > **TL;DR** We are developing robots that weld, paint, and spray fireproofing at height, while people guide them and check the work from a safe place.
@@ -28,6 +30,8 @@ Falls are the leading cause of death in construction, and skilled workers are ge
 The tasks will share one robot with a self-driving base, a lift, and two arms that change tools. Later versions will have a humanoid upper body. People will control and teach it remotely through extended reality (XR), which includes virtual and augmented reality, and choose how much it does on its own. An operating system will use a 3D digital model of the site to divide the work among people and several robots.
 
 We start with commercial robots, then move the technology to the new robot, and finally demonstrate everything together at a test site in Gimje and on real construction sites. With Jeonbuk State and Gimje City, the project is also preparing evaluation criteria, virtual reality training, and proposals for new regulations.
+
+![Infographic: falls caused 198 of 356 accident deaths in Korean construction in 2023. The planned robot has a self-driving base, a lift, and two arms, and will weld, paint, and spray fireproofing while people guide it from the ground](../../assets/images/project-work-at-height-infographic.png)
 
 Credits: Construction Engineering & Management Lab, Seoul National University. Changbum R. Ahn (principal investigator, subproject 1), Sungboo Yoon (lead proposal writer), Seungmin Shin, Jonghyun Seo, Dongseong Go, and Minjea Sung. Subproject 1 is funded by the Ministry of Land, Infrastructure and Transport (MOLIT) and the Korea Agency for Infrastructure Technology Advancement (KAIA), and subproject 2 by the Ministry of Trade, Industry and Energy (MOTIE) and the Korea Planning & Evaluation Institute of Industrial Technology (KEIT), South Korea.
 

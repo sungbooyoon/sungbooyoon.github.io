@@ -1,0 +1,15 @@
+person,group,useful,easy
+P1,worker,no,no
+P2,worker,yes,no
+P3,worker,yes,no
+P4,worker,yes,no
+P5,worker,no,no
+P6,worker,mixed,no
+P7,worker,yes,no
+P8,worker,yes,no
+P9,worker,yes,no
+P10,worker,no,no
+P11,manager,yes,no
+P12,manager,yes,mixed
+P13,manager,yes,no
+P14,manager,yes,no
