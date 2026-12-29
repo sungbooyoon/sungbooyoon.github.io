@@ -1,10 +1,10 @@
 ---
 import { getImage } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
 import SiteNavigation from '../components/astryx/SiteNavigation';
 import SiteShell from '../components/astryx/SiteShell';
 import siteConfig from '../data/site-config';
+import { getSearchLinks } from '../utils/search-utils';
 
 export type Props = HeadProps & { showHeader?: boolean };
 
@@ -12,15 +12,7 @@ const { showHeader = true, ...head } = Astro.props;
 const avatarSrc = siteConfig.avatar?.src;
 const resolvedAvatarSrc =
     avatarSrc && typeof avatarSrc !== 'string' ? (await getImage({ src: avatarSrc, width: 256, height: 256, format: 'webp', fit: 'cover' })).src : avatarSrc;
-const projects = await getCollection('projects');
-const searchItems = [
-    ...(siteConfig.headerNavLinks ?? []).map((link) => ({ ...link, group: 'Navigation' })),
-    ...projects.map((project) => ({
-        text: project.data.title,
-        href: project.data.externalUrl ?? `/projects/${project.id}/`,
-        group: 'Projects'
-    }))
-];
+const searchItems = await getSearchLinks();
 ---
 
 <!doctype html>
@@ -39,6 +31,7 @@ const searchItems = [
         <SiteShell
             title={siteConfig.title}
             subtitle={siteConfig.subtitle}
+            email={siteConfig.email}
             avatarSrc={resolvedAvatarSrc}
             showHeader={showHeader}
             footerNavLinks={siteConfig.footerNavLinks ?? []}

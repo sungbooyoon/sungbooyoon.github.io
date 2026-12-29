@@ -2,6 +2,8 @@ export type ImageInput = {
     src: ImageMetadata | string;
     alt?: string;
     caption?: string;
+    /** Page with more about the image, linked from the caption. */
+    href?: string;
 };
 
 export type Link = {
@@ -41,6 +43,7 @@ export type SiteConfig = {
     avatar?: ImageInput;
     title: string;
     subtitle?: string;
+    email?: string;
     description: string;
     image?: ImageInput;
     headerNavLinks?: Link[];

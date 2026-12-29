@@ -3,6 +3,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { Carousel } from '@astryxdesign/core/Carousel';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { Icon } from '@astryxdesign/core/Icon';
+import { Link } from '@astryxdesign/core/Link';
 import { Markdown } from '@astryxdesign/core/Markdown';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
@@ -15,10 +16,14 @@ type HeroAction = {
     href: string;
 };
 
+type HeroImage = LightboxImage & {
+    href?: string;
+};
+
 type HeroContentProps = {
     title?: string;
     text?: string;
-    images: LightboxImage[];
+    images: HeroImage[];
     actions: HeroAction[];
     news: NewsItem[];
 };
@@ -58,7 +63,6 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                         })}
                     </HStack>
                 )}
-                {news.length > 0 && <NewsList items={news} />}
                 {images.length > 0 && (
                     <VStack as="section" gap={4} width="100%">
                         <Heading level={2}>Research highlights</Heading>
@@ -77,9 +81,15 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                                     </ClickableCard>
                                     {image.caption && (
                                         <VStack as="figcaption">
-                                            <Text type="supporting" color="secondary">
-                                                {image.caption}
-                                            </Text>
+                                            {image.href ? (
+                                                <Link href={image.href} type="supporting" color="secondary" hasUnderline isStandalone>
+                                                    {image.caption}
+                                                </Link>
+                                            ) : (
+                                                <Text type="supporting" color="secondary">
+                                                    {image.caption}
+                                                </Text>
+                                            )}
                                         </VStack>
                                     )}
                                 </VStack>
@@ -87,6 +97,7 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                         </Carousel>
                     </VStack>
                 )}
+                {news.length > 0 && <NewsList items={news} />}
             </VStack>
             {lightbox}
         </>

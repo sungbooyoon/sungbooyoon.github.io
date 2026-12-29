@@ -24,7 +24,7 @@ type Props = { page: CollectionEntry<'pages'> };
 
 const { page } = Astro.props;
 const { title, seo } = page.data;
-const content = await prepareAstryxMarkdown(page.body);
+const { content, imageSizes } = await prepareAstryxMarkdown(page.body);
 const hasOutline = page.id === 'about';
 const publicationPage = page.id === 'publications' ? parsePublicationsMarkdown(content) : null;
 const organizationIcons = hasOutline
@@ -43,7 +43,15 @@ const organizationIcons = hasOutline
             publicationPage ? (
                 <PublicationLibrary client:load intro={publicationPage.intro} entries={publicationPage.entries} />
             ) : hasOutline ? (
-                <OutlinedMarkdown client:load content={content} sectioned outlineDepth={2} enableLightbox organizationIcons={organizationIcons} />
+                <OutlinedMarkdown
+                    client:load
+                    content={content}
+                    imageSizes={imageSizes}
+                    sectioned
+                    outlineDepth={2}
+                    enableLightbox
+                    organizationIcons={organizationIcons}
+                />
             ) : (
                 <MarkdownBody content={content} />
             )

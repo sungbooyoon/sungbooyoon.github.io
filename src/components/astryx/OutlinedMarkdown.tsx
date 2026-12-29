@@ -15,10 +15,12 @@ import { Text } from '@astryxdesign/core/Text';
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
 import { Children, Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useImageLightbox, type LightboxImage } from '../../hooks/useImageLightbox';
+import type { ImageSizes } from '../../utils/markdown-utils';
 import { prefersReducedMotion } from '../../utils/motion-utils';
 
 type OutlinedMarkdownProps = {
     content: string;
+    imageSizes?: ImageSizes;
     enableLightbox?: boolean;
     outlineDepth?: number;
     publicationActions?: boolean;
@@ -110,6 +112,7 @@ function splitMarkdownSections(content: string): MarkdownSection[] {
 
 export default function OutlinedMarkdown({
     content,
+    imageSizes,
     enableLightbox = false,
     outlineDepth,
     publicationActions = false,
@@ -175,7 +178,7 @@ export default function OutlinedMarkdown({
                             maxWidth="100%"
                             className="media-card"
                         >
-                            <img className="document-image" src={src} alt={alt} data-lightbox-index={index} />
+                            <img className="document-image" src={src} alt={alt} {...imageSizes?.[src]} data-lightbox-index={index} />
                         </ClickableCard>
                     );
                 }
@@ -197,7 +200,7 @@ export default function OutlinedMarkdown({
             }
         });
         return plugins;
-    }, [enableLightbox, lightboxMedia, openImage, organizationIcons]);
+    }, [enableLightbox, imageSizes, lightboxMedia, openImage, organizationIcons]);
     const [isOutlineReady, setIsOutlineReady] = useState(false);
     const [mobileOutlineId, setMobileOutlineId] = useState(items[0]?.id ?? '');
 
@@ -208,6 +211,13 @@ export default function OutlinedMarkdown({
             if (item) heading.id = item.id;
         });
         setIsOutlineReady(true);
+
+        // The browser looks for the section in a link such as /about/#education before the headings have ids, so go there now.
+        // After a reload or a step back, it restores the position by itself.
+        const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+        if (window.location.hash && navigation?.type === 'navigate') {
+            document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
+        }
     }, [allItems]);
 
     const navigateToOutline = (id: string) => {
@@ -255,10 +265,12 @@ export default function OutlinedMarkdown({
                         );
                     })}
                 </VStack>
-                <VStack as="aside" gap={2} className="document-outline">
-                    {items.length > 0 && <Text type="label">On this page</Text>}
-                    {items.length > 0 && isOutlineReady && <Outline items={items} density="compact" label="On this page" />}
-                </VStack>
+                {items.length > 0 && (
+                    <VStack as="aside" gap={2} className="document-outline">
+                        <Text type="label">On this page</Text>
+                        {isOutlineReady && <Outline items={items} density="compact" label="On this page" />}
+                    </VStack>
+                )}
             </HStack>
             {enableLightbox && lightbox}
         </>

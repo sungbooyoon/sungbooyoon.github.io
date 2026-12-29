@@ -1,3 +1,5 @@
+import { slugify } from './common-utils';
+
 export type PublicationBadge = 'Best Paper' | "Editor's Choice" | 'Invited to Special Issue';
 
 export type PublicationEntry = {
@@ -28,7 +30,7 @@ function stripMarkdown(value: string) {
     return value.replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function createEntry(raw: string, fallbackYear: number, index: number): PublicationEntry {
+function createEntry(raw: string, fallbackYear: number): PublicationEntry {
     const badges = [...raw.matchAll(badgePattern)].map((match) => match[1] as PublicationBadge);
     const actions = Object.fromEntries([...raw.matchAll(actionPattern)].map((match) => [match[1].toLowerCase(), match[2]]));
     const citation = raw.replace(badgePattern, '').replace(actionPattern, '').replace(/\s+/g, ' ').trim();
@@ -48,10 +50,7 @@ function createEntry(raw: string, fallbackYear: number, index: number): Publicat
             : 'Journal';
 
     return {
-        id: `${year}-${index}-${title
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)/g, '')}`,
+        id: slugify(title),
         year,
         authors,
         title,
@@ -77,7 +76,10 @@ export function parsePublicationsMarkdown(content: string): PublicationPageData 
 
     const commitItem = () => {
         if (currentItem.length === 0) return;
-        entries.push(createEntry(currentItem.join(' '), currentYear, entries.length));
+        const entry = createEntry(currentItem.join(' '), currentYear);
+        // The id is also the anchor on the page, so tell entries with the same title apart.
+        const sameTitleCount = entries.filter(({ title }) => title === entry.title).length;
+        entries.push(sameTitleCount > 0 ? { ...entry, id: `${entry.id}-${sameTitleCount + 1}` } : entry);
         currentItem = [];
     };
 

@@ -2,7 +2,7 @@
 title: 'Viewpoint Control for Teleoperation in Construction'
 description: We studied how operators should control the camera when they weld with a remote robot, and trained a model to predict when they want to switch views.
 publishDate: 'Dec 31 2025'
-updatedDate: 'Dec 25 2026'
+updatedDate: 'Dec 30 2026'
 status: Completed
 period: '2024–2026'
 role: Principal Investigator
@@ -31,7 +31,7 @@ seo:
 
 ![Virtual robot arms on a mobile lift, an operator with a VR headset and controller, and the operator's view of the weld](../../assets/images/project-viewpoint1.jpg)
 
-When a robot welds high above the ground and its operator stays somewhere safe, the operator sees the work only through a camera. If the camera moves together with the robot arm, hand and eye stay coordinated, but the surroundings are hard to see. If the camera moves separately, the operator can look around but has one more thing to control. We compared five ways of controlling the camera in a virtual reality simulation with experienced welders and university students. Moving the camera with the head was the most efficient and the most preferred. When something blocked the view, it helped to let operators switch between the two kinds of view themselves.
+When a robot welds high above the ground and its operator stays somewhere safe, the operator sees the work only through a camera. If the camera moves together with the robot arm, hand and eye stay coordinated, but the surroundings are hard to see. If the camera moves separately, the operator can look around but has one more thing to control. We compared five ways of controlling the camera in a virtual reality simulation with experienced welders and university students. Moving the camera with the head had the shortest median time and was the most preferred. When something blocked the view, it helped to let operators switch between the two kinds of view themselves.
 
 Switching manually is still one more thing for the operator to do, while automatic switching can happen at the wrong moment. We therefore trained a model on recordings of people switching views, so that it learns when they want to switch. On recorded data, it matched people's timing better than a standard method for learning from demonstrations. All of this work was done in simulation, and the model has not yet been tested live on a real robot.
 

@@ -12,6 +12,7 @@ import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { useEffect, useMemo, useState } from 'react';
 import { siGooglescholar } from 'simple-icons';
 import { transitionView } from '../../utils/motion-utils';
+import type { SearchLink } from '../../utils/search-utils';
 
 type NavLink = {
     text: string;
@@ -27,13 +28,11 @@ type SiteNavigationProps = {
     searchItems: SearchLink[];
 };
 
-type SearchLink = NavLink & {
-    group: string;
-};
-
 type SiteSearchItem = SearchableItem<{
     group: string;
     href: string;
+    keywords: string[];
+    isSearchOnly: boolean;
 }>;
 
 const THEME_STORAGE_KEY = 'astryx-theme';
@@ -66,11 +65,15 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
             searchItems.map((item, index) => ({
                 id: `${item.group}-${index}`,
                 label: item.text,
-                auxiliaryData: { group: item.group, href: item.href }
+                auxiliaryData: { group: item.group, href: item.href, keywords: item.keywords ?? [], isSearchOnly: item.isSearchOnly ?? false }
             })),
         [searchItems]
     );
-    const searchSource = useMemo(() => createStaticSource<SiteSearchItem>(searchEntries), [searchEntries]);
+    const searchSource = useMemo(() => {
+        const suggestions = searchEntries.filter((entry) => !entry.auxiliaryData.isSearchOnly);
+        const source = createStaticSource<SiteSearchItem>(searchEntries, { keywords: (item) => item.auxiliaryData?.keywords ?? [] });
+        return { ...source, bootstrap: () => suggestions };
+    }, [searchEntries]);
     const desktopLinks = links.filter((link) => link.href !== '/about');
 
     useEffect(() => {
