@@ -61,18 +61,18 @@ imageAlt: 손짓으로 지시하는 인간-로봇 인터페이스를 설명하�
 ## 수상 및 장학
 
 - 2026: {{badge:Best Paper}} International Conference on Computing in Civil Engineering (i3CE 2026), Research in Robotics, Sensing, and Human-Centered Computing 부문 1위  
-  논문: “Multi-Skill Robot Learning from Long-Horizon Expert Demonstrations: A Case Study of Joint Putty Application.” Yoon, S., Park, M., and Ahn, C. R. (2026).
+  논문: “Multi-Skill Robot Learning from Long-Horizon Expert Demonstrations: A Case Study of Joint Putty Application”, Yoon, S., Park, M., and Ahn, C. R. (2026)
 - 2024–2026: 박사과정생연구장려금지원사업, 한국연구재단(NRF)
 - 2025: 제4회 장학사업(연구지원) 장학생, 한국건설자동화·로보틱스학회(KSARC)
 - 2024: {{badge:Editor's Choice}} ASCE Journal of Computing in Civil Engineering  
-  논문: “LaserDex: Improvising Spatial Tasks Using Deictic Gestures and Laser Pointing for Human-Robot Collaboration in Construction.” Yoon, S., Park, M., and Ahn, C. R. (2024).
+  논문: “LaserDex: Improvising Spatial Tasks Using Deictic Gestures and Laser Pointing for Human-Robot Collaboration in Construction”, Yoon, S., Park, M., and Ahn, C. R. (2024)
 - 2024: {{badge:Best Paper|우수논문상}} 한국건설관리학회(KICEM) 2024 정기학술발표대회  
-  논문: “제약 학습을 이용한 건설 작업 모방학습 프레임워크 제안.” 신승민, 윤성부, 안창범, 박문서 (2024).
+  논문: “제약 학습을 이용한 건설 작업 모방학습 프레임워크 제안”, 신승민, 윤성부, 안창범, 박문서 (2024)
 - 2023: Graduate Fellowship, 산업안전상생재단
 - 2023: 북암 김형걸 장학금, 서울대학교 건축학과 동창회
 - 2022–2023: 교내장학금(성적우수), 서울대학교
 - 2022: {{badge:Best Paper|우수발표논문상}} 2022년 대한건축학회(AIK) 추계학술발표대회  
-  논문: “건설 현장에서의 소셜 내비게이션을 위한 작업 영역 인지 기반 3D 매핑 프레임워크.” 박진식, 윤성부, 박문서, 안창범 (2022).
+  논문: “건설 현장에서의 소셜 내비게이션을 위한 작업 영역 인지 기반 3D 매핑 프레임워크”, 박진식, 윤성부, 박문서, 안창범 (2022)
 - 2019–2022: 교내장학금(성적우수), 서울대학교
 - 2020: 한샘드뷰장학금, 한샘드뷰연구재단
 - 2019: 우수상(2위), 2019년도 서울대학교 공과대학 건축전(건축공학전공)
@@ -85,7 +85,7 @@ imageAlt: 손짓으로 지시하는 인간-로봇 인터페이스를 설명하�
 서울대학교  
 2022년 2학기
 
-- 강의: “AI-Powered Robotics in Construction: State of the Art and Future Opportunities,” 건설관리(4013.308)
+- 강의: “AI-Powered Robotics in Construction: State of the Art and Future Opportunities”, 건설관리(4013.308)
 
 ### {{organization:snu}} 강의조교
 

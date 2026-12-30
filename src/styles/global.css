@@ -72,18 +72,18 @@ html:active-view-transition-type(page) {
         font-family: var(--font-family-body);
     }
 
-    /* Korean lines break between words, not inside them. */
-    html:lang(ko) {
-        word-break: keep-all;
-        overflow-wrap: anywhere;
-    }
-
     img {
         max-width: 100%;
     }
 }
 
 @layer components {
+    /* Korean lines break between words. Only a word that is wider than its box breaks inside. */
+    :lang(ko) {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
     html[data-theme='light'] {
         color-scheme: light;
     }

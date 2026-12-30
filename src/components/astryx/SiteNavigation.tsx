@@ -255,6 +255,7 @@ export default function SiteNavigation({ locale, pathname, title, avatarSrc, sch
                 searchSource={searchSource}
                 onValueChange={navigateToSearchItem}
                 label={t.searchSite}
+                emptyBootstrapText={t.typeToSearch}
                 emptySearchText={t.noMatchingPages}
                 input={<CommandPaletteInput placeholder={t.searchPlaceholder} />}
                 footer={

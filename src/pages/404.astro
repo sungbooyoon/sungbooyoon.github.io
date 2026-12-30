@@ -10,10 +10,11 @@ const { notFound, notFoundDescription } = ui[locale];
 
 <BaseLayout title={notFound} description={notFoundDescription} showHeader={false}>
     <meta slot="head" name="robots" content="noindex" />
+    {/* GitHub Pages answers every missing address with the English page, so a Korean address goes on to the Korean one. */}
     {
         locale === defaultLocale && (
             <script slot="head" is:inline>
-                // GitHub Pages answers every missing address with this English page. if (location.pathname.startsWith('/ko/')) location.replace('/ko/404/');
+                if (location.pathname.startsWith('/ko/')) location.replace('/ko/404/');
             </script>
         )
     }
