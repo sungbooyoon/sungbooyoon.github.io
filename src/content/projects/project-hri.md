@@ -2,7 +2,6 @@
 title: 'Multimodal Interface for Human-Robot Collaboration in Construction'
 description: We built an interface that lets construction workers show a robot where to work by pointing, drawing with a laser pointer, and speaking.
 publishDate: 'Dec 31 2024'
-updatedDate: 'Dec 30 2026'
 status: Completed
 period: '2021–2023'
 role: Lead Proposal Writer

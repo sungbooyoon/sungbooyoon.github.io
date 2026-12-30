@@ -2,7 +2,6 @@
 title: 'Viewpoint Control for Teleoperation in Construction'
 description: We studied how operators should control the camera when they weld with a remote robot, and trained a model to predict when they want to switch views.
 publishDate: 'Dec 31 2025'
-updatedDate: 'Dec 30 2026'
 status: Completed
 period: '2024–2026'
 role: Principal Investigator
