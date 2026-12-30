@@ -14,6 +14,8 @@ export type Link = {
 export type NewsItem = {
     date: string;
     text: string;
+    /** Korean text. Without it, the Korean page shows the English one. */
+    textKo?: string;
 };
 
 export type Hero = {

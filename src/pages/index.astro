@@ -1,24 +1,27 @@
 ---
 import { getImage } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Hero from '../components/Hero.astro';
 import ActiveProjects from '../components/astryx/ActiveProjects';
 import SelectedPublications from '../components/astryx/SelectedPublications';
 import { PageStack } from '../components/astryx/PageSurface';
 import news from '../data/news';
 import selectedPublications from '../data/selected-publications';
-import siteConfig from '../data/site-config';
+import { getProjects, getSiteConfig } from '../i18n/content';
+import { localizePath, toLocale } from '../i18n/locales';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { sortItemsByDateDesc } from '../utils/data-utils';
+
+const locale = toLocale(Astro.currentLocale);
+const siteConfig = getSiteConfig(locale);
+const latestNews = news.slice(0, 5).map(({ date, text, textKo }) => ({ date, text: (locale === 'ko' && textKo) || text }));
 
 const publicationEntries = await Promise.all(
-    selectedPublications.map(async ({ image: source, ...publication }) => {
+    selectedPublications.map(async ({ image: source, imageAlt, imageAltKo, ...publication }) => {
         const image = await getImage({ src: source, width: 960, format: 'webp' });
-        return { ...publication, imageSrc: image.src };
+        return { ...publication, imageSrc: image.src, imageAlt: locale === 'ko' ? imageAltKo : imageAlt };
     })
 );
 
-const activeProjects = (await getCollection('projects', ({ data }) => data.status === 'Active')).sort(sortItemsByDateDesc);
+const activeProjects = (await getProjects(locale)).filter(({ data }) => data.status === 'Active');
 const projectEntries = await Promise.all(
     activeProjects.map(async ({ id, data }) => {
         const { cover } = data;
@@ -27,7 +30,7 @@ const projectEntries = await Promise.all(
             title: data.title,
             description: data.description,
             period: data.period,
-            href: `/projects/${id}/`,
+            href: localizePath(`/projects/${id}/`, locale),
             imageSrc: image?.src,
             imageAlt: cover?.alt ?? data.title
         };
@@ -37,8 +40,8 @@ const projectEntries = await Promise.all(
 
 <BaseLayout description={siteConfig.description}>
     <PageStack>
-        <Hero {...siteConfig.hero} news={news.slice(0, 5)} />
-        <SelectedPublications client:load entries={publicationEntries} />
-        {projectEntries.length > 0 && <ActiveProjects client:load entries={projectEntries} />}
+        <Hero locale={locale} {...siteConfig.hero} news={latestNews} />
+        <SelectedPublications client:load locale={locale} entries={publicationEntries} />
+        {projectEntries.length > 0 && <ActiveProjects client:load locale={locale} entries={projectEntries} />}
     </PageStack>
 </BaseLayout>

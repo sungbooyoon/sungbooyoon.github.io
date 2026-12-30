@@ -1,12 +1,15 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentList from '../../components/astryx/ContentList';
 import CopyButton from '../../components/astryx/CopyButton';
 import OutlinedMarkdown from '../../components/astryx/OutlinedMarkdown';
 import { ArticleActions, ArticleSurface, PageHeader, PageStack } from '../../components/astryx/PageSurface';
 import ProjectMetadata from '../../components/astryx/ProjectMetadata';
 import ProjectSources from '../../components/astryx/ProjectSources';
+import { localizeProject } from '../../i18n/content';
+import { localizePath, toLocale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
 import { prepareAstryxMarkdown } from '../../utils/markdown-utils';
 
@@ -25,36 +28,38 @@ export async function getStaticPaths() {
 
 type Props = {
     project: CollectionEntry<'projects'>;
-    prevProject: CollectionEntry<'projects'>;
-    nextProject: CollectionEntry<'projects'>;
+    prevProject: CollectionEntry<'projects'> | null;
+    nextProject: CollectionEntry<'projects'> | null;
 };
 
 const { href } = Astro.url;
-const { project, prevProject, nextProject } = Astro.props;
+const { prevProject, nextProject } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale];
+const project = await localizeProject(Astro.props.project, locale);
 const { title, description, status, period, role, tags = [], sources = [], updatedDate, cover, seo } = project.data;
 const { content, imageSizes } = await prepareAstryxMarkdown(project.body);
-const nextEntries = [nextProject, prevProject]
-    .filter((entry): entry is CollectionEntry<'projects'> => Boolean(entry))
-    .map((entry) => ({
-        title: entry.data.title,
-        description: entry.data.description,
-        href: entry.data.externalUrl ?? `/projects/${entry.id}/`,
-        isExternal: Boolean(entry.data.externalUrl)
-    }));
+const otherProjects = [nextProject, prevProject].filter((entry): entry is CollectionEntry<'projects'> => Boolean(entry));
+const nextEntries = (await Promise.all(otherProjects.map((entry) => localizeProject(entry, locale)))).map((entry) => ({
+    title: entry.data.title,
+    description: entry.data.description,
+    href: entry.data.externalUrl ?? localizePath(`/projects/${entry.id}/`, locale),
+    isExternal: Boolean(entry.data.externalUrl)
+}));
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image ?? cover} pageType="article" showHeader={false}>
     <PageStack isTextWidth>
         <ArticleSurface>
             <PageHeader title={title}>
-                <ProjectMetadata status={status} tags={tags} period={period} role={role} updatedAt={updatedDate.toISOString()} />
+                <ProjectMetadata locale={locale} status={status} tags={tags} period={period} role={role} updatedAt={updatedDate.toISOString()} />
             </PageHeader>
-            <OutlinedMarkdown client:load content={content} imageSizes={imageSizes} enableLightbox />
-            <ProjectSources sources={sources} />
+            <OutlinedMarkdown client:load locale={locale} content={content} imageSizes={imageSizes} enableLightbox />
+            <ProjectSources title={t.sources} sources={sources} />
             <ArticleActions align="end">
-                <CopyButton client:load value={href} />
+                <CopyButton client:load locale={locale} value={href} />
             </ArticleActions>
         </ArticleSurface>
-        {(prevProject || nextProject) && <ContentList entries={nextEntries} heading="View next" />}
+        {(prevProject || nextProject) && <ContentList entries={nextEntries} heading={t.viewNext} />}
     </PageStack>
 </BaseLayout>

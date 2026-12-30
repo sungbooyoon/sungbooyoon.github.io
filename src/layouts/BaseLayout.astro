@@ -3,22 +3,27 @@ import { getImage } from 'astro:assets';
 import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
 import SiteNavigation from '../components/astryx/SiteNavigation';
 import SiteShell from '../components/astryx/SiteShell';
-import siteConfig from '../data/site-config';
+import { getSiteConfig } from '../i18n/content';
+import { defaultLocale, toLocale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import { getSearchLinks } from '../utils/search-utils';
 
 export type Props = HeadProps & { showHeader?: boolean };
 
 const { showHeader = true, ...head } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const siteConfig = getSiteConfig(locale);
 const avatarSrc = siteConfig.avatar?.src;
 const resolvedAvatarSrc =
     avatarSrc && typeof avatarSrc !== 'string' ? (await getImage({ src: avatarSrc, width: 256, height: 256, format: 'webp', fit: 'cover' })).src : avatarSrc;
-const searchItems = await getSearchLinks();
+const searchItems = await getSearchLinks(locale);
 ---
 
 <!doctype html>
-<html lang="en" data-astryx-theme="site">
+<html lang={locale} data-astryx-theme="site">
     <head>
         <BaseHead {...head} />
+        <slot name="head" />
         <script is:inline>
             const savedMode = localStorage.getItem('astryx-theme');
             if (savedMode === 'light' || savedMode === 'dark') {
@@ -29,6 +34,7 @@ const searchItems = await getSearchLinks();
     {/* iOS Safari shows pressed states only on pages that listen for touches. */}
     <body ontouchstart="">
         <SiteShell
+            locale={locale}
             title={siteConfig.title}
             subtitle={siteConfig.subtitle}
             email={siteConfig.email}
@@ -40,6 +46,7 @@ const searchItems = await getSearchLinks();
             <SiteNavigation
                 slot="navigation"
                 client:load
+                locale={locale}
                 pathname={Astro.url.pathname}
                 title={siteConfig.title}
                 avatarSrc={resolvedAvatarSrc}
@@ -49,5 +56,13 @@ const searchItems = await getSearchLinks();
             />
             <slot />
         </SiteShell>
+        {
+            /* Astryx has no prop for this label. */
+            locale !== defaultLocale && (
+                <script is:inline data-label={ui[locale].skipToContent}>
+                    document.querySelector('[data-testid="skip-to-content"]').textContent = document.currentScript.dataset.label;
+                </script>
+            )
+        }
     </body>
 </html>

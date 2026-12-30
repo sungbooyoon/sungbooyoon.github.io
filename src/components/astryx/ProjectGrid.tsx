@@ -11,6 +11,8 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { Token } from '@astryxdesign/core/Token';
 import { useMemo, useState } from 'react';
 import { useResultsTransition } from '../../hooks/useResultsTransition';
+import { localizePath, type Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import { slugify } from '../../utils/common-utils';
 
 export type ProjectGridEntry = {
@@ -26,26 +28,30 @@ export type ProjectGridEntry = {
 };
 
 type ProjectGridProps = {
+    locale: Locale;
     entries: ProjectGridEntry[];
 };
 
-export default function ProjectGrid({ entries }: ProjectGridProps) {
+export default function ProjectGrid({ locale, entries }: ProjectGridProps) {
+    const t = ui[locale];
     const [query, setQuery] = useState('');
     const [sort, setSort] = useState('newest');
     const filteredEntries = useMemo(() => {
         const normalizedQuery = query.trim().toLocaleLowerCase();
         const matches = entries.filter((entry) => {
-            const searchableText = [entry.title, entry.description ?? '', ...entry.tags].join(' ').toLocaleLowerCase();
+            const searchableText = [entry.title, entry.description ?? '', ...entry.tags.flatMap((tag) => [tag, t.tags[tag] ?? ''])]
+                .join(' ')
+                .toLocaleLowerCase();
             return !normalizedQuery || searchableText.includes(normalizedQuery);
         });
 
         return [...matches].sort((a, b) => {
             if (sort === 'newest') return new Date(b.endDate).getTime() - new Date(a.endDate).getTime();
-            if (sort === 'title-asc') return a.title.localeCompare(b.title);
-            if (sort === 'title-desc') return b.title.localeCompare(a.title);
+            if (sort === 'title-asc') return a.title.localeCompare(b.title, locale);
+            if (sort === 'title-desc') return b.title.localeCompare(a.title, locale);
             return 0;
         });
-    }, [entries, query, sort]);
+    }, [entries, locale, query, sort, t]);
 
     const resultsRef = useResultsTransition(sort, '.media-card');
 
@@ -54,9 +60,9 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
             <HStack width="100%" gap={3} vAlign="end">
                 <StackItem size="fill">
                     <TextInput
-                        label="Search projects"
+                        label={t.searchProjects}
                         isLabelHidden
-                        placeholder="Search projects"
+                        placeholder={t.searchProjects}
                         value={query}
                         onChange={setQuery}
                         startIcon={<Icon icon="search" size="sm" color="secondary" />}
@@ -65,21 +71,21 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                     />
                 </StackItem>
                 <Selector
-                    label="Sort projects"
+                    label={t.sortProjects}
                     isLabelHidden
                     value={sort}
                     onChange={setSort}
                     options={[
-                        { value: 'newest', label: 'Newest' },
-                        { value: 'title-asc', label: 'A–Z' },
-                        { value: 'title-desc', label: 'Z–A' }
+                        { value: 'newest', label: t.newest },
+                        { value: 'title-asc', label: t.titleAscending },
+                        { value: 'title-desc', label: t.titleDescending }
                     ]}
                     size="md"
                 />
             </HStack>
 
             <Text type="supporting" color="secondary">
-                {filteredEntries.length} {filteredEntries.length === 1 ? 'project' : 'projects'}
+                {t.projectCount(filteredEntries.length)}
             </Text>
 
             <VStack ref={resultsRef} width="100%">
@@ -88,7 +94,7 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                         {filteredEntries.map((entry) => (
                             <ClickableCard
                                 key={entry.href}
-                                label={`Open project: ${entry.title}`}
+                                label={`${t.openProject}: ${entry.title}`}
                                 href={entry.href}
                                 target={entry.isExternal ? '_blank' : undefined}
                                 variant="default"
@@ -109,9 +115,9 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                                             </Heading>
                                             <HStack gap={1} wrap="wrap" hAlign="end">
                                                 {entry.isExternal && (
-                                                    <Badge label="External" variant="blue" icon={<Icon icon="externalLink" size="sm" color="inherit" />} />
+                                                    <Badge label={t.external} variant="blue" icon={<Icon icon="externalLink" size="sm" color="inherit" />} />
                                                 )}
-                                                <Badge label={entry.status} variant={entry.status === 'Active' ? 'success' : 'neutral'} />
+                                                <Badge label={t.status[entry.status]} variant={entry.status === 'Active' ? 'success' : 'neutral'} />
                                             </HStack>
                                         </HStack>
                                         {entry.description && (
@@ -124,12 +130,17 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                                         {entry.tags.length > 0 && (
                                             <HStack gap={1} wrap="wrap">
                                                 {entry.tags.map((tag) => (
-                                                    <Token key={tag} label={tag} href={`/tags/${slugify(tag)}`} size="sm" />
+                                                    <Token
+                                                        key={tag}
+                                                        label={t.tags[tag] ?? tag}
+                                                        href={localizePath(`/tags/${slugify(tag)}`, locale)}
+                                                        size="sm"
+                                                    />
                                                 ))}
                                             </HStack>
                                         )}
                                         <HStack gap={1} vAlign="center">
-                                            <Text type="label">{entry.isExternal ? 'Open external project' : 'View project'}</Text>
+                                            <Text type="label">{entry.isExternal ? t.openExternalProject : t.viewProject}</Text>
                                             <span className="media-card-cta-icon">
                                                 <Icon icon={entry.isExternal ? 'externalLink' : 'chevronRight'} size="sm" color="inherit" />
                                             </span>
@@ -140,7 +151,7 @@ export default function ProjectGrid({ entries }: ProjectGridProps) {
                         ))}
                     </Grid>
                 ) : (
-                    <EmptyState title="No projects found" description="Try another search." headingLevel={2} />
+                    <EmptyState title={t.noProjects} description={t.tryAnotherSearch} headingLevel={2} />
                 )}
             </VStack>
         </VStack>

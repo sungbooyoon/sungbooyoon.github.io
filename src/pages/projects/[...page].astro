@@ -6,6 +6,9 @@ import Pagination from '../../components/Pagination.astro';
 import { PageHeader, PageStack } from '../../components/astryx/PageSurface';
 import ProjectGrid from '../../components/astryx/ProjectGrid';
 import siteConfig from '../../data/site-config';
+import { localizeProject } from '../../i18n/content';
+import { localizePath, toLocale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
 
@@ -17,7 +20,9 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 type Props = { page: Page<CollectionEntry<'projects'>> };
 
 const { page } = Astro.props;
-const portfolio = page.data;
+const locale = toLocale(Astro.currentLocale);
+const { projectsTitle, projectsDescription } = ui[locale];
+const portfolio = await Promise.all(page.data.map((project) => localizeProject(project, locale)));
 const entries = await Promise.all(
     portfolio.map(async (project) => {
         const { cover } = project.data;
@@ -25,7 +30,7 @@ const entries = await Promise.all(
         return {
             title: project.data.title,
             description: project.data.description,
-            href: project.data.externalUrl ?? `/projects/${project.id}/`,
+            href: project.data.externalUrl ?? localizePath(`/projects/${project.id}/`, locale),
             isExternal: Boolean(project.data.externalUrl),
             imageSrc: image?.src,
             imageAlt: cover?.alt ?? project.data.title,
@@ -37,14 +42,10 @@ const entries = await Promise.all(
 );
 ---
 
-<BaseLayout
-    title="Projects"
-    description="Research projects by Sungboo Yoon on construction teleoperation, human-robot collaboration, extended reality, and modular construction."
-    showHeader={false}
->
+<BaseLayout title={projectsTitle} description={projectsDescription} showHeader={false}>
     <PageStack gap={8}>
-        <PageHeader title="Projects" />
-        <ProjectGrid client:load entries={entries} />
+        <PageHeader title={projectsTitle} />
+        <ProjectGrid client:load locale={locale} entries={entries} />
         <Pagination page={page} />
     </PageStack>
 </BaseLayout>

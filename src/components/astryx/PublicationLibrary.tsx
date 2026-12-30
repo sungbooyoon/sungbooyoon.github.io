@@ -12,9 +12,12 @@ import { ToggleButton, ToggleButtonGroup } from '@astryxdesign/core/ToggleButton
 import { LinkIcon, PlayCircleIcon } from '@heroicons/react/24/outline';
 import { useMemo, useState } from 'react';
 import { useResultsTransition } from '../../hooks/useResultsTransition';
+import type { Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import type { PublicationBadge, PublicationEntry } from '../../utils/publication-utils';
 
 type PublicationLibraryProps = {
+    locale: Locale;
     intro: string;
     entries: PublicationEntry[];
 };
@@ -23,15 +26,15 @@ type PublicationFilter = 'All' | 'Journal' | 'Conference' | 'Preprint' | 'Awarde
 
 const filters: PublicationFilter[] = ['All', 'Journal', 'Conference', 'Preprint', 'Awarded', 'With video'];
 
-function AwardBadge({ badge }: { badge: PublicationBadge }) {
-    return <Badge label={badge} variant={badge === 'Best Paper' ? 'yellow' : badge === "Editor's Choice" ? 'red' : 'blue'} />;
+function badgeLabel(locale: Locale, badge: PublicationBadge, { awardName }: PublicationEntry) {
+    return (badge === 'Best Paper' && awardName) || ui[locale].badges[badge];
 }
 
 function PublicationAuthors({ authors }: { authors: string }) {
     return (
         <Text as="p" type="body" size="sm" color="secondary">
-            {authors.split(/(Sungboo Yoon)/g).map((part, index) =>
-                part === 'Sungboo Yoon' ? (
+            {authors.split(/(Sungboo Yoon|윤성부)/g).map((part, index) =>
+                part === 'Sungboo Yoon' || part === '윤성부' ? (
                     <Text key={`${part}-${index}`} type="body" size="sm" weight="bold" color="secondary">
                         {part}
                     </Text>
@@ -43,7 +46,9 @@ function PublicationAuthors({ authors }: { authors: string }) {
     );
 }
 
-function PublicationItem({ entry }: { entry: PublicationEntry }) {
+function PublicationItem({ locale, entry }: { locale: Locale; entry: PublicationEntry }) {
+    const t = ui[locale];
+
     return (
         <ListItem
             id={entry.id}
@@ -60,7 +65,11 @@ function PublicationItem({ entry }: { entry: PublicationEntry }) {
                     {entry.badges.length > 0 && (
                         <HStack gap={1} wrap="wrap">
                             {entry.badges.map((badge) => (
-                                <AwardBadge key={badge} badge={badge} />
+                                <Badge
+                                    key={badge}
+                                    label={badgeLabel(locale, badge, entry)}
+                                    variant={badge === 'Best Paper' ? 'yellow' : badge === "Editor's Choice" ? 'red' : 'blue'}
+                                />
                             ))}
                         </HStack>
                     )}
@@ -79,7 +88,7 @@ function PublicationItem({ entry }: { entry: PublicationEntry }) {
                             )}
                             {entry.link && (
                                 <Button
-                                    label="Link"
+                                    label={t.link}
                                     href={entry.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
@@ -90,7 +99,7 @@ function PublicationItem({ entry }: { entry: PublicationEntry }) {
                             )}
                             {entry.video && (
                                 <Button
-                                    label="Video"
+                                    label={t.video}
                                     href={entry.video}
                                     target="_blank"
                                     rel="noopener noreferrer"
@@ -107,7 +116,8 @@ function PublicationItem({ entry }: { entry: PublicationEntry }) {
     );
 }
 
-export default function PublicationLibrary({ intro, entries }: PublicationLibraryProps) {
+export default function PublicationLibrary({ locale, intro, entries }: PublicationLibraryProps) {
+    const t = ui[locale];
     const [query, setQuery] = useState('');
     const [filter, setFilter] = useState<PublicationFilter>('All');
     const [sort, setSort] = useState('newest');
@@ -117,23 +127,32 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
             const isAwarded = entry.badges.some((badge) => badge === 'Best Paper' || badge === "Editor's Choice" || badge === 'Invited to Special Issue');
             const matchesFilter =
                 filter === 'All' || entry.type === filter || (filter === 'Awarded' && isAwarded) || (filter === 'With video' && Boolean(entry.video));
-            const searchableText = [entry.title, entry.authors, entry.venue, entry.year, ...entry.badges].join(' ').toLocaleLowerCase();
+            const searchableText = [
+                entry.title,
+                entry.authors,
+                entry.venue,
+                entry.year,
+                ...entry.badges.flatMap((badge) => [badge, badgeLabel(locale, badge, entry)]),
+                ...(entry.keywords ?? [])
+            ]
+                .join(' ')
+                .toLocaleLowerCase();
             return matchesFilter && (!normalizedQuery || searchableText.includes(normalizedQuery));
         });
 
         return [...filtered].sort((a, b) => {
             if (sort === 'oldest') return a.year - b.year;
-            if (sort === 'title') return a.title.localeCompare(b.title);
+            if (sort === 'title') return a.title.localeCompare(b.title, locale);
             return b.year - a.year;
         });
-    }, [entries, filter, query, sort]);
+    }, [entries, filter, locale, query, sort, t]);
 
     const groups = useMemo(() => {
-        if (sort === 'title') return [{ label: 'A–Z', entries: visibleEntries }];
+        if (sort === 'title') return [{ label: t.titleAscending, entries: visibleEntries }];
         const grouped = new Map<number, PublicationEntry[]>();
         visibleEntries.forEach((entry) => grouped.set(entry.year, [...(grouped.get(entry.year) ?? []), entry]));
         return [...grouped].map(([year, groupedEntries]) => ({ label: String(year), entries: groupedEntries }));
-    }, [sort, visibleEntries]);
+    }, [sort, t, visibleEntries]);
 
     const resultsRef = useResultsTransition(`${filter}|${sort}`, 'h2, li');
 
@@ -149,9 +168,9 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
                 <HStack width="100%" gap={3} vAlign="end">
                     <StackItem size="fill">
                         <TextInput
-                            label="Search publications"
+                            label={t.searchPublications}
                             isLabelHidden
-                            placeholder="Search publications"
+                            placeholder={t.searchPublications}
                             value={query}
                             onChange={setQuery}
                             startIcon={<Icon icon="search" size="sm" color="secondary" />}
@@ -160,21 +179,21 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
                         />
                     </StackItem>
                     <Selector
-                        label="Sort publications"
+                        label={t.sortPublications}
                         isLabelHidden
                         value={sort}
                         onChange={setSort}
                         options={[
-                            { value: 'newest', label: 'Newest' },
-                            { value: 'oldest', label: 'Oldest' },
-                            { value: 'title', label: 'Title A–Z' }
+                            { value: 'newest', label: t.newest },
+                            { value: 'oldest', label: t.oldest },
+                            { value: 'title', label: t.byTitle }
                         ]}
                         size="md"
                     />
                 </HStack>
-                <ToggleButtonGroup label="Filter publications" value={filter} onChange={(option) => setFilter((option ?? 'All') as PublicationFilter)}>
+                <ToggleButtonGroup label={t.filterPublications} value={filter} onChange={(option) => setFilter((option ?? 'All') as PublicationFilter)}>
                     {filters.map((option) => (
-                        <ToggleButton key={option} label={option} value={option} />
+                        <ToggleButton key={option} label={t.publicationFilters[option]} value={option} />
                     ))}
                 </ToggleButtonGroup>
             </VStack>
@@ -187,14 +206,14 @@ export default function PublicationLibrary({ intro, entries }: PublicationLibrar
                                 <Heading level={2}>{group.label}</Heading>
                                 <List density="spacious" hasDividers>
                                     {group.entries.map((entry) => (
-                                        <PublicationItem key={entry.id} entry={entry} />
+                                        <PublicationItem key={entry.id} locale={locale} entry={entry} />
                                     ))}
                                 </List>
                             </VStack>
                         ))}
                     </VStack>
                 ) : (
-                    <EmptyState title="No publications found" description="Try another search or filter." headingLevel={2} />
+                    <EmptyState title={t.noPublications} description={t.tryAnotherFilter} headingLevel={2} />
                 )}
             </VStack>
         </VStack>

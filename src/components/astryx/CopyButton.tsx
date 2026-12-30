@@ -1,12 +1,16 @@
 import { Button } from '@astryxdesign/core/Button';
 import { Icon } from '@astryxdesign/core/Icon';
 import { useState } from 'react';
+import type { Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 
 type CopyButtonProps = {
+    locale: Locale;
     value: string;
 };
 
-export default function CopyButton({ value }: CopyButtonProps) {
+export default function CopyButton({ locale, value }: CopyButtonProps) {
+    const t = ui[locale];
     const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
     const copy = async () => {
@@ -19,7 +23,7 @@ export default function CopyButton({ value }: CopyButtonProps) {
         window.setTimeout(() => setStatus('idle'), 2500);
     };
 
-    const label = status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy unavailable' : 'Share';
+    const label = status === 'copied' ? t.copied : status === 'failed' ? t.copyUnavailable : t.share;
 
     const isCopied = status === 'copied';
 
@@ -44,8 +48,8 @@ export default function CopyButton({ value }: CopyButtonProps) {
                 label
             ) : (
                 <span className="state-swap">
-                    <span data-active={!isCopied}>Share</span>
-                    <span data-active={isCopied}>Copied</span>
+                    <span data-active={!isCopied}>{t.share}</span>
+                    <span data-active={isCopied}>{t.copied}</span>
                 </span>
             )}
         </Button>

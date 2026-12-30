@@ -72,6 +72,12 @@ html:active-view-transition-type(page) {
         font-family: var(--font-family-body);
     }
 
+    /* Korean lines break between words, not inside them. */
+    html:lang(ko) {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
     img {
         max-width: 100%;
     }

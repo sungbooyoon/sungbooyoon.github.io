@@ -8,6 +8,8 @@ import { Markdown } from '@astryxdesign/core/Markdown';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { useImageLightbox, type LightboxImage } from '../../hooks/useImageLightbox';
+import { localizePath, type Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import type { NewsItem } from '../../types';
 import NewsList from './NewsList';
 
@@ -21,6 +23,7 @@ type HeroImage = LightboxImage & {
 };
 
 type HeroContentProps = {
+    locale: Locale;
     title?: string;
     text?: string;
     images: HeroImage[];
@@ -28,7 +31,8 @@ type HeroContentProps = {
     news: NewsItem[];
 };
 
-export default function HeroContent({ title, text, images, actions, news }: HeroContentProps) {
+export default function HeroContent({ locale, title, text, images, actions, news }: HeroContentProps) {
+    const t = ui[locale];
     const { openImage, lightbox } = useImageLightbox(images);
 
     return (
@@ -52,7 +56,7 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                                 <Button
                                     key={action.href}
                                     label={action.text}
-                                    href={action.href}
+                                    href={localizePath(action.href, locale)}
                                     variant={index === 0 ? 'primary' : 'secondary'}
                                     size="md"
                                     target={isExternal ? '_blank' : undefined}
@@ -65,12 +69,12 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                 )}
                 {images.length > 0 && (
                     <VStack as="section" gap={4} width="100%">
-                        <Heading level={2}>Research highlights</Heading>
-                        <Carousel aria-label="Research highlights" gap={4} hasSnap>
+                        <Heading level={2}>{t.researchHighlights}</Heading>
+                        <Carousel aria-label={t.researchHighlights} gap={4} hasSnap>
                             {images.map((image, index) => (
                                 <VStack as="figure" key={image.src} gap={2} width="min(80vw, 26rem)">
                                     <ClickableCard
-                                        label={`Open image: ${image.alt || `Research highlight ${index + 1}`}`}
+                                        label={`${t.openImage}: ${image.alt || index + 1}`}
                                         onClick={() => openImage(index)}
                                         padding={0}
                                         className="media-card"
@@ -82,7 +86,7 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                                     {image.caption && (
                                         <VStack as="figcaption">
                                             {image.href ? (
-                                                <Link href={image.href} type="supporting" color="secondary" hasUnderline isStandalone>
+                                                <Link href={localizePath(image.href, locale)} type="supporting" color="secondary" hasUnderline isStandalone>
                                                     {image.caption}
                                                 </Link>
                                             ) : (
@@ -97,7 +101,7 @@ export default function HeroContent({ title, text, images, actions, news }: Hero
                         </Carousel>
                     </VStack>
                 )}
-                {news.length > 0 && <NewsList items={news} />}
+                {news.length > 0 && <NewsList title={t.news} items={news} />}
             </VStack>
             {lightbox}
         </>

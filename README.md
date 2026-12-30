@@ -15,7 +15,22 @@ It is built with [Astro](https://astro.build/), React, and the [Astryx](https://
 | Project posts                                       | `src/content/projects/`                  |
 | Photos and figures                                  | `src/assets/images/`                     |
 | Project infographics and the script that draws them | `infographics/` (see its own README)     |
+| Menu, button, and label text in both languages      | `src/i18n/ui.ts`                         |
 | Page layout and components                          | `src/components/astryx/`, `src/layouts/` |
+
+### Korean version
+
+The same pages are published in Korean under `/ko`. Photos, dates, tags, and links come from the English files, and text without a translation stays in English, so a new project or paper appears on both sides right away.
+
+| What                                 | Where                                                          |
+| :----------------------------------- | :------------------------------------------------------------- |
+| Name, home page text, menus          | `src/data/site-config.ko.ts`                                   |
+| News                                 | `textKo` in `src/data/news.ts`                                 |
+| About, Publications, and Contact     | `src/content/ko/pages/` (same file names as the English pages) |
+| Project posts                        | `src/content/ko/projects/` (same file names)                   |
+| Papers published with a Korean title | `src/data/publications.ko.ts`                                  |
+
+Keep the headings of the Korean About page in the same number and order as the English ones, because both share the same section links. Links to pages of this site start with `/ko/` in the Korean files. Official names (papers, projects, awards) are in Korean only where an official Korean name exists.
 
 ## Commands
 

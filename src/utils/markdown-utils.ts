@@ -1,3 +1,4 @@
+import { parseOutlineFromMarkdown } from '@astryxdesign/core/Outline';
 import { getImage } from 'astro:assets';
 
 const imageModules = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*', {
@@ -8,6 +9,11 @@ export type ImageSizes = Record<string, { width: number; height: number }>;
 
 const maxImageWidth = 1200;
 const markdownImagePattern = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
+
+/** Anchors of the headings, in order. Astryx makes them from Latin letters, so translated pages use the anchors of the English page. */
+export function getHeadingIds(markdown = '') {
+    return parseOutlineFromMarkdown(markdown).map(({ id }) => id);
+}
 
 /** Optimize local images. Their sizes come along, so the page can reserve the space before they load. */
 export async function prepareAstryxMarkdown(markdown = '') {

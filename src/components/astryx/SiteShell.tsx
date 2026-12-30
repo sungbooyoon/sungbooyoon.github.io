@@ -10,6 +10,8 @@ import { Theme } from '@astryxdesign/core/theme';
 import { EnvelopeIcon } from '@heroicons/react/16/solid';
 import type { ReactNode } from 'react';
 import { siGithub, siGooglescholar, siOrcid, siYoutube, type SimpleIcon } from 'simple-icons';
+import { localizePath, type Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import { siteTheme } from '../../themes/site.js';
 
 type NavLink = {
@@ -18,6 +20,7 @@ type NavLink = {
 };
 
 type SiteShellProps = {
+    locale: Locale;
     title: string;
     subtitle?: string;
     email?: string;
@@ -52,7 +55,18 @@ function BrandIcon({ icon }: { icon: BrandIconData }) {
     );
 }
 
-export default function SiteShell({ title, subtitle, email, avatarSrc, showHeader = true, footerNavLinks, socialLinks, navigation, children }: SiteShellProps) {
+export default function SiteShell({
+    locale,
+    title,
+    subtitle,
+    email,
+    avatarSrc,
+    showHeader = true,
+    footerNavLinks,
+    socialLinks,
+    navigation,
+    children
+}: SiteShellProps) {
     return (
         <Theme theme={siteTheme} mode="system">
             <AppShell contentPadding={4} height="auto" variant="surface" topNav={navigation} mobileNav={false}>
@@ -60,7 +74,7 @@ export default function SiteShell({ title, subtitle, email, avatarSrc, showHeade
                     {showHeader && (
                         <HStack as="header" gap={4} vAlign="center" width="100%">
                             {avatarSrc && (
-                                <Link href="/" label={title}>
+                                <Link href={localizePath('/', locale)} label={title}>
                                     <Avatar src={avatarSrc} name={title} size="large" />
                                 </Link>
                             )}
@@ -78,7 +92,7 @@ export default function SiteShell({ title, subtitle, email, avatarSrc, showHeade
                                         <HStack gap={1} wrap="wrap" className="site-social-links">
                                             {email && (
                                                 <IconButton
-                                                    label="Email"
+                                                    label={ui[locale].email}
                                                     tooltip={email}
                                                     href={`mailto:${email}`}
                                                     variant="ghost"
@@ -116,7 +130,7 @@ export default function SiteShell({ title, subtitle, email, avatarSrc, showHeade
                             <VStack gap={4}>
                                 <HStack gap={4} wrap="wrap" className="site-footer-links">
                                     {footerNavLinks.map((link) => (
-                                        <Link key={link.href} href={link.href} isStandalone>
+                                        <Link key={link.href} href={localizePath(link.href, locale)} isStandalone>
                                             {link.text}
                                         </Link>
                                     ))}

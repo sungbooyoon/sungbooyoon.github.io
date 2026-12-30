@@ -1,11 +1,21 @@
 ---
+import { toLocale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import RoutePagination from './astryx/RoutePagination';
 
 const { page } = Astro.props;
+const { contentPages } = ui[toLocale(Astro.currentLocale)];
 ---
 
 {
     page.lastPage > 1 && (
-        <RoutePagination client:load currentPage={page.currentPage} totalPages={page.lastPage} previousUrl={page.url.prev} nextUrl={page.url.next} />
+        <RoutePagination
+            client:load
+            label={contentPages}
+            currentPage={page.currentPage}
+            totalPages={page.lastPage}
+            previousUrl={page.url.prev}
+            nextUrl={page.url.next}
+        />
     )
 }

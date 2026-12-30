@@ -1,9 +1,12 @@
 """Shared drawing helpers. Coordinates are millimetres with y pointing down."""
 
 import csv
+import shutil
 import tempfile
+from functools import cache
 from math import atan2, cos, sin
 from pathlib import Path
+from urllib.request import urlopen
 
 import matplotlib
 
@@ -25,26 +28,41 @@ W = 120
 MARGIN = 7
 
 
-def load_fonts():
-    """Cut static weights from the site's own variable font."""
-    src = HERE.parent / 'node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2'
-    fonts = {}
-    folder = Path(tempfile.mkdtemp())
-    for name, weight in (('regular', 450), ('bold', 700), ('black', 800)):
-        font = instantiateVariableFont(TTFont(src), {'wght': weight})
+WEIGHTS = {'regular': 450, 'bold': 700, 'black': 800}
+# Figtree has no Korean letters, so the Korean graphics take those from Pretendard (SIL Open Font License).
+PRETENDARD = 'https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/variable/PretendardVariable.ttf'
+
+
+def cut_weights(family, source, folder):
+    """Cut static weights from a variable font."""
+    files = {}
+    for name, weight in WEIGHTS.items():
+        font = instantiateVariableFont(TTFont(source), {'wght': weight})
         font.flavor = None
         for rec in font['name'].names:
             if rec.nameID in (1, 4, 16):
-                rec.string = f'Figtree {name}'
+                rec.string = f'{family} {name}'
             if rec.nameID == 6:
-                rec.string = f'Figtree-{name}'
-        file = folder / f'figtree-{name}.ttf'
-        font.save(file)
-        fonts[name] = fm.FontProperties(fname=str(file))
-    return fonts
+                rec.string = f'{family}-{name}'
+        files[name] = folder / f'{family.lower()}-{name}.ttf'
+        font.save(files[name])
+    return files
 
 
-FONTS = load_fonts()
+@cache
+def load_fonts(lang):
+    folder = Path(tempfile.mkdtemp())
+    figtree = cut_weights('Figtree', HERE.parent / 'node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2', folder)
+    if lang == 'en':
+        return {name: fm.FontProperties(fname=str(file)) for name, file in figtree.items()}
+    download = folder / 'pretendard.ttf'
+    with urlopen(PRETENDARD) as response, download.open('wb') as file:
+        shutil.copyfileobj(response, file)
+    for file in (*figtree.values(), *cut_weights('Pretendard', download, folder).values()):
+        fm.fontManager.addfont(file)
+    return {name: fm.FontProperties(family=[f'Figtree {name}', f'Pretendard {name}'], weight=weight) for name, weight in WEIGHTS.items()}
+
+
 plt.rcParams.update({'pdf.fonttype': 42, 'svg.fonttype': 'path', 'svg.hashsalt': 'infographics'})
 
 
@@ -54,8 +72,10 @@ def rows(name):
 
 
 class Page:
-    def __init__(self, height):
+    def __init__(self, height, lang='en'):
         self.h = height
+        self.lang = lang
+        self.fonts = load_fonts(lang)
         self.fig = plt.figure(figsize=(W / 25.4, height / 25.4), facecolor=PAPER)
         self.ax = self.fig.add_axes((0, 0, 1, 1))
         self.ax.set(xlim=(0, W), ylim=(height, 0))
@@ -64,15 +84,19 @@ class Page:
         self.texts = []
 
     # ---- text -------------------------------------------------------------
+    def tr(self, en, ko):
+        """The text in the language of this page."""
+        return ko if self.lang == 'ko' else en
+
     def width(self, s, size, weight='regular'):
-        t = self.ax.text(0, 0, s, fontsize=size, fontproperties=FONTS[weight].copy())
+        t = self.ax.text(0, 0, s, fontsize=size, fontproperties=self.fonts[weight].copy())
         t.set_fontsize(size)
         w = t.get_window_extent(self.r).width / self.fig.dpi * 25.4
         t.remove()
         return w
 
     def text(self, x, y, s, size=9, c=INK, weight='regular', ha='left', va='baseline', z=20):
-        t = self.ax.text(x, y, s, color=c, fontproperties=FONTS[weight].copy(), ha=ha, va=va, zorder=z)
+        t = self.ax.text(x, y, s, color=c, fontproperties=self.fonts[weight].copy(), ha=ha, va=va, zorder=z)
         t.set_fontsize(size)
         self.texts.append(t)
         return t
@@ -125,7 +149,7 @@ class Page:
         self.line([(MARGIN, y - 5.2), (W - MARGIN, y - 5.2)], LINE, 0.25)
         y = self.para(MARGIN, y, note, w, size, INK)
         y = self.para(MARGIN, y + 0.8, source, w, size, GRAY)
-        self.text(MARGIN, y + 0.7, 'Sungboo Yoon, sungbooyoon.github.io', size, GRAY)
+        self.text(MARGIN, y + 0.7, self.tr('Sungboo Yoon, sungbooyoon.github.io', '윤성부, sungbooyoon.github.io'), size, GRAY)
         self.floor = self.h - 5 - total - 5
 
     # ---- shapes -----------------------------------------------------------
@@ -217,6 +241,7 @@ class Page:
             self.dot(x, y, w * 0.42, STEEL, z + 0.2, INK, 0.3)
 
     def save(self, name, title, alt, out):
+        name += self.tr('', '-ko')
         for t in self.texts:
             b = t.get_window_extent(self.r)
             x0, x1 = b.x0 / self.fig.dpi * 25.4, b.x1 / self.fig.dpi * 25.4

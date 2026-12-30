@@ -3,9 +3,12 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { Timestamp } from '@astryxdesign/core/Timestamp';
 import { Token } from '@astryxdesign/core/Token';
+import { localizePath, type Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import { slugify } from '../../utils/common-utils';
 
 type ProjectMetadataProps = {
+    locale: Locale;
     status: 'Active' | 'Completed';
     tags: string[];
     period: string;
@@ -21,16 +24,18 @@ function Separator() {
     );
 }
 
-export default function ProjectMetadata({ status, tags, period, role, updatedAt }: ProjectMetadataProps) {
+export default function ProjectMetadata({ locale, status, tags, period, role, updatedAt }: ProjectMetadataProps) {
+    const t = ui[locale];
+
     return (
-        <VStack gap={3} aria-label="Project metadata">
+        <VStack gap={3} aria-label={t.projectMetadata}>
             <HStack gap={1.5} wrap="wrap" hAlign="between" vAlign="center">
                 <HStack gap={1.5} wrap="wrap" vAlign="center">
                     <Text type="supporting" color="secondary">
                         {role}
                     </Text>
                     <Separator />
-                    <Badge label={status} variant={status === 'Active' ? 'success' : 'neutral'} />
+                    <Badge label={t.status[status]} variant={status === 'Active' ? 'success' : 'neutral'} />
                     <Separator />
                     <Text type="supporting" color="secondary">
                         {period}
@@ -38,15 +43,16 @@ export default function ProjectMetadata({ status, tags, period, role, updatedAt 
                 </HStack>
                 <HStack gap={1} vAlign="center">
                     <Text type="supporting" color="secondary">
-                        Last updated
+                        {t.lastUpdated}
                     </Text>
-                    <Timestamp value={updatedAt} format="date" hasTooltip={false} />
+                    {/* The date format is written in English, so other languages use the one with numbers only. */}
+                    <Timestamp value={updatedAt} format={locale === 'en' ? 'date' : 'system_date'} hasTooltip={false} />
                 </HStack>
             </HStack>
             {tags.length > 0 && (
                 <HStack gap={1} wrap="wrap" vAlign="center">
                     {tags.map((tag) => (
-                        <Token key={tag} label={tag} href={`/tags/${slugify(tag)}`} size="sm" />
+                        <Token key={tag} label={t.tags[tag] ?? tag} href={localizePath(`/tags/${slugify(tag)}`, locale)} size="sm" />
                     ))}
                 </HStack>
             )}

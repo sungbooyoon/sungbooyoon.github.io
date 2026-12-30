@@ -5,6 +5,9 @@ import Pagination from '../../../components/Pagination.astro';
 import ContentList from '../../../components/astryx/ContentList';
 import { PageStack } from '../../../components/astryx/PageSurface';
 import siteConfig from '../../../data/site-config';
+import { localizeProject } from '../../../i18n/content';
+import { localizePath, toLocale } from '../../../i18n/locales';
+import { ui } from '../../../i18n/ui';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getAllTags, getItemsByTag, sortItemsByDateDesc, type TaggableEntry } from '../../../utils/data-utils';
 
@@ -25,25 +28,28 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 type Props = { page: Page<TaggableEntry> };
 
 const { page } = Astro.props;
-const taggedItems = page.data;
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale];
+const taggedItems = await Promise.all(page.data.map((item) => localizeProject(item, locale)));
 const params = Astro.params;
 const allProjects = await getCollection('projects');
 const allTags = getAllTags(allProjects);
 const currentTag = allTags.find((tag) => {
     return tag.id === params.id;
 });
+const tagName = t.tags[currentTag?.name ?? ''] ?? currentTag?.name ?? '';
 
 const entries = taggedItems.map((item) => ({
     title: item.data.title,
     description: item.data.description,
-    href: item.data.externalUrl ?? `/projects/${item.id}/`,
+    href: item.data.externalUrl ?? localizePath(`/projects/${item.id}/`, locale),
     isExternal: Boolean(item.data.externalUrl)
 }));
 ---
 
-<BaseLayout title={`Tagged ${currentTag?.name}`} description={`Explore projects tagged ${currentTag?.name}`} showHeader={false}>
+<BaseLayout title={t.tagTitle(tagName)} description={t.tagDescription(tagName)} showHeader={false}>
     <PageStack>
-        <ContentList entries={entries} heading={`Tagged “${currentTag?.name}”`} headingLevel={1} itemHeadingLevel={2} />
+        <ContentList entries={entries} heading={t.tagHeading(tagName)} headingLevel={1} itemHeadingLevel={2} />
         <Pagination page={page} />
     </PageStack>
 </BaseLayout>
