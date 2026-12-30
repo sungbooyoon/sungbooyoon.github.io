@@ -2,7 +2,6 @@
 title: 'Development of a Smart Safety Model Factory and Evaluation Criteria for Construction Sites'
 description: We tried out smart safety equipment on three real construction sites and developed guidelines and criteria for choosing and using it.
 publishDate: 'Nov 30 2023'
-updatedDate: 'Dec 30 2026'
 status: Completed
 period: '2023'
 role: Lead Proposal Writer

@@ -2,7 +2,6 @@
 title: 'XR-Based Human-Robot Collaboration for Work at Height'
 description: We are developing robots that weld, paint, and spray fireproofing at height, while people guide them and check the work from a safe place.
 publishDate: 'May 2 2026'
-updatedDate: 'Dec 30 2026'
 status: Active
 period: '2025–2029'
 role: Lead Proposal Writer
@@ -24,6 +23,8 @@ sources:
 > **TL;DR** We are developing robots that weld, paint, and spray fireproofing at height, while people guide them and check the work from a safe place.
 
 ![Illustration of two operators in XR headsets controlling a welding robot on a boom lift](../../assets/images/project-work-at-height.jpg)
+
+[Watch the introduction video on YouTube](https://youtu.be/QafNqN8T_kQ)
 
 Falls are the leading cause of death in construction, and skilled workers are getting older and fewer. Robots could take over dangerous work at height, but most construction robots are built for one simple task and are rarely used on real sites. In this five-year project, universities, research institutes, and companies are developing robots for three tasks: welding steel, painting walls, and spraying fire-resistant material onto steel.
 

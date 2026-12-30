@@ -37,7 +37,7 @@ const { prevProject, nextProject } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = ui[locale];
 const project = await localizeProject(Astro.props.project, locale);
-const { title, description, status, period, role, tags = [], sources = [], updatedDate, cover, seo } = project.data;
+const { title, description, status, period, role, tags = [], sources = [], cover, seo } = project.data;
 const { content, imageSizes } = await prepareAstryxMarkdown(project.body);
 const otherProjects = [nextProject, prevProject].filter((entry): entry is CollectionEntry<'projects'> => Boolean(entry));
 const nextEntries = (await Promise.all(otherProjects.map((entry) => localizeProject(entry, locale)))).map((entry) => ({
@@ -52,7 +52,7 @@ const nextEntries = (await Promise.all(otherProjects.map((entry) => localizeProj
     <PageStack isTextWidth>
         <ArticleSurface>
             <PageHeader title={title}>
-                <ProjectMetadata locale={locale} status={status} tags={tags} period={period} role={role} updatedAt={updatedDate.toISOString()} />
+                <ProjectMetadata locale={locale} status={status} tags={tags} period={period} role={role} />
             </PageHeader>
             <OutlinedMarkdown client:load locale={locale} content={content} imageSizes={imageSizes} enableLightbox />
             <ProjectSources title={t.sources} sources={sources} />

@@ -2,7 +2,6 @@
 title: 'Task-Specific End-to-End (E2E) Process for Autonomous Construction Physical AI: From Data Collection to Model Deployment'
 description: We are studying how robots can best learn different construction tasks from people, from collecting demonstrations to using the trained models on site.
 publishDate: 'Mar 1 2026'
-updatedDate: 'Dec 30 2026'
 status: Active
 period: '2026–2031'
 role: Lead Proposal Writer

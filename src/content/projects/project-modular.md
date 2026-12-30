@@ -2,7 +2,6 @@
 title: 'Modular Construction'
 description: We developed a way to plan tower cranes for tall modular buildings, and a web-based system for managing their construction.
 publishDate: 'Jun 30 2023'
-updatedDate: 'Dec 30 2026'
 status: Completed
 period: '2020–2023'
 role: Participating Researcher

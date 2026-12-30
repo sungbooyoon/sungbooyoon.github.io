@@ -38,7 +38,6 @@ const projects = defineCollection({
             title: z.string(),
             description: z.string().optional(),
             publishDate: z.coerce.date(),
-            updatedDate: z.coerce.date(),
             isFeatured: z.boolean().default(false),
             status: z.enum(['Active', 'Completed']),
             period: z.string(),
