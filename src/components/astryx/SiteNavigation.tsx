@@ -1,8 +1,9 @@
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { Button } from '@astryxdesign/core/Button';
-import { CommandPalette } from '@astryxdesign/core/CommandPalette';
+import { CommandPalette, CommandPaletteFooter, CommandPaletteInput } from '@astryxdesign/core/CommandPalette';
 import { Icon } from '@astryxdesign/core/Icon';
 import { IconButton } from '@astryxdesign/core/IconButton';
+import { Kbd } from '@astryxdesign/core/Kbd';
 import { MobileNav } from '@astryxdesign/core/MobileNav';
 import { SideNavItem, SideNavSection } from '@astryxdesign/core/SideNav';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
@@ -11,6 +12,8 @@ import { createStaticSource, type SearchableItem } from '@astryxdesign/core/Type
 import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { useEffect, useMemo, useState } from 'react';
 import { siGooglescholar } from 'simple-icons';
+import { localizePath, switchLocale, type Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import { transitionView } from '../../utils/motion-utils';
 import type { SearchLink } from '../../utils/search-utils';
 
@@ -20,6 +23,7 @@ type NavLink = {
 };
 
 type SiteNavigationProps = {
+    locale: Locale;
     pathname: string;
     title: string;
     avatarSrc?: string;
@@ -36,10 +40,11 @@ type SiteSearchItem = SearchableItem<{
 }>;
 
 const THEME_STORAGE_KEY = 'astryx-theme';
-function isSelected(pathname: string, href: string) {
+/** `path` is the address of the page without the language, as in the site configuration. */
+function isSelected(path: string, href: string) {
     if (!href.startsWith('/')) return false;
-    if (href === '/') return pathname === '/';
-    return pathname === href || pathname.startsWith(`${href}/`);
+    if (href === '/') return path === '/';
+    return path === href || path.startsWith(`${href}/`);
 }
 
 function applyTheme(mode: 'light' | 'dark') {
@@ -56,7 +61,9 @@ function ScholarIcon() {
     );
 }
 
-export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref, links, searchItems }: SiteNavigationProps) {
+export default function SiteNavigation({ locale, pathname, title, avatarSrc, scholarHref, links, searchItems }: SiteNavigationProps) {
+    const t = ui[locale];
+    const path = switchLocale(pathname, 'en');
     const [isDark, setIsDark] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -118,8 +125,8 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
 
     const searchButton = (
         <IconButton
-            label="Search site"
-            tooltip="Search site (⌘K)"
+            label={t.searchSite}
+            tooltip={`${t.searchSite} (⌘K)`}
             variant="ghost"
             size="sm"
             icon={<Icon icon="search" color="inherit" size="sm" />}
@@ -128,8 +135,8 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
     );
     const themeButton = (
         <IconButton
-            label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            tooltip={isDark ? 'Light mode' : 'Dark mode'}
+            label={isDark ? t.switchToLightMode : t.switchToDarkMode}
+            tooltip={isDark ? t.lightMode : t.darkMode}
             variant="ghost"
             size="sm"
             icon={
@@ -145,6 +152,12 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
             onClick={toggleTheme}
         />
     );
+    const otherLocale: Locale = locale === 'en' ? 'ko' : 'en';
+    const languageButton = (
+        <Button label={ui[otherLocale].viewInLanguage} href={switchLocale(pathname, otherLocale)} variant="ghost" size="sm">
+            <span lang={otherLocale}>{ui[otherLocale].languageName}</span>
+        </Button>
+    );
     const scholarButton = scholarHref ? (
         <IconButton
             label="Google Scholar"
@@ -157,7 +170,9 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
             icon={<ScholarIcon />}
         />
     ) : null;
-    const navHeading = <TopNavHeading logo={avatarSrc ? <Avatar src={avatarSrc} name={title} size={24} /> : undefined} headingHref="/" />;
+    const navHeading = (
+        <TopNavHeading logo={avatarSrc ? <Avatar src={avatarSrc} name={title} size={24} /> : undefined} headingHref={localizePath('/', locale)} />
+    );
 
     const renderNavItem = (link: NavLink) => {
         const isExternal = link.href.startsWith('http');
@@ -165,10 +180,10 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
             <TopNavItem
                 key={link.href}
                 label={link.text}
-                href={link.href}
+                href={localizePath(link.href, locale)}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
-                isSelected={isSelected(pathname, link.href)}
+                isSelected={isSelected(path, link.href)}
             >
                 {link.text}
                 {isExternal && <Icon icon="externalLink" size="sm" color="inherit" />}
@@ -180,7 +195,7 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
         <>
             <VStack className="site-desktop-navigation">
                 <TopNav
-                    label="Primary navigation"
+                    label={t.primaryNavigation}
                     heading={navHeading}
                     centerContent={<>{desktopLinks.map(renderNavItem)}</>}
                     endContent={
@@ -188,7 +203,8 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
                             {searchButton}
                             {scholarButton}
                             {themeButton}
-                            <Button label="About me" href="/about" variant="primary" size="md" className="site-about-button" />
+                            {languageButton}
+                            <Button label={t.aboutMe} href={localizePath('/about', locale)} variant="primary" size="md" className="site-about-button" />
                         </HStack>
                     }
                 />
@@ -196,16 +212,17 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
 
             <VStack className="site-mobile-navigation">
                 <TopNav
-                    label="Primary navigation"
+                    label={t.primaryNavigation}
                     heading={navHeading}
                     endContent={
                         <HStack gap={1} vAlign="center">
                             {searchButton}
                             {scholarButton}
                             {themeButton}
-                            <Button label="About me" href="/about" variant="primary" size="sm" className="site-about-button" />
+                            {languageButton}
+                            <Button label={t.aboutMe} href={localizePath('/about', locale)} variant="primary" size="sm" className="site-about-button" />
                             <IconButton
-                                label="Open navigation"
+                                label={t.openNavigation}
                                 variant="ghost"
                                 size="sm"
                                 icon={<Icon icon="menu" color="inherit" size="sm" />}
@@ -214,16 +231,16 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
                         </HStack>
                     }
                 />
-                <MobileNav isOpen={isMobileOpen} onOpenChange={setIsMobileOpen} header={navHeading} label="Navigation" side="end">
-                    <SideNavSection title="Navigation" isHeaderHidden>
+                <MobileNav isOpen={isMobileOpen} onOpenChange={setIsMobileOpen} header={navHeading} label={t.navigation} side="end">
+                    <SideNavSection title={t.navigation} isHeaderHidden>
                         {links.map((link) => {
                             const isExternal = link.href.startsWith('http');
                             return (
                                 <SideNavItem
                                     key={link.href}
                                     label={link.text}
-                                    href={link.href}
-                                    isSelected={isSelected(pathname, link.href)}
+                                    href={localizePath(link.href, locale)}
+                                    isSelected={isSelected(path, link.href)}
                                     endContent={isExternal ? <Icon icon="externalLink" size="sm" color="secondary" /> : undefined}
                                 />
                             );
@@ -237,8 +254,27 @@ export default function SiteNavigation({ pathname, title, avatarSrc, scholarHref
                 onOpenChange={setIsSearchOpen}
                 searchSource={searchSource}
                 onValueChange={navigateToSearchItem}
-                label="Search site"
-                emptySearchText="No matching pages"
+                label={t.searchSite}
+                emptyBootstrapText={t.typeToSearch}
+                emptySearchText={t.noMatchingPages}
+                input={<CommandPaletteInput placeholder={t.searchPlaceholder} />}
+                footer={
+                    <CommandPaletteFooter>
+                        <HStack gap={1} vAlign="center">
+                            <Kbd keys="up" />
+                            <Kbd keys="down" />
+                            {t.searchKeys.navigate}
+                        </HStack>
+                        <HStack gap={1} vAlign="center">
+                            <Kbd keys="enter" />
+                            {t.searchKeys.select}
+                        </HStack>
+                        <HStack gap={1} vAlign="center">
+                            <Kbd keys="escape" />
+                            {t.searchKeys.close}
+                        </HStack>
+                    </CommandPaletteFooter>
+                }
             />
         </>
     );

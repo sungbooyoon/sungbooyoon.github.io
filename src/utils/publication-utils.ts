@@ -13,6 +13,10 @@ export type PublicationEntry = {
     link?: string;
     video?: string;
     badges: PublicationBadge[];
+    /** Name to show in place of “Best Paper”. */
+    awardName?: string;
+    /** Other text that finds this entry, such as its title in another language. */
+    keywords?: string[];
 };
 
 export type PublicationPageData = {

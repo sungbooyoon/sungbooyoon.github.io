@@ -17,5 +17,17 @@ export default defineConfig({
         '/publications/measuring-the-impact-of-supply-network-topology-on-the-material-delivery-robustness-in-construction-projects': '/publications/',
         '/publications/a-taxonomy-of-extended-reality-for-human-robot-interaction-in-construction-based-on-a-systematic-literature-review': '/publications/'
     },
-    integrations: [mdx(), react(), sitemap()]
+    // English pages are at the root and Korean pages under /ko.
+    i18n: {
+        defaultLocale: 'en',
+        locales: ['en', 'ko']
+    },
+    integrations: [
+        mdx(),
+        react(),
+        sitemap({
+            filter: (page) => !page.endsWith('/404/'),
+            i18n: { defaultLocale: 'en', locales: { en: 'en', ko: 'ko' } }
+        })
+    ]
 });

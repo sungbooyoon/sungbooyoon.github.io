@@ -8,14 +8,15 @@ type ProjectSource = {
 };
 
 type ProjectSourcesProps = {
+    title: string;
     sources: ProjectSource[];
 };
 
-export default function ProjectSources({ sources }: ProjectSourcesProps) {
+export default function ProjectSources({ title, sources }: ProjectSourcesProps) {
     if (sources.length === 0) return null;
 
     return (
-        <List hasDividers header={<Heading level={2}>Sources</Heading>}>
+        <List hasDividers header={<Heading level={2}>{title}</Heading>}>
             {sources.map((source) => (
                 <ListItem
                     key={source.url}

@@ -1,11 +1,12 @@
 ---
 import { getImage } from 'astro:assets';
+import type { Locale } from '../i18n/locales';
 import type { Hero as HeroProps, NewsItem } from '../types';
 import HeroContent from './astryx/HeroContent';
 
-type Props = HeroProps & { news?: NewsItem[] };
+type Props = HeroProps & { locale: Locale; news?: NewsItem[] };
 
-const { title, image, images, text, actions = [], news = [] } = Astro.props;
+const { locale, title, image, images, text, actions = [], news = [] } = Astro.props;
 const heroImages = images?.length ? images : image?.src ? [image] : [];
 const resolvedImages = await Promise.all(
     heroImages.map(async (heroImage) => {
@@ -22,4 +23,4 @@ const resolvedImages = await Promise.all(
 );
 ---
 
-<HeroContent client:load title={title} text={text} images={resolvedImages} actions={actions} news={news} />
+<HeroContent client:load locale={locale} title={title} text={text} images={resolvedImages} actions={actions} news={news} />

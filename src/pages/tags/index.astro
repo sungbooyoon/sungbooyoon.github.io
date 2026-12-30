@@ -2,9 +2,13 @@
 import { getCollection } from 'astro:content';
 import ContentList from '../../components/astryx/ContentList';
 import { PageStack } from '../../components/astryx/PageSurface';
+import { localizePath, toLocale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllTags, getItemsByTag, sortItemsByDateDesc } from '../../utils/data-utils';
 
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale];
 const projects = await getCollection('projects');
 const items = projects.sort(sortItemsByDateDesc);
 const tags = getAllTags(items).sort((tagA, tagB) => {
@@ -13,24 +17,16 @@ const tags = getAllTags(items).sort((tagA, tagB) => {
     return countTagB - countTagA;
 });
 const entries = tags.map((tag) => {
-    const taggedItems = getItemsByTag(items, tag.id);
-    const projectCount = taggedItems.length;
-    const description = `${projectCount} ${projectCount === 1 ? 'project' : 'projects'}`;
-
     return {
-        title: tag.name,
-        description,
-        href: `/tags/${tag.id}`
+        title: t.tags[tag.name] ?? tag.name,
+        description: t.projectCount(getItemsByTag(items, tag.id).length),
+        href: localizePath(`/tags/${tag.id}`, locale)
     };
 });
 ---
 
-<BaseLayout
-    title="Tags"
-    description="Research topics in Sungboo Yoon's projects, including construction robotics, teleoperation, and extended reality."
-    showHeader={false}
->
+<BaseLayout title={t.tagsTitle} description={t.tagsDescription} showHeader={false}>
     <PageStack>
-        <ContentList entries={entries} heading="All tags" headingLevel={1} itemHeadingLevel={2} />
+        <ContentList entries={entries} heading={t.allTags} headingLevel={1} itemHeadingLevel={2} />
     </PageStack>
 </BaseLayout>

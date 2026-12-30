@@ -1,0 +1,7 @@
+---
+import ProjectsPage, { getStaticPaths } from '../../projects/[...page].astro';
+
+export { getStaticPaths };
+---
+
+<ProjectsPage {...Astro.props} />

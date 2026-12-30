@@ -1,6 +1,7 @@
 @layer reset, base, astryx-base, astryx-theme, components;
 
 @import '@fontsource-variable/figtree' layer(base);
+@import './korean-font.css' layer(base);
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
 @import '../themes/site.css';
@@ -78,6 +79,17 @@ html:active-view-transition-type(page) {
 }
 
 @layer components {
+    /* Korean lines break between words. Only a word that is wider than its box breaks inside. */
+    :lang(ko) {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    /* Korean letters fill more of the line than Latin ones, so body text gets the next step of the 4px line grid. */
+    [data-astryx-theme]:lang(ko) {
+        --text-body-leading: 1.7143;
+    }
+
     html[data-theme='light'] {
         color-scheme: light;
     }

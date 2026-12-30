@@ -1,8 +1,22 @@
 ---
 import NotFound from '../components/astryx/NotFound';
+import { defaultLocale, toLocale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const locale = toLocale(Astro.currentLocale);
+const { notFound, notFoundDescription } = ui[locale];
 ---
 
-<BaseLayout title="Page not found" description="This page could not be found." showHeader={false}>
-    <NotFound />
+<BaseLayout title={notFound} description={notFoundDescription} showHeader={false}>
+    <meta slot="head" name="robots" content="noindex" />
+    {/* GitHub Pages answers every missing address with the English page, so a Korean address goes on to the Korean one. */}
+    {
+        locale === defaultLocale && (
+            <script slot="head" is:inline>
+                if (location.pathname.startsWith('/ko/')) location.replace('/ko/404/');
+            </script>
+        )
+    }
+    <NotFound locale={locale} />
 </BaseLayout>

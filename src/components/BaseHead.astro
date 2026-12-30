@@ -1,8 +1,11 @@
 ---
 import figtreeWoff2 from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
+import koreanWoff2 from '../assets/fonts/korean-used.woff2?url';
 import avatarFavicon from '../assets/images/avatar-favicon.png';
-import siteConfig from '../data/site-config';
+import { getSiteConfig } from '../i18n/content';
+import { locales, switchLocale, toLocale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import type { ImageInput } from '../types';
 
 import '../styles/global.css';
@@ -14,6 +17,8 @@ export type Props = {
     pageType?: 'website' | 'article';
 };
 
+const locale = toLocale(Astro.currentLocale);
+const siteConfig = getSiteConfig(locale);
 const { description = '', pageType = 'website' } = Astro.props;
 const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ');
 const image = Astro.props.image ?? siteConfig.image;
@@ -39,17 +44,24 @@ if (image?.src) {
     }
 }
 const canonicalURL = new URL(Astro.request.url, Astro.site);
+const isNotFoundPage = canonicalURL.pathname.includes('/404');
+const alternates = locales.map((language) => ({ language, url: formatCanonicalURL(new URL(switchLocale(canonicalURL.pathname, language), Astro.site)) }));
 const person =
-    Astro.url.pathname === '/'
+    switchLocale(Astro.url.pathname, 'en') === '/'
         ? {
               '@context': 'https://schema.org',
               '@type': 'Person',
-              name: 'Sungboo Yoon',
-              alternateName: '윤성부',
+              name: locale === 'ko' ? '윤성부' : 'Sungboo Yoon',
+              alternateName: locale === 'ko' ? 'Sungboo Yoon' : '윤성부',
               description: siteConfig.description,
               url: new URL('/', Astro.site).toString(),
-              affiliation: { '@type': 'CollegeOrUniversity', name: 'Seoul National University', url: 'https://en.snu.ac.kr/' },
-              knowsAbout: ['Construction robotics', 'Human-robot interaction', 'Robot learning'],
+              affiliation: {
+                  '@type': 'CollegeOrUniversity',
+                  name: ui[locale].organizations.snu,
+                  url: locale === 'ko' ? 'https://www.snu.ac.kr/' : 'https://en.snu.ac.kr/'
+              },
+              knowsAbout:
+                  locale === 'ko' ? ['건설 로봇', '인간-로봇 상호작용', '로봇 학습'] : ['Construction robotics', 'Human-robot interaction', 'Robot learning'],
               sameAs: siteConfig.socialLinks?.map((link) => link.href)
           }
         : undefined;
@@ -88,6 +100,7 @@ function formatCanonicalURL(url: string | URL) {
 
 <!-- Fonts -->
 <link rel="preload" as="font" type="font/woff2" href={figtreeWoff2} crossorigin="anonymous" />
+{locale === 'ko' && <link rel="preload" as="font" type="font/woff2" href={koreanWoff2} crossorigin="anonymous" />}
 
 <!-- Low Priority Global Metadata -->
 <link rel="icon" type="image/png" href={favicon.src} />
@@ -95,10 +108,13 @@ function formatCanonicalURL(url: string | URL) {
 
 <!-- Page Metadata -->
 <link rel="canonical" href={formatCanonicalURL(canonicalURL)} />
+{!isNotFoundPage && alternates.map(({ language, url }) => <link rel="alternate" hreflang={language} href={url} />)}
+{!isNotFoundPage && <link rel="alternate" hreflang="x-default" href={alternates[0].url} />}
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={pageType} />
+<meta property="og:locale" content={locale === 'ko' ? 'ko_KR' : 'en_US'} />
 <meta property="og:url" content={formatCanonicalURL(canonicalURL)} />
 <meta property="og:title" content={title} />
 {description && <meta property="og:description" content={description} />}

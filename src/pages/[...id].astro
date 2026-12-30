@@ -6,8 +6,11 @@ import snuIcon from '../assets/icons/snu.svg?url';
 import { ArticleSurface, MarkdownBody, PageHeader } from '../components/astryx/PageSurface';
 import OutlinedMarkdown from '../components/astryx/OutlinedMarkdown';
 import PublicationLibrary from '../components/astryx/PublicationLibrary';
+import { localizePage, localizePublication } from '../i18n/content';
+import { toLocale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { prepareAstryxMarkdown } from '../utils/markdown-utils';
+import { getHeadingIds, prepareAstryxMarkdown } from '../utils/markdown-utils';
 import { parsePublicationsMarkdown } from '../utils/publication-utils';
 
 export async function getStaticPaths() {
@@ -22,16 +25,19 @@ export async function getStaticPaths() {
 
 type Props = { page: CollectionEntry<'pages'> };
 
-const { page } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const page = await localizePage(Astro.props.page, locale);
 const { title, seo } = page.data;
 const { content, imageSizes } = await prepareAstryxMarkdown(page.body);
 const hasOutline = page.id === 'about';
 const publicationPage = page.id === 'publications' ? parsePublicationsMarkdown(content) : null;
+const publications = publicationPage?.entries.map((entry) => localizePublication(entry, locale));
+const { organizations } = ui[locale];
 const organizationIcons = hasOutline
     ? {
-          snu: { src: snuIcon, label: 'Seoul National University' },
-          daewoo: { src: daewooIcon, label: 'Daewoo E&C' },
-          police: { src: policeIcon, label: 'Korean National Police Agency' }
+          snu: { src: snuIcon, label: organizations.snu },
+          daewoo: { src: daewooIcon, label: organizations.daewoo },
+          police: { src: policeIcon, label: organizations.police }
       }
     : undefined;
 ---
@@ -40,15 +46,17 @@ const organizationIcons = hasOutline
     <ArticleSurface>
         <PageHeader title={title} />
         {
-            publicationPage ? (
-                <PublicationLibrary client:load intro={publicationPage.intro} entries={publicationPage.entries} />
+            publicationPage && publications ? (
+                <PublicationLibrary client:load locale={locale} intro={publicationPage.intro} entries={publications} />
             ) : hasOutline ? (
                 <OutlinedMarkdown
                     client:load
+                    locale={locale}
                     content={content}
                     imageSizes={imageSizes}
                     sectioned
                     outlineDepth={2}
+                    headingIds={getHeadingIds(Astro.props.page.body)}
                     enableLightbox
                     organizationIcons={organizationIcons}
                 />

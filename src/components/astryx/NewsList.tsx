@@ -5,14 +5,15 @@ import { Heading } from '@astryxdesign/core/Text';
 import type { NewsItem } from '../../types';
 
 type NewsListProps = {
+    title: string;
     items: NewsItem[];
 };
 
-export default function NewsList({ items }: NewsListProps) {
+export default function NewsList({ title, items }: NewsListProps) {
     return (
         <VStack as="section" gap={4} width="100%">
             <Heading level={2} type="display-3">
-                News
+                {title}
             </Heading>
             <MetadataList>
                 {items.map((item) => (

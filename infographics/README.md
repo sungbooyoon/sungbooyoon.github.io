@@ -3,11 +3,13 @@
 Portrait infographics for five project pages, 120 mm wide so the text stays readable at phone width.
 
 ```sh
-npm install                       # provides the Figtree font
+npm install                       # provides the Figtree font (the Korean letters, Pretendard, are downloaded)
 uv run infographics/build.py      # writes PDF, SVG, PNG and alt text to infographics/out
 ```
 
-The build also copies each PNG to `src/assets/images/project-*-infographic.png`, which the project pages use.
+Each graphic is drawn in English and in Korean (`-ko`). In `build.py`, `t('English', '한국어')` holds the two texts side by side.
+
+The build also copies each PNG to `src/assets/images/project-*-infographic.png` and `project-*-infographic-ko.png`, which the project pages use.
 
 `data/` holds the plotted values, `build.py` the five layouts and `kit.py` the shared drawing helpers. PDF text stays editable. SVG text is converted to outlines.
 
