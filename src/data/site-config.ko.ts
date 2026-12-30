@@ -31,7 +31,7 @@ const siteConfigKo: SiteConfig = {
     hero: {
         text: `안녕하세요. 서울대학교 [건축학과](https://architecture.snu.ac.kr/) 박사과정 5년 차 윤성부입니다. [안창범](https://scholar.google.com/citations?user=PJfny7sAAAAJ&hl=en&oi=ao) 교수님의 지도를 받으며 [건설기술연구실](https://cem.snu.ac.kr/)에서 건설 로봇, 인간-로봇 상호작용, 로봇 학습을 연구하고 있습니다. 지금까지 Automation in Construction, Advanced Engineering Informatics, Journal of Construction Engineering and Management, Journal of Computing in Civil Engineering 등 건설 분야의 주요 국제 학술지와 학술대회에 논문을 10편 넘게 발표했습니다.
 
-학사와 석사 학위도 서울대학교 건축학과에서 건축공학 전공으로 받았습니다. 그때는 [박문서](https://scholar.google.com/citations?user=lkrSqmIAAAAJ&hl=en) 교수님의 지도로 모듈러 건축과 인간-로봇 상호작용을 연구했습니다.
+학사와 석사 학위도 서울대학교 건축학과 건축공학전공에서 받았습니다. 그때는 [박문서](https://scholar.google.com/citations?user=lkrSqmIAAAAJ&hl=en) 교수님의 지도로 모듈러 건축과 인간-로봇 상호작용을 연구했습니다.
 
 2024년부터 2026년까지는 한국연구재단 박사과정생연구장려금지원사업의 지원을 받았습니다.
 

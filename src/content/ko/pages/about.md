@@ -8,19 +8,19 @@ imageAlt: 손짓으로 지시하는 인간-로봇 인터페이스를 설명하�
 
 ## 학력
 
-### {{organization:snu}} 건축공학 박사
+### {{organization:snu}} 건축공학전공 박사
 
 서울대학교, 서울  
 2027년 2월(졸업 예정)
 
-### {{organization:snu}} 건축공학 석사
+### {{organization:snu}} 건축공학전공 석사
 
 서울대학교, 서울  
 2022년 2월
 
 - 석사학위논문: “Challenges in Spatial Communication Using Deictic Gesture for Human-Robot Collaboration in Construction”
 
-### {{organization:snu}} 건축공학 학사
+### {{organization:snu}} 건축공학전공 학사
 
 서울대학교, 서울  
 2020년 2월
