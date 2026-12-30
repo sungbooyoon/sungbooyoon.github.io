@@ -1,6 +1,7 @@
 ---
 import figtreeWoff2 from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
+import koreanWoff2 from '../assets/fonts/korean-used.woff2?url';
 import avatarFavicon from '../assets/images/avatar-favicon.png';
 import { getSiteConfig } from '../i18n/content';
 import { locales, switchLocale, toLocale } from '../i18n/locales';
@@ -99,6 +100,7 @@ function formatCanonicalURL(url: string | URL) {
 
 <!-- Fonts -->
 <link rel="preload" as="font" type="font/woff2" href={figtreeWoff2} crossorigin="anonymous" />
+{locale === 'ko' && <link rel="preload" as="font" type="font/woff2" href={koreanWoff2} crossorigin="anonymous" />}
 
 <!-- Low Priority Global Metadata -->
 <link rel="icon" type="image/png" href={favicon.src} />

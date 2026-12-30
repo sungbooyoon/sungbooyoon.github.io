@@ -32,6 +32,8 @@ The same pages are published in Korean under `/ko`. Photos, dates, tags, and lin
 
 Keep the headings of the Korean About page in the same number and order as the English ones, because both share the same section links. Links to pages of this site start with `/ko/` in the Korean files. Official names (papers, projects, awards) are in Korean only where an official Korean name exists.
 
+Korean letters are set in [Pretendard](https://github.com/orioncactus/pretendard), the font of the Korean infographics, next to Figtree. `uv run scripts/korean-font.py` cuts it down to the characters the site uses. Letters that are new to the site come from a second, larger file until the script runs again, so nothing breaks without it.
+
 ## Commands
 
 | Command           | Action                         |
